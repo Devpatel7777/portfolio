@@ -242,17 +242,28 @@
     };
     const out = document.getElementById('sqlOut');
     const code = document.getElementById('sqlCode');
+    const tierWrap = document.getElementById('sqlTierFilter');
+    let activeSqlKey = 'ltv';
+    let activeTier = 'ALL';
     const makeRow = (tag, cells) => {
       const tr = document.createElement('tr');
       cells.forEach(c => { const cell = document.createElement(tag); cell.textContent = c; tr.appendChild(cell); });
       return tr;
     };
     const renderSql = key => {
+      activeSqlKey = key;
       const q = queries[key] || queries.ltv;
-      if (code) code.textContent = q.sql;
+      const showTier = key === 'ltv' && activeTier !== 'ALL';
+      if (tierWrap) tierWrap.hidden = key !== 'ltv';
+      if (code) {
+        code.textContent = showTier
+          ? q.sql.replace(/;$/, `\nHAVING loyalty_status = '${activeTier}';`)
+          : q.sql;
+      }
       if (out) {
+        const rows = showTier ? q.rows.filter(r => r[1] === activeTier) : q.rows;
         const thead = document.createElement('thead'); thead.appendChild(makeRow('th', q.head));
-        const tbody = document.createElement('tbody'); q.rows.forEach(r => tbody.appendChild(makeRow('td', r)));
+        const tbody = document.createElement('tbody'); rows.forEach(r => tbody.appendChild(makeRow('td', r)));
         out.replaceChildren(thead, tbody);
       }
     };
@@ -263,6 +274,14 @@
       sqlTabs.querySelectorAll('.w-tab').forEach(x => x.classList.remove('on'));
       b.classList.add('on');
       renderSql(b.dataset.q);
+    });
+    tierWrap?.addEventListener('click', e => {
+      const b = e.target.closest('[data-tier]');
+      if (!b) return;
+      activeTier = b.dataset.tier;
+      tierWrap.querySelectorAll('.w-tab').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      renderSql(activeSqlKey);
     });
   }
 
@@ -277,6 +296,12 @@
       { name: 'Pomegranate', n: 18,  p: 18, ph: 6.5, rain: 105 },
       { name: 'Apple',       n: 20,  p: 130,ph: 5.9, rain: 112 }
     ];
+    const presets = {
+      paddy:   { n: 90,  p: 42, ph: 6.5, rain: 200 },
+      cotton:  { n: 115, p: 46, ph: 6.9, rain: 80  },
+      orchard: { n: 22,  p: 126,ph: 5.9, rain: 112 }
+    };
+    const barsEl = document.getElementById('mlBars');
     const predict = () => {
       const N = Number(document.getElementById('sN').value);
       const P = Number(document.getElementById('sP').value);
@@ -286,16 +311,45 @@
       document.getElementById('vP').textContent = P;
       document.getElementById('vPh').textContent = ph.toFixed(1);
       document.getElementById('vRain').textContent = rain;
-      let best = crops[0], bestDist = Infinity;
-      crops.forEach(c => {
+      const scored = crops.map(c => {
         const d = Math.hypot((N - c.n) / 40, (P - c.p) / 40, (ph - c.ph) * 1.4, (rain - c.rain) / 80);
-        if (d < bestDist) { bestDist = d; best = c; }
-      });
-      const conf = Math.max(76, Math.min(99.2, 98.8 - bestDist * 7.5));
-      document.getElementById('cropPred').textContent = best.name;
+        return { name: c.name, d, w: Math.exp(-d * 1.6) };
+      }).sort((a, b) => a.d - b.d);
+      const totalW = scored.reduce((s, x) => s + x.w, 0) || 1;
+      const top = scored[0];
+      const conf = Math.max(76, Math.min(99.2, 98.8 - top.d * 7.5));
+      document.getElementById('cropPred').textContent = top.name;
       document.getElementById('cropConf').textContent = conf.toFixed(1) + '%';
+      if (barsEl) {
+        barsEl.replaceChildren(...scored.slice(0, 3).map(item => {
+          const pct = Math.max(4, Math.min(99, Math.round((item.w / totalW) * 100)));
+          const row = document.createElement('div'); row.className = 'ml-bar';
+          const lbl = document.createElement('span'); lbl.textContent = item.name;
+          const trk = document.createElement('span'); trk.className = 'ml-bar__track';
+          const fil = document.createElement('i'); fil.className = 'ml-bar__fill'; fil.style.width = `${pct}%`;
+          trk.appendChild(fil);
+          const val = document.createElement('span'); val.textContent = `${pct}%`;
+          row.append(lbl, trk, val);
+          return row;
+        }));
+      }
     };
-    ['sN', 'sP', 'sPh', 'sRain'].forEach(id => document.getElementById(id)?.addEventListener('input', predict));
+    ['sN', 'sP', 'sPh', 'sRain'].forEach(id => document.getElementById(id)?.addEventListener('input', () => {
+      document.querySelectorAll('#mlPresets .w-tab').forEach(x => x.classList.remove('on'));
+      predict();
+    }));
+    document.getElementById('mlPresets')?.addEventListener('click', e => {
+      const b = e.target.closest('[data-preset]');
+      const p = b && presets[b.dataset.preset];
+      if (!p) return;
+      document.getElementById('sN').value = p.n;
+      document.getElementById('sP').value = p.p;
+      document.getElementById('sPh').value = p.ph;
+      document.getElementById('sRain').value = p.rain;
+      document.querySelectorAll('#mlPresets .w-tab').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      predict();
+    });
     predict();
   }
 
@@ -307,12 +361,41 @@
       arch: `[PDF Upload] -> RecursiveTextSplitter(chunk=1000, overlap=150)\n             -> GeminiEmbeddings -> VectorStore.similarity_search(k=4)\n             -> Grounded Prompt -> Cited Stream Response`,
       query: `Query: "Compare Q3 operating cash flow in the uploaded annual report."\nMatched Chunks: doc_01#p14 (score 0.91), doc_01#p27 (score 0.88)\nAnswer: Grounded strictly to retrieved tables [p.14, p.27].`
     };
-    ragTabs.addEventListener('click', e => {
+    let liveCache = '';
+    ragTabs.addEventListener('click', async e => {
       const b = e.target.closest('[data-r]');
       if (!b) return;
       ragTabs.querySelectorAll('.w-tab').forEach(x => x.classList.remove('on'));
       b.classList.add('on');
-      ragOut.textContent = views[b.dataset.r] || views.arch;
+      const key = b.dataset.r;
+      if (key !== 'live') {
+        ragOut.classList.remove('w-pre--wrap');
+        ragOut.textContent = views[key] || views.arch;
+        return;
+      }
+      ragOut.classList.add('w-pre--wrap');
+      if (liveCache) { ragOut.textContent = liveCache; return; }
+      ragOut.textContent = 'Querying live Groq edge endpoint (/api/chat/)...';
+      try {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 5000);
+        const r = await fetch('/api/chat/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: 'In 2 crisp sentences, explain how Dev Patel built his Multi-PDF RAG and Travel Planner agents.', lens: 'aiml' }),
+          signal: ctrl.signal
+        });
+        clearTimeout(tid);
+        if (r.ok) {
+          const d = await r.json();
+          if (d?.live && d.answer) {
+            liveCache = `[LIVE · ${d.model || 'edge'}]\n${d.answer}`;
+            ragOut.textContent = liveCache;
+            return;
+          }
+        }
+      } catch (_) {}
+      ragOut.textContent = 'Offline fallback: Multi-PDF RAG uses PyPDFLoader + Gemini embeddings + InMemoryVectorStore; Travel Planner combines LangGraph + Groq LPU + Serper Google Search.';
     });
   }
 

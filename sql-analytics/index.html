@@ -89,6 +89,12 @@
   END AS loyalty_status
 FROM Orders
 GROUP BY customer_id;</pre>
+              <div class="w-tabs" id="sqlTierFilter" aria-label="Filter loyalty tier" style="margin-top:10px;">
+                <button type="button" class="w-tab on" data-tier="ALL">All Tiers</button>
+                <button type="button" class="w-tab" data-tier="Gold">Gold</button>
+                <button type="button" class="w-tab" data-tier="Silver">Silver</button>
+                <button type="button" class="w-tab" data-tier="Bronze">Bronze</button>
+              </div>
               <table class="w-table" id="sqlOut"></table>
             </div>
           </div>

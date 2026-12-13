@@ -77,6 +77,11 @@
               <span class="mon__path">ml://crop-recommender · sample browser estimator</span>
             </div>
             <div class="mon__screen">
+              <div class="w-tabs" id="mlPresets" aria-label="Soil climate presets">
+                <button type="button" class="w-tab on" data-preset="paddy">Monsoon Paddy</button>
+                <button type="button" class="w-tab" data-preset="cotton">Semi-Arid Cotton</button>
+                <button type="button" class="w-tab" data-preset="orchard">Hill Orchard</button>
+              </div>
               <div class="w-sliders">
                 <div class="w-slider">
                   <label><span>Nitrogen (N)</span><strong id="vN">90</strong></label>
@@ -100,6 +105,7 @@
                 <div class="w-kpi"><span>Proximity Score</span><strong id="cropConf">96.4%</strong></div>
                 <div class="w-kpi"><span>Prod Pipeline</span><strong>Pickle · NB</strong></div>
               </div>
+              <div class="ml-bars" id="mlBars" aria-live="polite"></div>
             </div>
           </div>
           <div class="mon__neck"></div>
