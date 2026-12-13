@@ -326,7 +326,7 @@
       about: 'Dev Patel · B.Tech CSE (Parul University) · Data Analyst & ML Engineer · Prodigy InfoTech Intern (Outstanding Remarks).',
       skills: 'Power BI, DAX, MySQL (3NF), Python, Pandas, NumPy, Scikit-learn, LangChain, LangGraph, Gemini, Groq.',
       projects: '1) power-bi-final (10K+ rows) · 2) ecommerce-sql-analysis (MySQL schema) · 3) Prodigy-InfoTech (500K+ rows, 5 notebooks) · 4) ML-Crop-Recommendation (22 classes) · 5) Gen_AI (Multi-PDF RAG) · 6) AI-Travel-Planner.',
-      certs: 'TATA GenAI & Data Vis · Deloitte Data Analytics · Nasscom thingQbator Chatbot · TechWar 2026.',
+      certs: 'TATA GenAI & Data Vis · Deloitte Data Analytics · Nasscom thingQbator Chatbot · TechWar 2026 · Labmentix LCAT (Dec 2026).',
       contact: 'Email: devpatel846211@gmail.com | Phone: +91 93289 77322 | github.com/Devpatel7777'
     };
     termForm.addEventListener('submit', e => {
