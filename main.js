@@ -355,16 +355,17 @@
   const NAV = [
     ['Home', 'home'],
     ['Power BI & BI', 0],
-    ['SQL Systems', 1],
-    ['ML Engineer', 2],
+    ['SQL & 500K EDA', 1],
+    ['ML Models', 2],
     ['GenAI & RAG', 3],
     ['Open Source CLI', 4],
     ['My story', 'about'],
+    ['Certificates', 'credentials'],
     ['Contact', null]
   ];
   const navm = $('#navm');
   $('#navList').innerHTML = NAV.map(([l, id], i) =>
-    `<li><button type="button" class="navm__item" style="--d:${i * 40 + 60}ms" data-i="${i}"><small>0${i + 1}</small><span>${l}</span></button></li>`
+    `<li><button type="button" class="navm__item" style="--d:${i * 40 + 60}ms" data-i="${i}"><small>${String(i + 1).padStart(2, '0')}</small><span>${l}</span></button></li>`
   ).join('');
   const openNav = () => { openLayer(navm, closeNav); setTimeout(() => $('#navClose')?.focus(), 60); };
   const closeNav = after => closeLayer(navm, typeof after === 'function' ? after : () => $('#menuBtn')?.focus());
@@ -1293,13 +1294,17 @@
       });
     });
     if (MOB.matches) { mShow(0); dinfo.classList.add('on'); mCur = mTarget(); mApply(); }
-    MOB.addEventListener?.('change', () => { mForce = -1; mShown = -1; mFromScroll(); mApply(); if (MOB.matches) dinfo.classList.add('on'); });
+    MOB.addEventListener?.('change', () => { mForce = -1; mShown = -1; mFromScroll(); mApply(); if (MOB.matches) { dinfo.classList.add('on'); secretUnit?.removeAttribute('inert'); } else if (!sec.classList.contains('reveal')) { secretUnit?.setAttribute('inert', ''); } });
 
     const SECRET = 4, secretUnit = units[SECRET];
     function reveal(on) {
       sec.classList.toggle('reveal', on);
-      if (secretUnit) { if (on) secretUnit.removeAttribute('inert'); else secretUnit.setAttribute('inert', ''); }
+      if (secretUnit) {
+        if (on || MOB.matches) secretUnit.removeAttribute('inert');
+        else secretUnit.setAttribute('inert', '');
+      }
     }
+    if (!MOB.matches) reveal(false);
 
     window.openDoor = i => {
       if (busy || inWall) return;
@@ -1438,10 +1443,13 @@
               doorsState[cur].s.set(0);
               $('#cord')?.classList.remove('away'); $('.hdr')?.classList.remove('away');
               busy = false; holdScroll(false);
-              if (afterLeave) { const f = afterLeave; afterLeave = null; setTimeout(f, 40); }
               if (cur === SECRET) {
+                reveal(false);
                 units[SECRET - 1].querySelector('.doorway').focus({ preventScroll: true });
-              } else doorsState[cur].way.focus({ preventScroll: true });
+              } else {
+                doorsState[cur].way.focus({ preventScroll: true });
+              }
+              if (afterLeave) { const f = afterLeave; afterLeave = null; setTimeout(f, 40); }
             }
           };
           requestAnimationFrame(step);
@@ -1467,6 +1475,21 @@
       if (pushed) { pushed = false; history.back(); } else leaveWall();
     });
     addEventListener('popstate', () => { if (inWall && !(history.state && history.state.wall)) { pushed = false; leaveWall(); } });
+    addEventListener('pageshow', e => {
+      cancelAnimationFrame(walkRaf);
+      busy = false; inWall = false; pushed = false; afterLeave = null;
+      holdScroll(false);
+      wallv.classList.remove('on', 'live');
+      veil.hidden = true;
+      sec.classList.remove('through', 'lift', 'focus');
+      if (!MOB.matches) reveal(false);
+      $('#cord')?.classList.remove('away'); $('.hdr')?.classList.remove('away');
+      zoomTarget().style.transform = '';
+      zoomTarget().style.transformOrigin = '';
+      units.forEach((u, k) => { u.classList.remove('on', 'press'); u.style.transform = ''; u.style.transition = ''; doorsState[k]?.s.set(0); });
+      document.title = DOC_TITLE;
+      if (e.persisted && MOB.matches) mApply();
+    });
     addEventListener('keydown', e => { if (e.key === 'Escape' && inWall && modal.hidden && navm.hidden) { if (pushed) { pushed = false; history.back(); } else leaveWall(); } });
     new MutationObserver(() => frames.forEach(f => {
       try { f?.contentWindow?.postMessage({ wall: 'mode', mode: getMode(), theme: getMode() }, SAME_ORIGIN); } catch (e) {}
@@ -2537,13 +2560,13 @@
   (function pageLoader() {
     const loader = $('#loader');
     const seen = (() => { try { return sessionStorage.getItem('dev-seen'); } catch (e) { return null; } })();
-    const hashJump = ['#works', '#about', '#contact'].includes(location.hash);
+    const hashJump = ['#works', '#about', '#credentials', '#contact'].includes(location.hash);
     if (!loader || reduced || seen || hashJump) {
       loader?.remove();
       document.body.classList.add('ready');
       requestAnimationFrame(() => {
         if (location.hash === '#contact') setTimeout(openModal, 350);
-        else if (location.hash === '#works' || location.hash === '#about') scrollToId(location.hash.slice(1));
+        else if (['#works', '#about', '#credentials'].includes(location.hash)) scrollToId(location.hash.slice(1));
         dispatchEvent(new Event('intro:ready'));
       });
       return;
