@@ -3,10 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dev Patel — SQL Architecture &amp; 500K EDA</title>
+  <title>Dev Patel — MySQL Relational Schemas &amp; 500K EDA</title>
+  <meta name="description" content="Normalized MySQL e-commerce schema with CTEs and window functions, plus 500,000+ record Python EDA from Prodigy InfoTech by Dev Patel." />
   <link rel="canonical" href="https://dev-7-patel-portfolio.vercel.app/sql-analytics/" />
+  <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dev-7-patel-portfolio.vercel.app/sql-analytics/" />
-  <meta property="og:title" content="Dev Patel — SQL Architecture &amp; 500K EDA" />
+  <meta property="og:title" content="Dev Patel — MySQL Relational Schemas &amp; 500K EDA" />
+  <meta property="og:description" content="Normalized MySQL e-commerce schema and 500,000+ record Python EDA across 5 datasets by Dev Patel." />
+  <meta property="og:image" content="https://dev-7-patel-portfolio.vercel.app/assets/og-banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dev Patel — MySQL Relational Schemas &amp; 500K EDA" />
+  <meta name="twitter:description" content="Normalized MySQL queries and 500K+ row Pandas EDA by Dev Patel." />
+  <meta name="twitter:image" content="https://dev-7-patel-portfolio.vercel.app/assets/og-banner.png" />
   <script src="../rooms/prepaint.js"></script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,19 +53,19 @@
     <section class="stack">
       <article class="card on">
         <div class="card__body">
-          <span class="card__kicker">01 / Database Engineering</span>
-          <h2>E-Commerce 6-Table 3NF SQL Analysis</h2>
+          <span class="card__kicker">01 / Relational Modeling</span>
+          <h2>E-Commerce MySQL Schema &amp; Window Analysis</h2>
           <p class="card__desc">
-            Designed an ACID-compliant 6-table relational schema (Customers, Orders, Items, Products, Payments, Categories) in MySQL. Built recursive CTEs, DENSE_RANK window queries, and reusable analytical views for cohort &amp; repeat-buyer retention.
+            <strong>Problem → Approach → Result:</strong> Modeled a normalized relational database (<code>ecommerce_management</code> on InnoDB with Foreign Keys across Categories, Products, Customers, Orders, Order_Items, Payments &amp; Shipping) and authored 15+ analytical queries using JOINs, CTEs, CASE tiers, and <code>RANK()</code> / <code>SUM() OVER()</code> window functions for cohort &amp; unshipped-order tracking.
           </p>
           <div class="tags">
             <span class="tag">MySQL 8.0</span>
-            <span class="tag">3NF Schema</span>
+            <span class="tag">3NF Normalization</span>
             <span class="tag">CTEs &amp; Windows</span>
-            <span class="tag">Views &amp; Indexes</span>
+            <span class="tag">Foreign Keys</span>
           </div>
           <div class="card__actions">
-            <a class="rbtn" href="https://github.com/Devpatel7777/ecommerce-sql-analysis" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+            <a class="rbtn" href="https://github.com/Devpatel7777/ecommerce-sql-analysis" target="_blank" rel="noopener noreferrer">View SQL Repo ↗</a>
           </div>
         </div>
 
@@ -65,23 +73,22 @@
           <div class="mon__bezel">
             <div class="mon__bar">
               <div class="mon__dots"><i></i><i></i><i></i></div>
-              <span class="mon__path">mysql://ecommerce_3nf</span>
+              <span class="mon__path">mysql://ecommerce_management · sample output</span>
             </div>
             <div class="mon__screen">
               <div class="w-tabs" id="sqlTabs">
-                <button type="button" class="w-tab on" data-q="ltv">Customer LTV</button>
-                <button type="button" class="w-tab" data-q="cat">Category Rank</button>
-                <button type="button" class="w-tab" data-q="ret">Monthly Cohort</button>
+                <button type="button" class="w-tab on" data-q="ltv">Loyalty CASE</button>
+                <button type="button" class="w-tab" data-q="cat">Running Total</button>
+                <button type="button" class="w-tab" data-q="ret">Rank &amp; Unshipped</button>
               </div>
-              <pre class="w-pre" id="sqlCode">WITH ltv AS (
-  SELECT c.customer_id, c.city, SUM(oi.net_total) AS total_spent
-  FROM customers c
-  JOIN orders o ON c.customer_id = o.customer_id
-  JOIN order_items oi ON o.order_id = oi.order_id
-  GROUP BY 1, 2
-)
-SELECT city, COUNT(*) AS buyers, ROUND(AVG(total_spent), 0) AS avg_ltv
-FROM ltv GROUP BY 1 ORDER BY avg_ltv DESC;</pre>
+              <pre class="w-pre" id="sqlCode">SELECT customer_id,
+  CASE
+    WHEN SUM(total_amount) &gt; 250000 THEN 'Gold'
+    WHEN SUM(total_amount) BETWEEN 20000 AND 50000 THEN 'Silver'
+    ELSE 'Bronze'
+  END AS loyalty_status
+FROM Orders
+GROUP BY customer_id;</pre>
               <table class="w-table" id="sqlOut"></table>
             </div>
           </div>
@@ -95,16 +102,16 @@ FROM ltv GROUP BY 1 ORDER BY avg_ltv DESC;</pre>
           <span class="card__kicker">02 / Internship · Outstanding Remarks</span>
           <h2>500,000+ Records EDA — Prodigy InfoTech</h2>
           <p class="card__desc">
-            Processed half a million raw records during my Data Science Internship (May–Jun 2026). Standardized string schemas, imputed missing continuous values, flagged IQR outliers, and produced clean visual EDA briefings.
+            <strong>Problem → Approach → Result:</strong> Raw public dumps had schema mismatches, nulls, and extreme outliers. Audited 500,000+ combined rows across 5 datasets (US Accidents, Bank Customer Data, World Population, Titanic, Twitter Sentiment) using Pandas shape/null diffs before/after IQR bounds, versioning all 5 notebooks on GitHub.
           </p>
           <div class="tags">
             <span class="tag">500K+ Records</span>
+            <span class="tag">5 Datasets</span>
             <span class="tag">Pandas / NumPy</span>
-            <span class="tag">Matplotlib</span>
-            <span class="tag">Seaborn</span>
+            <span class="tag">Matplotlib &amp; Seaborn</span>
           </div>
           <div class="card__actions">
-            <a class="rbtn" href="https://github.com/Devpatel7777" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+            <a class="rbtn" href="https://github.com/Devpatel7777/Prodigy-InfoTech" target="_blank" rel="noopener noreferrer">View Prodigy Repo &amp; Notebooks ↗</a>
           </div>
         </div>
 
@@ -112,21 +119,20 @@ FROM ltv GROUP BY 1 ORDER BY avg_ltv DESC;</pre>
           <div class="mon__bezel">
             <div class="mon__bar">
               <div class="mon__dots"><i></i><i></i><i></i></div>
-              <span class="mon__path">python://eda_pipeline_audit.py</span>
+              <span class="mon__path">python://prodigy_eda_audit.py</span>
             </div>
             <div class="mon__screen">
               <div class="w-kpis">
                 <div class="w-kpi"><span>Rows Audited</span><strong>500,000+</strong></div>
-                <div class="w-kpi"><span>Null Anomaly Fix</span><strong>99.8%</strong></div>
-                <div class="w-kpi"><span>Recognition</span><strong>Outstanding</strong></div>
+                <div class="w-kpi"><span>Notebooks</span><strong>5 Datasets</strong></div>
+                <div class="w-kpi"><span>Mentor Rating</span><strong>Outstanding</strong></div>
               </div>
-              <pre class="w-pre">pipeline = (
-  df.pipe(normalize_headers)
-    .pipe(impute_numeric_medians, cols=num_cols)
-    .pipe(clamp_iqr_outliers, factor=1.5)
-    .drop_duplicates(subset=['record_id'])
-)
-print(f"Verified rows ready: {len(pipeline):,}")</pre>
+              <pre class="w-pre">raw_rows = len(df)
+df = (df.pipe(normalize_headers)
+        .pipe(impute_numeric_medians, cols=num_cols)
+        .pipe(clamp_iqr_outliers, factor=1.5)
+        .drop_duplicates())
+print(f"Audited {raw_rows:,} -> Clean {len(df):,} rows")</pre>
             </div>
           </div>
           <div class="mon__neck"></div>

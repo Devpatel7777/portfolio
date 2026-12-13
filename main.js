@@ -160,25 +160,25 @@
 
   const RESUME_TRACKS = {
     aiml: {
-      idx: 'TRACK 01 · ATS VERIFIED PDF',
+      idx: 'TRACK 01 · 1-PAGE PDF',
       title: 'AI / ML & GenAI Engineer',
-      desc: 'Multi-PDF Vector RAG (Gemini), LangGraph workflows, Groq LPU inference, Serper agents, and XGBoost 5-fold CV pipelines.',
-      tags: ['LangGraph', 'Gemini RAG', 'Groq', 'XGBoost', 'PyTorch / Sklearn'],
+      desc: 'Multi-PDF RAG (Gemini + LangGraph), Groq + Serper AI Travel Planner, and 22-class Crop Recommendation ML pipelines.',
+      tags: ['LangGraph', 'Gemini RAG', 'Groq', 'Scikit-learn', 'Python & SQL'],
       url: 'assets/resumes/Dev_Patel_AI_ML_Resume.pdf',
       file: 'Dev_Patel_AI_ML_Resume.pdf'
     },
     ds: {
-      idx: 'TRACK 02 · ATS VERIFIED PDF',
+      idx: 'TRACK 02 · 1-PAGE PDF',
       title: 'Data Scientist',
-      desc: '5-fold CV (99.1% accuracy), IQR/Z-score feature engineering, K-Means & Decision Tree modeling on 500k+ Prodigy records.',
-      tags: ['Scikit-learn', 'XGBoost', '5-Fold CV', '500k+ EDA', 'K-Means'],
+      desc: '500K+ row EDA across 5 Prodigy InfoTech datasets, MinMaxScaler Scikit-learn pipelines, and 22-class crop prediction.',
+      tags: ['Scikit-learn', 'Pandas & NumPy', '500k+ EDA', 'Gaussian NB', 'MySQL'],
       url: 'assets/resumes/Dev_Patel_Data_Scientist_Resume.pdf',
       file: 'Dev_Patel_Data_Scientist_Resume.pdf'
     },
     analyst: {
-      idx: 'TRACK 03 · ATS VERIFIED PDF',
+      idx: 'TRACK 03 · 1-PAGE PDF',
       title: 'Data Analyst & BI',
-      desc: 'Executive Power BI Star Schema semantic models over 10k+ rows, DAX time-intelligence, 6-table 3NF MySQL & TATA/Deloitte sims.',
+      desc: 'Power BI Star Schema over 10k+ rows with DAX time-intelligence, normalized MySQL queries & TATA/Deloitte simulations.',
       tags: ['Power BI', 'DAX', 'MySQL 3NF', 'Window Functions', 'Python EDA'],
       url: 'assets/resumes/Dev_Patel_Data_Analyst_Resume.pdf',
       file: 'Dev_Patel_Data_Analyst_Resume.pdf'
@@ -271,14 +271,28 @@
     $('#eqMailtoLink').href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     navigator.clipboard?.writeText(lastMailText).catch(() => {});
 
+    let sentDirect = false;
     try {
-      await fetch('/api/contact/', {
+      const apiRes = await fetch('/api/contact/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, role, message })
       });
+      if (apiRes.ok) {
+        const resData = await apiRes.json();
+        sentDirect = Boolean(resData?.delivered);
+      }
     } catch (_) {}
 
+    const msTitle = $('#mSuccess h2');
+    const msNote = $('#eqCopyNote');
+    if (sentDirect) {
+      if (msTitle) msTitle.textContent = 'Message sent to Dev ✓';
+      if (msNote) msNote.textContent = 'Delivered directly to Dev, with a backup copy in your clipboard and Gmail Web option below.';
+    } else {
+      if (msTitle) msTitle.textContent = 'Message ready to send';
+      if (msNote) msNote.textContent = 'Your details are formatted and copied to clipboard — click Open in Gmail Web below to send directly.';
+    }
     if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = prevBtnTxt; }
     $('#mFormWrap').hidden = true;
     $('#mSuccess').hidden = false;
@@ -906,9 +920,9 @@
 
   /* ---------- Flip Calendar ---------- */
   (function flipCalendar() {
-    const SKILLS = ['GenAI Engineer', 'AI / ML Engineer', 'Data Scientist', 'Data Analyst', 'SQL Architect'];
+    const SKILLS = ['GenAI Engineer', 'AI / ML Engineer', 'Data Scientist', 'Data Analyst', 'Python / SQL Dev'];
     const HOLD = 1750, FLIP = 1220;
-    const cal = $('#cal');
+    const cal = $('#cal'), calPrefix = $('#calPrefix');
     if (!cal) return;
     const body = $('.cal__body', cal), leaf = $('.cal__leaf', cal);
     const under = $('[data-under]', cal), face = $('.cal__face', cal);
@@ -916,12 +930,17 @@
     const n = SKILLS.length;
     let i = activePreset ? activePreset.calIdx : 0, started = false;
 
+    const updateArticle = idx => {
+      if (!calPrefix) return;
+      calPrefix.textContent = /^[aeiou]/i.test(SKILLS[idx]) ? 'I am an' : 'I am a';
+    };
     const paint = (page, k) => {
       $('.cal__word', page).textContent = SKILLS[k];
       $('.cal__no', page).textContent = `${String(k + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
     };
     paint(face, i);
     paint(under, (i + 1) % n);
+    updateArticle(i);
 
     function fit() {
       cal.style.fontSize = '';
@@ -945,7 +964,7 @@
     function flip() {
       if (document.hidden) { setTimeout(flip, 600); return; }
       const next = (i + 1) % n;
-      if (reduced) { i = next; paint(face, i); paint(under, (i + 1) % n); setTimeout(flip, HOLD + 600); return; }
+      if (reduced) { i = next; paint(face, i); updateArticle(i); paint(under, (i + 1) % n); setTimeout(flip, HOLD + 600); return; }
       face.animate([{ opacity: 1 }, { opacity: 1, offset: .285 }, { opacity: 0, offset: .295 }, { opacity: 0 }], { duration: FLIP, easing: 'linear', fill: 'forwards' });
       $('.cal__rear', leaf).animate([{ filter: 'brightness(1)' }, { filter: 'brightness(1.02)', offset: .29 }, { filter: 'brightness(.96)', offset: .45 }, { filter: 'brightness(.9)' }], { duration: FLIP, easing: 'linear', fill: 'forwards' });
       const a = leaf.animate([{ transform: 'translateZ(.004em) rotateX(0deg)' }, { transform: 'translateZ(.004em) rotateX(352deg)' }], { duration: FLIP, easing: 'cubic-bezier(.5,.05,.2,1)', fill: 'forwards' });
@@ -954,6 +973,7 @@
       a.onfinish = () => {
         i = next;
         paint(face, i);
+        updateArticle(i);
         leaf.getAnimations({ subtree: true }).forEach(x => x.cancel());
         cal.querySelectorAll('.cal__shade').forEach(sh => sh.getAnimations().forEach(x => x.cancel()));
         paint(under, (i + 1) % n);
@@ -1046,13 +1066,13 @@
   (function doors() {
     const ROUTES = ['power-bi/', 'sql-analytics/', 'machine-learning/', 'genai-agents/', 'system-terminal/'];
     const SLUGS = ['power-bi', 'sql-analytics', 'machine-learning', 'genai-agents', 'system-terminal'];
-    const TITLES = ['Power BI & BI', 'SQL Architecture', 'Machine Learning', 'GenAI & Agents', 'Open Source & CLI'];
+    const TITLES = ['Power BI & BI', 'SQL & 500K EDA', 'Machine Learning', 'GenAI & Agents', 'Open Source & CLI'];
     const INFO = [
-      ['Power BI & BI', 'Star Schema · 10,000+ Sales Rows', ['10,000+ sales rows modeled', 'Star-schema tables & DAX', 'Time-intelligence YoY KPIs', 'Retention & margin drilldowns', 'Live telemetry simulator']],
-      ['SQL Architecture', 'From 3NF Schemas to 500k EDA', ['6-table 3NF MySQL schema', 'Recursive CTEs & windows', '500,000+ Prodigy records audited', 'COALESCE & outlier pruning', 'Interactive MySQL query runner']],
-      ['Machine Learning', '22-Class Crop Classification', ['Scikit-learn & XGBoost pipelines', '22-class Crop Recommendation', '5-fold cross-validation', 'IQR & Z-score scaling', 'Live Soil N-P-K predictor']],
-      ['GenAI & Agents', 'Multi-PDF RAG · LangGraph', ['Multi-PDF Vector RAG suite', 'Gemini API dense embeddings', 'AI Travel Planner (Groq LPU)', 'Serper real-time search tools', 'thingQbator enterprise chatbot']],
-      ['Open Source & CLI', '34+ Repos · DP-Systems Shell', ['Interactive DP-Systems CLI (~$)', '34+ public GitHub repos', 'TATA, Deloitte & TechWar 2026', 'Verified timeline 2019–2026', '3 tailored PDF resumes']]
+      ['Power BI & BI', 'Star Schema · 10,000+ Sales Rows', ['10,000+ sample sales rows', 'Star-schema tables & DAX', 'Fixed YoY SAMEPERIODLASTYEAR', 'Retention & margin metrics', 'Interactive region slicer']],
+      ['SQL & 500K EDA', 'Normalized MySQL & Prodigy EDA', ['Normalized MySQL InnoDB schema', 'JOINs, CTEs, CASE & RANK()', '500K+ rows across 5 datasets', 'Pandas & NumPy validation', 'Prodigy-InfoTech 5 notebooks']],
+      ['Machine Learning', '22-Class Crop Classification', ['Scikit-learn MinMaxScaler pipeline', '22-class Crop Recommendation', 'NB, KNN & LogReg comparison', 'Fold-isolated validation split', 'Sample Soil N-P-K estimator']],
+      ['GenAI & Agents', 'Multi-PDF RAG · LangGraph', ['Multi-PDF Vector RAG chatbot', 'Gemini API + InMemoryVectorStore', 'AI Travel Planner (Groq + Serper)', 'Smart Study Buddy generator', 'thingQbator enterprise chatbot']],
+      ['Open Source & CLI', '35+ Repos · DP-Systems Shell', ['Interactive DP-Systems CLI (~$)', '35 public GitHub repositories', 'TATA, Deloitte & TechWar 2026', 'Timeline & project proofs', '3 role-tailored PDF resumes']]
     ];
 
     const sec = $('#works');
@@ -1130,7 +1150,19 @@
     const lift = () => { if (!sec.classList.contains('lift')) sec.classList.add('lift'); };
     sec.addEventListener('pointerenter', lift);
     doorsState.forEach((d, i) => {
-      d.way.addEventListener('focus', () => { lift(); warm(i); });
+      d.way.addEventListener('focus', () => {
+        lift(); warm(i);
+        if (d.way.matches?.(':focus-visible') && !busy) {
+          d.s.set(.1);
+          window.__doorHover?.(i);
+        }
+      });
+      d.way.addEventListener('blur', () => {
+        if (!busy) {
+          d.s.set(0);
+          window.__doorHover?.(-1);
+        }
+      });
       d.way.addEventListener('pointerenter', () => warm(i));
       if (canHover) {
         d.way.addEventListener('mouseenter', () => { if (!busy) d.s.set(.1); });
@@ -1842,56 +1874,56 @@
       {
         id: 'genai-rag', title: 'Multi-PDF Vector RAG & LangGraph Agents', door: 3, resume: 'aiml',
         tags: ['genai', 'rag', 'llm', 'gemini', 'groq', 'langgraph', 'langchain', 'agent', 'travel', 'serper', 'vector', 'embedding', 'chatbot', 'hallucination', 'prompt', 'thingqbator', 'aiml', 'ai', 'ml', 'fastapi', 'streamlit'],
-        kpis: [['Top-k = 4', 'Grounded Chunks'], ['280ms', 'Serper Live Search'], ['410ms', 'Groq LPU Inference']],
-        skills: ['Gemini Vector RAG', 'LangGraph', 'Groq LPU', 'Serper Agents'],
-        followups: [['ml', 'Show 99.1% ML benchmarks'], ['hiring', 'Availability & notice period']],
-        text: 'Dev builds **production GenAI systems** designed to eliminate hallucinations with mathematical grounding. His **Multi-PDF Vector RAG Suite** chunks documents via recursive `1000/150` token splits and Gemini embeddings with strict page-level citation anchors, while his **LangGraph Travel Planner** pairs Groq LPUs (~410ms turnaround) with live Serper search for sub-second multi-step tool orchestration.',
-        bullets: ['**Deterministic Grounding:** Verifiable source citations stop unverified LLM generation', '**Autonomous Routing:** LangGraph state machine handles conditional tool branches and error recovery']
+        kpis: [['Multi-PDF', 'PyPDFLoader RAG'], ['LangGraph', 'Stateful Agent'], ['Serper API', 'Live Web Search']],
+        skills: ['Gemini Embeddings', 'LangGraph', 'Groq LLM', 'Serper Agents'],
+        followups: [['ml', 'View Crop ML pipeline'], ['hiring', 'Availability & notice period']],
+        text: 'Dev builds **production GenAI systems** grounded in uploaded documents and live search tools. His **Gen_AI suite** (AI Coach + Smart Study Buddy) uses RecursiveCharacterTextSplitter (`1000/150`), Google Gemini embeddings, InMemoryVectorStore, LangGraph, and Groq, while his **AI Travel Planner** adds live Serper search tools.',
+        bullets: ['**Grounded RAG:** Retrieves context chunks directly from uploaded PDFs via Gemini embeddings', '**Live Tool-Calling:** LangGraph + Serper API combines web search with fast Groq inference']
       },
       {
-        id: 'ml-crop', title: 'Supervised ML & 5-Fold Cross-Validation', door: 2, resume: 'ds',
-        tags: ['ml', 'xgboost', 'scikit', 'sklearn', 'random', 'forest', 'gaussian', 'classification', 'regression', 'crop', 'boston', 'housing', 'iqr', 'zscore', 'cross', 'validation', 'cv', '99.1', 'feature', 'scientist', 'ds', 'model', 'python'],
-        kpis: [['99.1%', 'Gaussian NB 5-Fold CV'], ['99.0%', 'XGBoost 5-Fold CV'], ['22 Classes', 'Crop Classifier']],
-        skills: ['XGBoost', 'Scikit-learn', '5-Fold CV', 'IQR / Z-Score'],
+        id: 'ml-crop', title: 'Supervised ML · 22-Class Crop Recommendation', door: 2, resume: 'ds',
+        tags: ['ml', 'scikit', 'sklearn', 'random', 'gaussian', 'knn', 'classification', 'regression', 'crop', 'boston', 'housing', 'minmax', 'scaler', 'validation', 'cv', 'feature', 'scientist', 'ds', 'model', 'python'],
+        kpis: [['22 Classes', 'Agronomy Target'], ['MinMaxScaler', 'Fold-Isolated'], ['Pickle + App', 'Streamlit Serving']],
+        skills: ['Scikit-learn', 'Gaussian NB', 'KNN & LogReg', 'MinMaxScaler'],
         followups: [['rag', 'Inspect Multi-PDF RAG stack'], ['eda', 'View 500k+ internship EDA']],
-        text: 'Dev implements **zero-data-leakage ML pipelines** with strict statistical validation. He engineered a 22-class Crop Recommendation classifier achieving **99.1% 5-Fold Cross-Validation** (benchmarked across GaussianNB, XGBoost, KNN & LogReg), isolating StandardScaler and IQR bounds strictly inside each validation fold to guarantee high test-time generalization with sub-2.1ms CPU inference.',
-        bullets: ['**Zero-Leak Protocol:** Feature scaling fit strictly on training folds to prevent target contamination', '**Production Inference:** Ultra-lightweight sub-2.1ms CPU latency served in an interactive Streamlit UI']
+        text: 'Dev builds **leakage-safe Scikit-learn ML pipelines**. On the 2,200-row public Crop Recommendation benchmark (7 soil & climate features, 22 crops), he isolated `MinMaxScaler` inside training folds, evaluated Logistic Regression, Gaussian Naive Bayes, and KNN, and deployed the serialized Pickle model in Streamlit.',
+        bullets: ['**Fold-Isolated Scaling:** Scaler fits strictly on training splits to prevent validation leakage', '**Interpretable Signals:** Rainfall, Humidity, and Soil N-P-K ratios drive classification separation']
       },
       {
         id: 'eda-prodigy', title: 'Prodigy InfoTech Data Science Internship', door: 1, resume: 'ds',
-        tags: ['prodigy', 'internship', 'intern', 'experience', '500k', '500000', 'eda', 'kmeans', 'clustering', 'decision', 'sentiment', 'outstanding', 'clean', 'noise', '30%', 'pandas', 'numpy'],
-        kpis: [['500,000+', 'Records Audited'], ['99.8%', 'Anomaly Cleanup'], ['Outstanding', 'Mentor Remarks']],
-        skills: ['500k+ Row EDA', 'Pandas & SQL', 'K-Means', 'Decision Trees'],
-        followups: [['role:ds', 'View Data Scientist fit'], ['ml', 'See 99.1% ML benchmarks']],
-        text: 'During his Data Science internship at **Prodigy InfoTech**, Dev earned **"Outstanding Remarks"** by auditing **500,000+ raw records**, creating automated Python/SQL sanitizers that slashed pipeline noise by **30%**, and deploying Decision Tree and K-Means segmentation models that delivered high-confidence cohort intelligence directly to engineering mentors.',
-        bullets: ['**Scale Under Pressure:** Automated IQR & median imputation routines across high-cardinality feeds', '**Mentorship Recognition:** Awarded highest performance tier for data integrity and speed to insight']
+        tags: ['prodigy', 'internship', 'intern', 'experience', '500k', '500000', 'eda', 'decision', 'sentiment', 'outstanding', 'clean', 'pandas', 'numpy', 'titanic', 'accidents'],
+        kpis: [['500,000+', 'Rows Audited'], ['5 Datasets', 'Versioned Repo'], ['Outstanding', 'Mentor Remarks']],
+        skills: ['500k+ Row EDA', 'Pandas & NumPy', 'Matplotlib', 'Seaborn & Folium'],
+        followups: [['role:ds', 'View Data Scientist fit'], ['ml', 'See Crop ML pipeline']],
+        text: 'During his Data Science Internship at **Prodigy InfoTech**, Dev earned **Outstanding Remarks** by auditing **500,000+ rows across 5 public datasets** (Bank Customer Data, US Accidents, World Population, Titanic Survival, Twitter Sentiment) across 5 reproducible notebooks on GitHub (`Devpatel7777/Prodigy-InfoTech`).',
+        bullets: ['**Schema & Null Audits:** Standardized headers, checked missingness, and handled IQR outliers in Pandas', '**Visual Briefings:** Built clear Seaborn, Matplotlib & Folium risk-hotspot reports for stakeholders']
       },
       {
         id: 'bi-powerbi', title: 'Power BI Star Schema & DAX Engine', door: 0, resume: 'analyst',
-        tags: ['powerbi', 'power', 'bi', 'dax', 'star', 'schema', 'dashboard', 'kpi', 'yoy', 'revenue', 'ecommerce', '10k', '10420', 'analyst', 'tata', 'deloitte', 'visual'],
-        kpis: [['10,420+', 'Orders Modeled'], ['₹48.6L', 'Tracked Revenue'], ['31.4%', 'Average Margin']],
-        skills: ['Power BI', 'DAX YoY', 'Star Schema', 'TATA & Deloitte Sims'],
+        tags: ['powerbi', 'power', 'bi', 'dax', 'star', 'schema', 'dashboard', 'kpi', 'yoy', 'revenue', 'ecommerce', '10k', 'analyst', 'tata', 'deloitte', 'visual'],
+        kpis: [['10,000+', 'Sales Records'], ['8 KPIs', 'Regional & Cohort'], ['TATA / Deloitte', 'Verified Sims']],
+        skills: ['Power BI', 'DAX YoY', 'Star Schema', 'Power Query ETL'],
         followups: [['role:analyst', 'Analyst fit breakdown'], ['eda', '500k+ SQL & EDA proof']],
-        text: 'Dev designs **executive decision portals** that replace spreadsheet guesswork with clean semantic modeling. He structured **10,420+ e-commerce transactions (₹48.6L revenue, 31.4% gross margin)** into an optimized Star Schema with custom DAX time-intelligence (YoY delta, AOV, cohort retention) aligned with TATA GenAI and Deloitte analytics standards.',
-        bullets: ['**Star Architecture:** FactSales normalized with integer keys across Date, Product, and Customer dimensions', '**Instant Drilldown:** Sub-second filter propagation across West, South, and East regional cohorts']
+        text: 'Dev designs **executive BI dashboards** built on clean star schemas. His **Sales Analytics Dashboard** models 10,000+ sales transactions across 4 categories and 8 KPIs with DAX time-intelligence (`[Net Revenue]` + `SAMEPERIODLASTYEAR`) alongside TATA and Deloitte analytics simulations.',
+        bullets: ['**Star Architecture:** FactSales linked cleanly to Customer, Product & Region dimensions', '**Decision Framing:** Designed clear YoY variance and regional margin tracking for stakeholder cadence']
       },
       {
-        id: 'sql-3nf', title: 'MySQL 3NF Architecture & Query Engine', door: 1, resume: 'analyst',
-        tags: ['sql', 'mysql', 'postgresql', 'postgres', '3nf', 'cte', 'window', 'rank', 'lag', 'coalesce', 'database', 'oltp', 'olap', 'schema'],
-        kpis: [['6 Tables', 'ACID 3NF Model'], ['DENSE_RANK', 'Window Analytics'], ['38.4%', 'Peak Cohort Repeat']],
-        skills: ['MySQL 8.0', 'Recursive CTEs', 'Window Functions', '3NF Modeling'],
+        id: 'sql-3nf', title: 'MySQL E-Commerce Schema & Query Engine', door: 1, resume: 'analyst',
+        tags: ['sql', 'mysql', 'postgresql', 'postgres', '3nf', 'cte', 'window', 'rank', 'case', 'database', 'oltp', 'olap', 'schema'],
+        kpis: [['InnoDB 3NF', 'Normalized Schema'], ['RANK() / SUM()', 'Window Queries'], ['15+ Queries', 'Cohort & Shipping']],
+        skills: ['MySQL 8.0', 'CTEs & Subqueries', 'Window Functions', 'Foreign Keys'],
         followups: [['role:analyst', 'Open Power BI + SQL fit'], ['eda', '500k+ Pandas & SQL audit']],
-        text: 'Dev architects **high-performance relational backbones**. He modeled a normalized **6-table 3NF MySQL/PostgreSQL architecture** leveraging recursive CTEs, analytical window ranking (`DENSE_RANK`, `LAG`), defensive `COALESCE` null handling, and cohort repeat retention views that bridge high-frequency OLTP writes with sub-second analytical reporting.',
-        bullets: ['**3NF Normalization:** Zero write anomalies with clean surrogate keys and transactional integrity', '**Analytical Depth:** Complex recursive CTEs calculate customer lifetime value and churn velocity']
+        text: 'Dev models **normalized relational databases** using InnoDB Foreign Keys across Categories, Products, Customers, Orders, Order_Items, Payments, and Shipping, authoring 15+ MySQL analytical queries using `JOIN`s, CTEs, `CASE` loyalty tiers, and `RANK()`/`SUM() OVER()` window functions.',
+        bullets: ['**Relational Integrity:** Strict PRIMARY KEY / FOREIGN KEY / NOT NULL constraints in MySQL', '**Operational Analytics:** Loyalty segmentation, cumulative revenue totals, and unshipped-order alerts']
       },
       {
         id: 'profile-hiring', title: 'Education, Notice Period & Direct Reach', door: 4, resume: 'aiml',
-        tags: ['hire', 'hiring', 'available', 'availability', 'join', 'immediate', 'notice', 'relocate', 'location', 'ahmedabad', 'vadodara', 'remote', 'degree', 'btech', 'parul', 'diploma', 'contact', 'email', 'phone', 'github', 'repos', '34', 'ctc', 'who', 'dev', 'patel'],
-        kpis: [['Immediate', 'Notice Period'], ['B.Tech ’25', 'Parul Univ. CSE'], ['34+ Repos', 'Public GitHub']],
+        tags: ['hire', 'hiring', 'available', 'availability', 'join', 'immediate', 'notice', 'relocate', 'location', 'ahmedabad', 'vadodara', 'remote', 'degree', 'btech', 'parul', 'diploma', 'contact', 'email', 'phone', 'github', 'repos', '35', 'ctc', 'who', 'dev', 'patel'],
+        kpis: [['Immediate', 'Notice Period'], ['B.Tech ’25', 'Parul Univ. CSE'], ['35 Repos', 'Public GitHub']],
         skills: ['Immediate Joiner', 'Ahmedabad / Remote', 'Relocation Ready'],
         followups: [['whyhire', 'Why hire Dev over other grads?'], ['rag', 'Inspect GenAI & RAG stack']],
-        text: 'Dev Patel graduated **B.Tech CSE (2022–2025, Parul University)** following a Diploma in CE (Growmore, 2019–2022). He is an **immediate joiner (0-day notice)** based in Ahmedabad/Gandhinagar, fully open to relocate across India or contribute remotely. Backed by **34+ public GitHub repositories** and 3 specialized ATS single-page resumes, he brings immediate velocity.',
-        bullets: ['**Direct Channel:** `+91 93289 77322` · `devpatel846211@gmail.com`', '**Verified Credentials:** Prodigy InfoTech Intern (Outstanding Remarks) · TATA · Deloitte · Nasscom thingQbator']
+        text: 'Dev Patel holds a **B.Tech in CSE (2022–2025, Parul University)** after a Diploma in CE (Growmore, 2019–2022). He is an **immediate joiner (0-day notice)** based in Ahmedabad/Gandhinagar, open to relocate across India or work remotely, with **35 public GitHub repositories**.',
+        bullets: ['**Direct Channel:** `+91 93289 77322` · `devpatel846211@gmail.com`', '**Credentials:** Prodigy InfoTech Intern (Outstanding Remarks) · TATA · Deloitte · Nasscom thingQbator']
       }
     ];
 
@@ -1900,10 +1932,10 @@
         userLabel: 'Evaluate Dev for GenAI & AI/ML Engineer',
         intent: 'role_fit: genai_aiml',
         score: 97,
-        text: '🚀 **High-Conviction Fit for GenAI & AI/ML Engineering Roles** — Dev bridges data science discipline with production agent engineering. He builds grounded Multi-PDF RAG suites (Gemini embeddings + page citations) and real-time LangGraph agents alongside mathematically rigorous 99.1% 5-fold CV classifiers.',
-        bullets: [KB[0].text, '**ML Rigor:** 99.1% 5-fold CV Crop classifier + 500,000+ row internship data audit'],
+        text: '🚀 **Strong Fit for GenAI & AI/ML Roles** — Combines Multi-PDF RAG (Gemini embeddings + LangGraph + Groq) and Serper tool-calling agents with leakage-safe Scikit-learn ML pipelines and 500k+ row Python auditing.',
+        bullets: [KB[0].text, '**ML Pipeline Rigor:** 22-class Crop classifier using `MinMaxScaler` fit strictly inside training folds'],
         kpis: KB[0].kpis,
-        skills: ['Gemini Vector RAG', 'LangGraph', 'Groq LPU', 'XGBoost', 'Python'],
+        skills: ['Gemini Embeddings', 'LangGraph', 'Groq LLM', 'Scikit-learn', 'Python'],
         followups: KB[0].followups,
         resumes: ['aiml'],
         door: 3,
@@ -1913,10 +1945,10 @@
         userLabel: 'Evaluate Dev for Data Scientist',
         intent: 'role_fit: data_scientist',
         score: 96,
-        text: '📊 **High-Conviction Fit for Data Scientist Roles** — Proven at scale with 500,000+ audited records during his Prodigy InfoTech internship (*Outstanding Remarks*), paired with zero-data-leakage 5-fold cross-validation modeling and production vector retrieval.',
-        bullets: ['**Supervised ML:** 99.1% 5-fold CV accuracy with fold-isolated scaling + IQR/Z-score outlier gates', '**GenAI Edge:** Multi-PDF Vector RAG & LangGraph tool calling for automated document extraction'],
+        text: '📊 **Strong Fit for Data Scientist Roles** — Proven at scale across **500,000+ rows in 5 public datasets** during his Prodigy InfoTech internship (*Outstanding Remarks*), paired with Scikit-learn supervised modeling and RAG workflows.',
+        bullets: ['**Supervised ML:** 22-class Crop classifier comparing Gaussian NB, KNN & Logistic Regression with `MinMaxScaler`', '**GenAI Edge:** Multi-PDF Vector RAG & LangGraph tool orchestration'],
         kpis: KB[2].kpis,
-        skills: ['500k+ Row EDA', 'Scikit-learn', 'XGBoost', 'K-Means', 'SQL'],
+        skills: ['500k+ Row EDA', 'Scikit-learn', 'Pandas & NumPy', 'MySQL', 'Python'],
         followups: KB[2].followups,
         resumes: ['ds'],
         door: 2,
@@ -1926,8 +1958,8 @@
         userLabel: 'Evaluate Dev for Data Analyst & BI',
         intent: 'role_fit: data_analyst',
         score: 97,
-        text: '📈 **High-Conviction Fit for Data Analyst & BI Roles** — Builds executive Power BI Star Schemas with custom DAX YoY time-intelligence, 6-table 3NF MySQL analytical models with recursive CTEs, and verified TATA & Deloitte simulation credentials.',
-        bullets: ['**SQL Precision:** Recursive CTEs, `DENSE_RANK` window ranking & cohort retention aggregations', '**Scale & Cleanliness:** Audited 500k+ records, cutting pipeline noise by 30% with Python & SQL'],
+        text: '📈 **Strong Fit for Data Analyst & BI Roles** — Builds Power BI Star Schemas with DAX time-intelligence, normalized MySQL queries (`JOIN`s, CTEs, `CASE`, `RANK()` windows), and TATA/Deloitte analytics simulations.',
+        bullets: ['**SQL Depth:** Normalized InnoDB e-commerce schema with running totals, loyalty segmentation & shipping alerts', '**EDA Scale:** Audited 500,000+ rows across 5 datasets in Python & Pandas'],
         kpis: KB[3].kpis,
         skills: ['Power BI', 'DAX YoY', 'MySQL 3NF', 'Python EDA'],
         followups: KB[3].followups,
@@ -1939,11 +1971,11 @@
         userLabel: null,
         intent: 'executive_brief',
         score: 98,
-        text: '👋 **Dev Patel — High-Impact Technical Dossier:** B.Tech CSE (`Parul ’25`) & Prodigy InfoTech Data Science Intern (*Outstanding Remarks*, `500k+` records). Dev pairs **data engineering scale** with **zero-leakage ML (99.1% CV)** and **grounded GenAI RAG agents**. Immediate joiner ready to ship high-impact software on Day 1.',
-        bullets: ['**GenAI & Agents:** Gemini Multi-PDF RAG with page citations + LangGraph tool routing (~410ms Groq turnaround)', '**ML Rigor:** 99.1% 5-fold CV Crop classifier with isolated StandardScaler (sub-2.1ms inference)', '**Data & BI:** 10,420+ row Power BI Star Schema (`₹48.6L` tracked) + 6-table 3NF MySQL CTEs'],
-        kpis: [['Immediate', 'Notice Period'], ['500k+ Rows', 'Audited @ Prodigy'], ['99.1% CV', 'Zero Leakage ML']],
-        skills: ['GenAI & RAG', 'LangGraph', 'Scikit-learn', 'Power BI / DAX', 'MySQL 3NF'],
-        followups: [['whyhire', 'Why hire Dev over other grads?'], ['rag', 'How is Multi-PDF RAG built?'], ['hiring', 'Notice period & contact']],
+        text: '👋 **Dev Patel — Technical Overview:** B.Tech CSE (`Parul ’25`) & Prodigy InfoTech Data Science Intern (*Outstanding Remarks*, `500k+` rows across 5 datasets). Combines **Power BI + MySQL analytics**, **Scikit-learn pipelines**, and **Multi-PDF LangGraph RAG** with 0-day immediate availability.',
+        bullets: ['**GenAI & Agents:** Multi-PDF Gemini Vector RAG (`AI Coach`), Smart Study Buddy & Groq + Serper Travel Agent', '**ML & EDA:** 500k+ row Prodigy-InfoTech 5-notebook audit + 22-class Crop classifier (`MinMaxScaler`)', '**BI & SQL:** 10,000+ row Power BI Star Schema + normalized MySQL `ecommerce_management` analytics'],
+        kpis: [['Immediate', 'Notice Period'], ['500k+ Rows', '5 Prodigy Notebooks'], ['35 Repos', 'Public GitHub']],
+        skills: ['GenAI & RAG', 'LangGraph', 'Scikit-learn', 'Power BI / DAX', 'MySQL'],
+        followups: [['whyhire', 'Why hire Dev?'], ['rag', 'How is Multi-PDF RAG built?'], ['hiring', 'Notice period & contact']],
         resumes: ['aiml', 'ds', 'analyst'],
         door: 3,
         chunks: [{ id: 'profile-hiring', score: .98 }, { id: 'genai-rag', score: .94 }, { id: 'eda-prodigy', score: .91 }]
@@ -1952,11 +1984,11 @@
         userLabel: 'Why should we hire Dev Patel?',
         intent: 'candidate_value_proposition',
         score: 99,
-        text: '🔥 **3 Reasons Dev Patel delivers immediate ROI over typical junior engineers:**\n1. **Proven Scale:** In his Prodigy InfoTech internship, he didn’t just train toy models—he audited **500,000+ raw records**, cutting pipeline noise by **30%** with automated Python/SQL sanitizers (*Outstanding Remarks*).\n2. **Zero-Leakage ML & GenAI Systems:** He understands real-world machine learning pitfalls (strictly isolating StandardScaler and IQR bounds inside each CV fold for 99.1% accuracy) and builds production RAG pipelines with verifiable citations.\n3. **Full-Stack Data Fluency:** Seamless across 6-table 3NF databases, executive Power BI DAX dashboards, and autonomous LangGraph agents.',
-        bullets: ['**Speed to Ship:** Immediate joiner (0-day notice), 34+ public GitHub repos, ready to contribute from week one', '**Dual Discipline:** Bridges backend data engineering with user-facing AI interfaces'],
-        kpis: [['Immediate', '0-Day Notice'], ['500k+ Rows', 'Real Audit'], ['99.1% ML', 'Zero Data Leak']],
-        skills: ['Immediate Value', 'Clean Code', 'Zero Leakage', 'Autonomous Agents'],
-        followups: [['rag', 'Inspect Multi-PDF RAG stack'], ['ml', 'View 99.1% ML proof'], ['hiring', 'Notice & Contact Dev']],
+        text: '🔥 **3 concrete proofs Dev Patel contributes fast from Day 1:**\n1. **Verified Multi-Dataset EDA:** During his Prodigy InfoTech internship, he cleaned and documented **500,000+ rows across 5 public datasets** in 5 versioned GitHub notebooks (*Outstanding Remarks*).\n2. **Sound ML & SQL Basics:** He avoids common beginner traps (like fitting `MinMaxScaler` on validation data, or writing broken scalar `VAR` DAX expressions) and writes normalized MySQL queries (`RANK()`, running totals, unshipped alerts).\n3. **Hands-On GenAI Stack:** Ships complete Multi-PDF RAG apps with LangGraph, Gemini embeddings, Groq, and Serper search.',
+        bullets: ['**Zero Notice:** Available immediately in Ahmedabad / remote / relocation across India', '**35 Public Repos:** Every headline project is inspectable directly on GitHub (`Devpatel7777`)'],
+        kpis: [['Immediate', '0-Day Notice'], ['500k+ Rows', '5 Notebooks'], ['35 Repos', 'Public Code']],
+        skills: ['Immediate Joiner', 'Clean SQL & DAX', 'Leakage-Safe ML', 'LangGraph RAG'],
+        followups: [['rag', 'Inspect Multi-PDF RAG stack'], ['ml', 'View Crop ML pipeline'], ['hiring', 'Notice & Contact Dev']],
         resumes: ['aiml', 'ds', 'analyst'],
         door: 3,
         chunks: [{ id: 'genai-rag', score: .99 }, { id: 'eda-prodigy', score: .97 }, { id: 'ml-crop', score: .95 }]
@@ -1975,7 +2007,7 @@
         chunks: [{ id: 'genai-rag', score: .98 }, { id: 'ml-crop', score: .89 }, { id: 'profile-hiring', score: .84 }]
       },
       'ml': {
-        userLabel: '99.1% 5-Fold CV Crop ML Benchmarks',
+        userLabel: '22-Class Crop Recommendation Pipeline',
         intent: 'ml_benchmarks',
         score: 96,
         text: KB[1].text,
@@ -2014,32 +2046,32 @@
         chunks: [{ id: 'profile-hiring', score: .97 }, { id: 'eda-prodigy', score: .88 }, { id: 'genai-rag', score: .84 }]
       },
       'qna': {
-        userLabel: 'Interview Cross-Questions & Architecture Trade-offs',
+        userLabel: 'Interview Cross-Questions & Engineering Trade-offs',
         intent: 'interview_cross_examination',
         score: 99,
-        text: 'Ask Dev tough **engineering & design trade-off questions** before scheduling. Here are the sharpest system decisions across his 3 flagship stacks:',
+        text: 'Ask Dev sharp **technical trade-off questions** before scheduling an interview:',
         qna: [
-          ['Why recursive 1000/150 chunking over semantic chunking in RAG?', 'Deterministic chunk bounds predictably fit Groq/Gemini context windows with 4 cited top-k spans (~410ms LPU turnaround), avoiding variable latency spikes from an extra embedding pass on every paragraph boundary.'],
-          ['How did you verify 99.1% Crop ML had zero data leakage?', 'StandardScaler & IQR/Z-score statistics fit strictly inside each fold of 5-fold CV (never on global train+val). Crop N/P/K & rainfall clusters naturally separate 22 crops, with XGBoost (99.0%) confirming consistency.'],
-          ['Why maintain 6-table 3NF MySQL AND a Power BI Star Schema?', 'OLTP writes normalize into 3NF to stop update anomalies; analytical slicing aggregates cleanly into FactSales + DimDate/Product/Region so DAX YoY measures run against clean integer joins.']
+          ['Why isolate MinMaxScaler inside the training split in Crop ML?', 'Fitting scalers on the combined dataset leaks validation min/max range statistics into training features, artificially inflating accuracy.'],
+          ['Why use RecursiveCharacterTextSplitter(1000, 150) over fixed splitting in RAG?', 'Recursive splitting tries paragraph and sentence boundaries first so chunk context stays coherent across PDF pages without blowing prompt limits.'],
+          ['Why avoid evaluating a scalar VAR inside CALCULATE in Power BI DAX?', 'A scalar VAR freezes the value in the outer filter context; wrapping a named measure reference like [Net Revenue] lets SAMEPERIODLASTYEAR shift the date filter properly.']
         ],
-        kpis: [['Zero Leak', 'Fold-Isolated CV'], ['1000 / 150', 'Chunk / Overlap'], ['3NF → Star', 'OLTP to OLAP']],
-        skills: ['System Trade-offs', 'Zero Leakage Proof', 'Citation Guardrails'],
-        followups: [['rag', 'Multi-PDF RAG stack'], ['ml', '99.1% ML benchmarks']],
+        kpis: [['Zero Leak', 'Train-Fold Scaler'], ['1000 / 150', 'Chunk / Overlap'], ['DAX Measure', 'Filter Context']],
+        skills: ['Engineering Trade-offs', 'Leakage Prevention', 'Filter Context'],
+        followups: [['rag', 'Multi-PDF RAG stack'], ['ml', 'Crop ML pipeline']],
         resumes: ['aiml', 'ds', 'analyst'],
         door: 3,
-        chunks: [{ id: 'genai-rag', score: .99 }, { id: 'ml-crop', score: .96 }, { id: 'sql-3nf', score: .94 }]
+        chunks: [{ id: 'genai-rag', score: .99 }, { id: 'ml-crop', score: .96 }, { id: 'bi-powerbi', score: .94 }]
       },
       'ats': {
-        userLabel: 'Scan Job Description (JD) & ATS Keyword Fit',
-        intent: 'ats_keyword_matcher',
+        userLabel: 'Check Role Stack & Resume Fit',
+        intent: 'role_stack_matcher',
         score: 98,
-        text: 'Dev’s technical profile scores a **98% ATS Match** across enterprise data analytics and GenAI engineering roles. All 3 tailored dossiers are ATS-verified single-page PDFs.',
-        kpis: [['98% Match', 'JD Keyword Score'], ['3 Dossiers', 'ATS-Verified PDFs'], ['Immediate', 'Notice Period']],
-        skills: ['Python / Pandas', 'LangGraph Agents', '99.1% Cross-Val', 'Power BI DAX', 'MySQL 3NF', 'FastAPI'],
+        text: 'Paste any job description in the box below to match Dev’s skills against your requirements, or open his 3 role-specific 1-page resumes (AI/ML, Data Scientist, Data Analyst).',
+        kpis: [['3 Tracks', '1-Page Resumes'], ['35 Repos', 'Public GitHub'], ['Immediate', 'Notice Period']],
+        skills: ['Python / Pandas', 'LangGraph RAG', 'Scikit-learn ML', 'Power BI DAX', 'MySQL Queries', 'Streamlit'],
         bullets: [
-          '**Zero Graphical Blockers:** Single-column semantic text structures parsed cleanly by Workday, Greenhouse & Lever.',
-          '**Keyword Density:** Multi-PDF RAG, Vector Search, 5-Fold CV, Star Schemas, CTEs, and 500k row EDA verified.'
+          '**Clean Format:** Single-column structured 1-page resumes tailored for AI/ML, Data Scientist, and Data Analyst tracks.',
+          '**Direct Links:** Every listed project links directly to its repository on GitHub.'
         ],
         followups: [['rag', 'Multi-PDF RAG Stack'], ['hiring', 'Notice & Hire Dev']],
         resumes: ['aiml', 'ds', 'analyst'],
@@ -2096,11 +2128,11 @@
           intent: 'executive_overview',
           score: 95,
           tokens: toks,
-          text: '👋 **Here is the executive takeaway on Dev Patel:** He is an immediate-joining CSE graduate who bridges **500,000+ row data engineering scale** (Prodigy InfoTech internship, *Outstanding Remarks*) with **production GenAI agents** (Multi-PDF RAG with Gemini + LangGraph + Groq) and **99.1% validated ML classifiers**. Explore his tailored dossiers or test his live simulators above!',
+          text: '👋 **Here is the executive takeaway on Dev Patel:** Immediate-joining CSE graduate who audited **500,000+ rows across 5 datasets** at Prodigy InfoTech (*Outstanding Remarks*), builds **Multi-PDF LangGraph RAG** apps, **Power BI Star Schemas**, and **Scikit-learn pipelines**. Open his 1-page resumes or inspect the interactive rooms!',
           bullets: PRESETS.summary.bullets,
           kpis: PRESETS.summary.kpis,
           skills: matchedSkills.length ? matchedSkills : PRESETS.summary.skills,
-          followups: [['whyhire', 'Why hire Dev over other grads?'], ['rag', 'Multi-PDF RAG stack'], ['ml', '99.1% Crop ML benchmarks'], ['hiring', 'Notice & Contact Dev']],
+          followups: [['whyhire', 'Why hire Dev?'], ['rag', 'Multi-PDF RAG stack'], ['ml', 'Crop ML pipeline'], ['hiring', 'Notice & Contact Dev']],
           resumes: ['aiml', 'ds', 'analyst'],
           door: 3,
           chunks: ranked.slice(0, 2).map(r => ({ id: r.chunk.id, score: .85 }))
@@ -2126,10 +2158,24 @@
       };
     }
 
-    const fmtInline = s => s
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/`(.+?)`/g, '<code>$1</code>');
+    function buildFormattedFragment(str) {
+      const frag = document.createDocumentFragment();
+      const parts = String(str || '').split(/(\*\*[^*]+?\*\*|`[^`]+?`)/g);
+      for (const part of parts) {
+        if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+          const b = document.createElement('strong');
+          b.textContent = part.slice(2, -2);
+          frag.appendChild(b);
+        } else if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+          const c = document.createElement('code');
+          c.textContent = part.slice(1, -1);
+          frag.appendChild(c);
+        } else if (part) {
+          frag.appendChild(document.createTextNode(part));
+        }
+      }
+      return frag;
+    }
 
     function setActiveLens(lensKey) {
       modalEl.querySelectorAll('.cp-lens').forEach(btn => {
@@ -2187,7 +2233,7 @@
       log.appendChild(b);
 
       const finish = () => {
-        pEl.innerHTML = fmtInline(res.text);
+        pEl.replaceChildren(buildFormattedFragment(res.text));
         if (res.skills?.length) {
           const skWrap = document.createElement('div');
           skWrap.className = 'cp-skills';
@@ -2224,7 +2270,11 @@
         }
         if (res.bullets?.length) {
           const ul = document.createElement('ul');
-          ul.innerHTML = res.bullets.map(x => `<li>${fmtInline(x)}</li>`).join('');
+          res.bullets.forEach(x => {
+            const li = document.createElement('li');
+            li.appendChild(buildFormattedFragment(x));
+            ul.appendChild(li);
+          });
           body.appendChild(ul);
         }
 
@@ -2265,7 +2315,7 @@
         const rowTop = document.createElement('div');
         rowTop.className = 'cp-dock__row';
         const info = document.createElement('div');
-        const lbl = document.createElement('span'); lbl.className = 'cp-dock__lbl'; lbl.textContent = 'RECOMMENDED DOSSIER · ATS PDF';
+        const lbl = document.createElement('span'); lbl.className = 'cp-dock__lbl'; lbl.textContent = 'RECOMMENDED RESUME · 1-PAGE PDF';
         const nm = document.createElement('strong'); nm.className = 'cp-dock__name'; nm.textContent = `${r.title} Resume`;
         info.append(lbl, nm);
 
@@ -2396,7 +2446,7 @@
         return;
       }
       window.speechSynthesis.cancel();
-      const pitchText = "Dev Patel is a GenAI and Data Systems Engineer based in Ahmedabad, graduating with B.Tech CSE from Parul University. During his Data Science Internship at Prodigy InfoTech, Dev audited over 500,000 multi-source records with Outstanding Remarks. His flagship systems include a Multi-PDF Vector RAG suite using Gemini dense embeddings, a 22-class Crop Recommendation classifier with 99.1% 5-fold cross-validation, 10,000+ row Power BI star schemas with custom DAX YoY metrics, and 6-table 3NF MySQL analytical architectures. Dev is available immediately with zero notice period, ready for full-time roles in Ahmedabad, remote, or relocation across India.";
+      const pitchText = "Dev Patel is a Data Analyst, Data Scientist, and AI/ML Engineer based in Ahmedabad, graduating with B.Tech CSE from Parul University. During his Data Science Internship at Prodigy InfoTech, Dev audited over 500,000 rows across five public datasets with Outstanding Remarks. His flagship systems include a Multi-PDF Vector RAG suite using Gemini embeddings and LangGraph, a 22-class Crop Recommendation Scikit-learn classifier, a 10,000+ row Power BI star schema with DAX metrics, and normalized MySQL analytical queries. Dev is available immediately with zero notice period.";
       const utter = new SpeechSynthesisUtterance(pitchText);
       utter.rate = 1.04;
       utter.pitch = 1.0;
@@ -2459,11 +2509,11 @@
 
     copyBriefBtn?.addEventListener('click', () => {
       const brief = [
-        'DEV PATEL — Data Analyst | Data Scientist | GenAI & AI/ML Engineer',
+        'DEV PATEL — Data Analyst | Data Scientist | AI/ML Engineer',
         'Education: B.Tech CSE (Parul University, 2022–2025) | Diploma CE (Growmore, 2019–2022)',
-        'Experience: Data Science Intern @ Prodigy InfoTech (May–Jun 2026 · 500k+ records audited · Outstanding Remarks)',
-        'Highlights: Multi-PDF Vector RAG (Gemini/LangGraph/Groq), 99.1% 5-Fold CV Crop ML, 10k+ Power BI Star Schema, 3NF MySQL',
-        'Credentials: TATA GenAI Analytics | Deloitte Analytics | Nasscom thingQbator | TechWar 2026',
+        'Experience: Data Science Intern @ Prodigy InfoTech (May–Jun 2026 · 500k+ rows across 5 datasets · Outstanding Remarks)',
+        'Highlights: Multi-PDF RAG (Gemini/LangGraph/Groq), 22-Class Crop ML (Scikit-learn), Power BI Star Schema, MySQL Analytics',
+        'Credentials: TATA GenAI & Data Vis | Deloitte Analytics | Nasscom thingQbator | TechWar 2026',
         'Availability: Immediate Joiner (Ahmedabad / Relocation Ready / Remote)',
         'Contact: devpatel846211@gmail.com | +91 93289 77322 | github.com/Devpatel7777',
         `Portfolio & PDFs: ${location.origin && location.origin !== 'null' ? location.origin : ''}/?role=aiml`
@@ -2503,12 +2553,17 @@
     let done = false;
     const bailOut = () => {
       if (done) return; done = true;
+      removeEventListener('keydown', skipOnKey);
       try { sessionStorage.setItem('dev-seen', '1'); } catch (e) {}
       loader.remove();
       document.body.classList.add('ready');
       startScroll();
       dispatchEvent(new Event('intro:ready'));
     };
+    const skipOnKey = e => { if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') bailOut(); };
+    $('#ldSkip')?.addEventListener('click', bailOut);
+    loader.addEventListener('click', bailOut);
+    addEventListener('keydown', skipOnKey);
     setTimeout(bailOut, 4000);
 
     const num = $('#ldCount'), pills = [...loader.querySelectorAll('.ld__pill')];

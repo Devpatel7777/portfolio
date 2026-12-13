@@ -82,34 +82,34 @@
     },
     sql: {
       eyebrow: 'DOOR 02 · RELATIONAL & 500K PIPELINE',
-      title: '6-Table 3NF MySQL & Pandas Audit Flow',
+      title: 'Normalized MySQL Schema & 5-Dataset Audit',
       steps: [
-        ['01 / Raw Dump', '500,000+ Internship Records'],
-        ['02 / Pandas Audit', 'Header Norm, Median & IQR Clamp'],
-        ['03 / 3NF Schema', '6 Indexed MySQL 8.0 Tables'],
-        ['04 / Analytics', 'Recursive CTEs & DENSE_RANK Views']
+        ['01 / Raw Datasets', '500,000+ Records (5 Public Sets)'],
+        ['02 / Pandas Audit', 'Headers, Medians & IQR Bounds'],
+        ['03 / InnoDB 3NF', 'Normalized Tables + Foreign Keys'],
+        ['04 / SQL Queries', 'JOINs, CTEs, CASE & Window Rank']
       ],
       metrics: [
         ['500,000+', 'Rows Standardized'],
-        ['99.8%', 'Anomaly Cleanup'],
-        ['6 Tables', 'ACID 3NF Model'],
+        ['5 Notebooks', 'Prodigy-InfoTech Repo'],
+        ['InnoDB 3NF', 'Normalized MySQL'],
         ['Outstanding', 'Prodigy Evaluation']
       ]
     },
     ml: {
       eyebrow: 'DOOR 03 · SUPERVISED ML PIPELINE',
-      title: '5-Fold Cross-Validation & Crop Inference',
+      title: '22-Class Crop Classifier & Feature Signals',
       steps: [
         ['01 / Soil Inputs', 'N, P, K, Temp, Humidity, pH, Rain'],
-        ['02 / Preprocess', 'IQR Check + StandardScaler (No Leak)'],
-        ['03 / Benchmarks', 'Gaussian NB, XGBoost, KNN, LogReg'],
-        ['04 / Serving', 'Streamlit 22-Class Real-Time API']
+        ['02 / Preprocess', 'MinMaxScaler (Train Fold Only)'],
+        ['03 / Benchmarks', 'Gaussian NB, KNN, LogReg'],
+        ['04 / Serving', 'Streamlit 22-Class Pickle UI']
       ],
       metrics: [
-        ['99.1%', 'Gaussian NB 5-Fold CV'],
-        ['99.0%', 'XGBoost 5-Fold CV'],
+        ['2,200 Rows', 'Balanced Agronomy Data'],
         ['22 Crops', 'Multi-Class Target'],
-        ['0.4–2.1ms', 'CPU Inference Time']
+        ['Gaussian NB', 'Selected Pickle Model'],
+        ['80/20 Split', 'Fold-Isolated Scaler']
       ]
     },
     rag: {
@@ -117,15 +117,15 @@
       title: 'Multi-PDF Vector RAG & LangGraph Orchestrator',
       steps: [
         ['01 / Document Split', 'Recursive Chunker (1000 / 150)'],
-        ['02 / Embeddings', 'Gemini Vector Embedding Index'],
-        ['03 / Retrieval', 'Top-k=4 Similarity Grounding'],
-        ['04 / Tool Agents', 'LangGraph + Groq LPU + Serper API']
+        ['02 / Embeddings', 'Google Gemini Embeddings'],
+        ['03 / Retrieval', 'InMemoryVectorStore Search'],
+        ['04 / Tool Agents', 'LangGraph + Groq + Serper Search']
       ],
       metrics: [
-        ['Top k=4', 'Grounded Chunks'],
-        ['280ms', 'Serper Live Search'],
-        ['410ms', 'Groq Llama Compose'],
-        ['Cited PDFs', 'Page-Level Trace']
+        ['Multi-PDF', 'PyPDFLoader Index'],
+        ['Serper API', 'Live Search Tool'],
+        ['Groq LLM', 'Fast Agent Reasoning'],
+        ['AI Coach', 'LangGraph + Study Buddy']
       ]
     }
   };
@@ -225,19 +225,19 @@
   if (sqlTabs) {
     const queries = {
       ltv: {
-        sql: `WITH ltv AS (\n  SELECT c.customer_id, c.city, SUM(oi.net_total) AS total_spent\n  FROM customers c JOIN orders o USING(customer_id)\n  JOIN order_items oi USING(order_id) GROUP BY 1, 2\n)\nSELECT city, COUNT(*) AS buyers, ROUND(AVG(total_spent),0) AS avg_ltv\nFROM ltv GROUP BY 1 ORDER BY avg_ltv DESC;`,
-        head: ['city', 'buyers', 'avg_ltv'],
-        rows: [['Ahmedabad', '1,240', '₹14,820'], ['Bengaluru', '980', '₹13,950'], ['Pune', '745', '₹11,400']]
+        sql: `SELECT customer_id,\n  CASE\n    WHEN SUM(total_amount) > 250000 THEN 'Gold'\n    WHEN SUM(total_amount) BETWEEN 20000 AND 50000 THEN 'Silver'\n    ELSE 'Bronze'\n  END AS loyalty_status\nFROM Orders GROUP BY customer_id;`,
+        head: ['customer_id', 'loyalty_status'],
+        rows: [['C-104 (Sample)', 'Gold'], ['C-109 (Sample)', 'Silver'], ['C-112 (Sample)', 'Bronze']]
       },
       cat: {
-        sql: `SELECT category, COUNT(DISTINCT order_id) AS orders,\n  DENSE_RANK() OVER(ORDER BY SUM(net_total) DESC) AS rk\nFROM order_items oi JOIN products p USING(product_id)\nGROUP BY category;`,
-        head: ['category', 'orders', 'rk'],
-        rows: [['Electronics', '4,120', '#1'], ['Home & Living', '2,890', '#2'], ['Apparel', '1,910', '#3']]
+        sql: `SELECT MONTH(order_date) AS yr_mo,\n  SUM(total_amount) AS monthly_rev,\n  SUM(SUM(total_amount)) OVER (ORDER BY MONTH(order_date)) AS cum_rev\nFROM Orders GROUP BY MONTH(order_date);`,
+        head: ['yr_mo', 'monthly_rev', 'cum_rev'],
+        rows: [['05', '₹1,42,000', '₹1,42,000'], ['06', '₹1,88,500', '₹3,30,500'], ['07', '₹2,10,200', '₹5,40,700']]
       },
       ret: {
-        sql: `SELECT DATE_FORMAT(first_order,'%Y-%m') AS cohort,\n  ROUND(100.0 * repeat_cnt / cohort_size, 1) AS repeat_pct\nFROM vw_cohort_retention ORDER BY cohort DESC LIMIT 3;`,
-        head: ['cohort', 'repeat_pct'],
-        rows: [['2026-08', '38.4%'], ['2026-07', '36.1%'], ['2026-06', '34.9%']]
+        sql: `SELECT o.customer_id, SUM(o.total_amount) AS spend,\n  RANK() OVER (ORDER BY SUM(o.total_amount) DESC) AS rk,\n  SUM(CASE WHEN s.shipping_id IS NULL THEN 1 ELSE 0 END) AS unshipped\nFROM Orders o LEFT JOIN Shipping s USING (order_id)\nGROUP BY o.customer_id;`,
+        head: ['customer_id', 'spend', 'rk', 'unshipped'],
+        rows: [['C-104 (Sample)', '₹2,84,000', '#1', '0'], ['C-101 (Sample)', '₹1,96,400', '#2', '1'], ['C-109 (Sample)', '₹44,200', '#3', '0']]
       }
     };
     const out = document.getElementById('sqlOut');
@@ -324,8 +324,8 @@
     const cmds = {
       help: 'Commands: about · skills · projects · certs · contact · clear',
       about: 'Dev Patel · B.Tech CSE (Parul University) · Data Analyst & ML Engineer · Prodigy InfoTech Intern (Outstanding Remarks).',
-      skills: 'Power BI, DAX, MySQL (3NF), Python, Pandas, NumPy, Scikit-learn, XGBoost, LangChain, Gemini, Groq.',
-      projects: '1) power-bi-final (10K+ rows) · 2) ecommerce-sql-analysis (6-table 3NF) · 3) ML-Crop-Recommendation (22 classes) · 4) Gen_AI (Multi-PDF RAG) · 5) AI-Travel-Planner (Groq + Serper).',
+      skills: 'Power BI, DAX, MySQL (3NF), Python, Pandas, NumPy, Scikit-learn, LangChain, LangGraph, Gemini, Groq.',
+      projects: '1) power-bi-final (10K+ rows) · 2) ecommerce-sql-analysis (MySQL schema) · 3) Prodigy-InfoTech (500K+ rows, 5 notebooks) · 4) ML-Crop-Recommendation (22 classes) · 5) Gen_AI (Multi-PDF RAG) · 6) AI-Travel-Planner.',
       certs: 'TATA GenAI & Data Vis · Deloitte Data Analytics · Nasscom thingQbator Chatbot · TechWar 2026.',
       contact: 'Email: devpatel846211@gmail.com | Phone: +91 93289 77322 | github.com/Devpatel7777'
     };

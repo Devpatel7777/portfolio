@@ -9,26 +9,29 @@
   <link rel="canonical" href="https://dev-7-patel-portfolio.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dev-7-patel-portfolio.vercel.app/">
-  <meta property="og:title" content="Dev Patel — GenAI, AI/ML &amp; Data Systems Engineer">
-  <meta property="og:description" content="Interactive portfolio &amp; live AI/ML systems by Dev Patel. Power BI Star Schemas, 500k+ row SQL/EDA pipelines, 99.1% CV Crop ML, and Multi-PDF Vector RAG.">
-  <meta property="og:image" content="https://dev-7-patel-portfolio.vercel.app/assets/avatar.jpg">
+  <meta property="og:title" content="Dev Patel — Data Analyst, Data Scientist &amp; AI/ML Engineer">
+  <meta property="og:description" content="Interactive portfolio &amp; live AI/ML systems by Dev Patel. Power BI Star Schemas, 500k+ row MySQL/Pandas pipelines, 22-class Crop ML, and Multi-PDF RAG.">
+  <meta property="og:image" content="https://dev-7-patel-portfolio.vercel.app/assets/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Dev Patel — GenAI, AI/ML &amp; Data Systems Engineer">
+  <meta name="twitter:title" content="Dev Patel — Data Analyst, Data Scientist &amp; AI/ML Engineer">
   <meta name="twitter:description" content="Interactive portfolio &amp; live AI/ML systems by Dev Patel. Available for Full-Time Data &amp; ML roles.">
-  <title>Dev Patel — GenAI, AI/ML & Data Analyst Portfolio</title>
+  <meta name="twitter:image" content="https://dev-7-patel-portfolio.vercel.app/assets/og-banner.png">
+  <title>Dev Patel — Data Analyst, Data Scientist &amp; AI/ML Engineer</title>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Dev Patel",
-    "jobTitle": "GenAI Engineer, AI/ML Engineer & Data Analyst",
+    "jobTitle": "Data Analyst, Data Scientist & AI/ML Engineer",
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Parul University" },
     "email": "mailto:devpatel846211@gmail.com",
     "sameAs": [
       "https://github.com/Devpatel7777",
       "https://linkedin.com/in/dev-patel-0a1291216"
     ],
-    "knowsAbout": ["Generative AI", "RAG", "LangGraph", "Machine Learning", "XGBoost", "Power BI", "DAX", "MySQL", "Python"]
+    "knowsAbout": ["Generative AI", "RAG", "LangGraph", "Machine Learning", "Scikit-learn", "Power BI", "DAX", "MySQL", "Python"]
   }
   </script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -36,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="rooms/prepaint.js"></script>
-  <link rel="stylesheet" href="style.css?v=2.2">
+  <link rel="stylesheet" href="style.css?v=2.3">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -47,7 +50,7 @@
     <div class="ld__stack">
       <div class="ld__pill" style="--k:0;--c:#242121;--t:#E8E4E0;--dir:1"><span>Dev Patel</span></div>
       <div class="ld__pill" style="--k:1;--c:#22354E;--t:#E8E4E0;--dir:-1"><span>Power BI &amp; BI</span></div>
-      <div class="ld__pill" style="--k:2;--c:#4A3142;--t:#E8E4E0;--dir:1"><span>SQL Architecture</span></div>
+      <div class="ld__pill" style="--k:2;--c:#4A3142;--t:#E8E4E0;--dir:1"><span>SQL &amp; 500K EDA</span></div>
       <div class="ld__pill" style="--k:3;--c:#65755B;--t:#F3EEEC;--dir:-1"><span>Machine Learning</span></div>
       <div class="ld__pill" style="--k:4;--c:#9D5328;--t:#F3EEEC;--dir:1"><span>GenAI &amp; RAG</span></div>
       <div class="ld__pill" style="--k:5;--c:#C4B0B0;--t:#1A1818;--dir:-1"><span>Open Source CLI</span></div>
@@ -55,7 +58,7 @@
     <div class="ld__hud">
       <div class="ld__top">
         <span><b>Dev Patel</b> · Portfolio</span>
-        <span>BI · SQL · Machine Learning · GenAI Systems</span>
+        <button type="button" class="ld__skip" id="ldSkip">Skip intro ↵</button>
       </div>
       <div class="ld__bot">
         <p class="ld__num">
@@ -78,7 +81,7 @@
           <li><button type="button" data-door="2"><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">ML Models</span></button></li>
           <li><button type="button" data-door="3"><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">GenAI &amp; RAG</span></button></li>
           <li><button type="button" data-go="about"><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">My story</span></button></li>
-          <li><button type="button" data-resume=""><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">Resumes</span></button></li>
+          <li><button type="button" data-resume=""><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">Resume</span></button></li>
           <li><button type="button" data-contact=""><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">Contact</span></button></li>
         </ul>
       </nav>
@@ -119,10 +122,10 @@
         <div class="hero__left">
           <p class="eyebrow rv" id="heroEye" style="--d:180ms">Open to Full-Time Data &amp; ML Roles</p>
           <h1 class="h1">
-            <span class="sr-only">Hi, I'm Dev. I am a GenAI Engineer, AI / ML Engineer, Data Scientist, Data Analyst and SQL Architect.</span>
+            <span class="sr-only">Hi, I'm Dev. I am a GenAI Engineer, AI / ML Engineer, Data Scientist, Data Analyst and Python / SQL Developer.</span>
             <span aria-hidden="true">
               <span class="line"><span style="--d:240ms">Hi, I'm Dev.</span></span>
-              <span class="line"><span class="soft" style="--d:350ms">I am a</span></span>
+              <span class="line"><span class="soft" id="calPrefix" style="--d:350ms">I am a</span></span>
               <span class="cal-line">
                 <span class="cal rv" id="cal" style="--d:480ms">
                   <span class="cal__body">
@@ -153,9 +156,9 @@
             </span>
           </h1>
           <div class="ctas rv" style="--d:680ms">
-            <button type="button" class="pill pill--dark pill--arrow" data-contact="">
+            <button type="button" class="pill pill--dark pill--arrow" data-resume="">
               <span class="pill__in" data-h="s 1 1.04" data-hs="320 18" data-ht=".pill">
-                Contact for roles
+                Resume
                 <span class="pill__badge">
                   <svg aria-hidden="true" data-h="x 0 3" data-hs="320 18" data-ht=".pill" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
                     <path d="M5 12h14M13 6l6 6-6 6"></path>
@@ -163,22 +166,22 @@
                 </span>
               </span>
             </button>
-            <button type="button" class="pill pill--ai" data-copilot="">
-              <span class="pill__in" data-h="s 1 1.04" data-hs="320 18" data-ht=".pill">
-                <i class="ai-dot" aria-hidden="true"></i>
-                Ask Dev-AI
-              </span>
+            <button type="button" class="pill pill--outline" data-contact="">
+              <span class="pill__in" data-h="s 1 1.04" data-hs="320 18" data-ht=".pill">Contact</span>
             </button>
-            <button type="button" class="pill pill--outline" data-go="works">
-              <span class="pill__in" data-h="s 1 1.04" data-hs="320 18" data-ht=".pill">See my work</span>
-            </button>
+          </div>
+          <div class="hero__top3 rv" style="--d:740ms" aria-label="Featured projects">
+            <span class="hero__top3-lbl">Top Work:</span>
+            <button type="button" class="hero__proj" data-door="3">Multi-PDF RAG Agent</button>
+            <button type="button" class="hero__proj" data-door="0">Power BI Star Schema</button>
+            <button type="button" class="hero__proj" data-door="1">500K+ Prodigy EDA</button>
           </div>
         </div>
       </div>
 
       <div class="hero__stage">
         <div class="fig" id="fig" aria-label="Dev Patel portrait stage">
-          <img alt="" aria-hidden="true" decoding="async" fetchpriority="high" id="figBase" src="assets/portrait-cutout.png">
+          <img alt="" aria-hidden="true" decoding="async" fetchpriority="high" id="figBase" src="assets/portrait-cutout.webp">
           <canvas aria-hidden="true" id="figCanvas"></canvas>
           <button type="button" aria-controls="holo" aria-haspopup="dialog" class="fig__card" id="holoOpen">My ability card</button>
         </div>
@@ -259,7 +262,7 @@
                   <span class="spill"></span>
                   <span class="door">
                     <span class="door__flute"></span>
-                    <span class="plate"><small>03 · 99.1% CV</small><b>ML Engineer</b></span>
+                    <span class="plate"><small>03 · SCIKIT-LEARN</small><b>ML Models</b></span>
                     <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
                     <span class="door__shade"></span>
                     <span class="leak"></span>
@@ -348,8 +351,8 @@
               <h3 class="ch__t">Open to Data &amp; ML Engineering Roles</h3>
               <p class="ch__org">Ahmedabad / Gandhinagar · Full-time &amp; Remote Ready</p>
               <ul class="ch__b">
-                <li>Designing decision-grade Power BI star schemas, DAX time-intelligence reports, and normalized MySQL/PostgreSQL analytical pipelines.</li>
-                <li>Deploying end-to-end Scikit-learn, XGBoost, and Multi-PDF Gemini RAG workflows across 34+ public repositories.</li>
+                <li>Designing Power BI star schemas, DAX time-intelligence reports, and normalized MySQL analytical queries.</li>
+                <li>Building end-to-end Scikit-learn pipelines and Multi-PDF LangGraph RAG workflows across 35+ public GitHub repositories.</li>
               </ul>
             </li>
             <li class="ch" data-when="May 2026 — Jun 2026" data-y="2026">
@@ -357,8 +360,8 @@
               <h3 class="ch__t">Data Science Intern</h3>
               <p class="ch__org">Prodigy InfoTech · Awarded Outstanding Remarks</p>
               <ul class="ch__b">
-                <li>Audited and cleaned 500,000+ raw multi-source records using automated Python &amp; SQL quality checks, reducing pipeline noise by 30%.</li>
-                <li>Built Decision Tree classifiers, K-Means segmentation cohorts, and geospatial sentiment heatmaps presented directly to mentors.</li>
+                <li>Audited and standardized 500,000+ records across 5 datasets (US Accidents, Bank Data, World Population, Titanic, Twitter Sentiment) using Pandas schema normalization and IQR checks.</li>
+                <li>Delivered visual EDA briefings covering customer cohorts, accident hotspots, and sentiment trends across 5 version-controlled notebooks.</li>
               </ul>
             </li>
             <li class="ch" data-when="Jan 2026 — Sep 2026" data-y="2026">
@@ -375,8 +378,8 @@
               <h3 class="ch__t">B.Tech in Computer Science &amp; Engineering</h3>
               <p class="ch__org">Parul University · Vadodara, Gujarat</p>
               <ul class="ch__b">
-                <li>Built capstone ML predictors (22-class Crop Recommendation, Boston Housing regression) and 6-table 3NF OLTP/OLAP SQL architectures.</li>
-                <li>Focused deeply on DBMS internals, statistical feature scaling, and reproducible Python notebooks.</li>
+                <li>Built capstone ML predictors (22-class Crop Recommendation, Boston Housing regression) and normalized MySQL e-commerce analytics schemas.</li>
+                <li>Focused deeply on DBMS internals, fold-isolated feature scaling, and reproducible Python notebooks.</li>
               </ul>
             </li>
             <li class="ch" data-when="2019 — 2022" data-y="2019">
@@ -401,20 +404,19 @@
         <h2 class="sf__h" id="sfTitle">Hiring for your Data &amp; ML team?<span>Let's connect for an interview.</span></h2>
         <p class="sf__p">From executive Power BI semantic models and 500k+ row SQL pipelines to production ML and RAG assistants — ready to contribute to your team from day one.</p>
         <div class="sf__cta">
-          <button type="button" class="sf__btn" data-contact="">
-            Schedule Interview
+          <button type="button" class="sf__btn" data-resume="">
+            Resume
             <b><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></b>
           </button>
+          <button type="button" class="sf__ghost" data-contact="">Contact</button>
           <button type="button" class="sf__ghost" data-copilot="">Ask Dev-AI</button>
-          <button type="button" class="sf__ghost" data-go="works">See my work</button>
-          <button type="button" class="sf__ghost" data-resume="">Resume Vault</button>
         </div>
         <div class="sf__cols">
           <div>
             <h3>Rooms</h3>
             <ul class="work">
               <li><a data-door="0" href="power-bi/">Power BI &amp; BI</a></li>
-              <li><a data-door="1" href="sql-analytics/">SQL Architecture</a></li>
+              <li><a data-door="1" href="sql-analytics/">SQL &amp; 500K EDA</a></li>
               <li><a data-door="2" href="machine-learning/">Machine Learning</a></li>
               <li><a data-door="3" href="genai-agents/">GenAI &amp; RAG</a></li>
               <li><a data-door="4" href="system-terminal/">Open Source &amp; CLI</a></li>
@@ -425,7 +427,7 @@
             <ul>
               <li><a data-go="home" href="#home">Home</a></li>
               <li><a data-go="about" href="#about">My story</a></li>
-              <li><button type="button" data-resume="">Resumes</button></li>
+              <li><button type="button" data-resume="">Resume</button></li>
               <li><button type="button" data-contact="">Contact</button></li>
             </ul>
           </div>
@@ -493,8 +495,8 @@
       <div class="navm__bot-actions">
         <button type="button" id="navTheme">Switch Light / Dark</button>
         <button type="button" id="navAi">Ask Dev-AI</button>
-        <button type="button" id="navResumes">Resume Vault</button>
-        <button type="button" id="navStart">Schedule Interview →</button>
+        <button type="button" id="navResumes">Resume</button>
+        <button type="button" id="navStart">Contact →</button>
       </div>
     </div>
   </div>
@@ -511,7 +513,7 @@
       Close
     </button>
     <div class="holo__lite" id="holoLite">
-      <button type="button" aria-label="Dev Patel's ability card: Power BI 92, SQL & Analytics 94, ML & Python 88, GenAI & RAG 86. Tap to flip." class="hc" id="hc">
+      <button type="button" aria-label="Dev Patel's stack card: Power BI Star Schema, MySQL and 500K EDA, Scikit-learn Crop ML, LangGraph and Gemini RAG. Tap to flip." class="hc" id="hc">
         <i class="hc__aura"></i>
         <span class="hc__in">
           <span class="hc__face hc__front">
@@ -535,29 +537,25 @@
             <span class="hc__nameplate">Dev Patel</span>
             <span class="hc__win">
               <span aria-hidden="true" class="hc__bg"></span>
-              <img alt="Dev Patel studio portrait" class="hc__sub" src="assets/portrait-cutout.png">
+              <img alt="Dev Patel studio portrait" class="hc__sub" src="assets/portrait-cutout.webp">
               <i aria-hidden="true" class="hc__wsh"></i>
             </span>
             <span class="hc__stats">
-              <span class="hc__row">
+              <span class="hc__row hc__row--proof">
                 <span class="hc__name">Power BI &amp; DAX</span>
-                <span class="hc__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i></span>
-                <span class="hc__num">92</span>
+                <span class="hc__proof">10K+ Star Schema</span>
               </span>
-              <span class="hc__row">
-                <span class="hc__name">SQL &amp; Analytics</span>
-                <span class="hc__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i></span>
-                <span class="hc__num">94</span>
+              <span class="hc__row hc__row--proof">
+                <span class="hc__name">MySQL &amp; Pandas</span>
+                <span class="hc__proof">3NF · 500K+ EDA</span>
               </span>
-              <span class="hc__row">
-                <span class="hc__name">ML &amp; Python</span>
-                <span class="hc__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span>
-                <span class="hc__num">88</span>
+              <span class="hc__row hc__row--proof">
+                <span class="hc__name">Scikit-learn</span>
+                <span class="hc__proof">22-Class Crop ML</span>
               </span>
-              <span class="hc__row">
-                <span class="hc__name">GenAI &amp; RAG</span>
-                <span class="hc__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span>
-                <span class="hc__num">86</span>
+              <span class="hc__row hc__row--proof">
+                <span class="hc__name">LangGraph &amp; RAG</span>
+                <span class="hc__proof">Gemini · Groq</span>
               </span>
             </span>
             <span class="hc__footbar">
@@ -582,7 +580,7 @@
               <rect x="13" y="13" width="314" height="449" rx="12" fill="none" stroke="url(#hcGoldBack)" stroke-opacity=".55" stroke-width="1"/>
             </svg>
             <div class="hc__top">
-              <span class="hc__tag">VERIFIED RECORD</span>
+              <span class="hc__tag">EXPERIENCE &amp; PROOF</span>
               <span class="hc__lvl">2019–2026</span>
             </div>
             <div class="hc__back-list">
@@ -688,10 +686,10 @@
   <!-- ============ Resumes Vault Modal ============ -->
   <div aria-labelledby="rTitle" aria-modal="true" class="modal" hidden id="resume-modal" role="dialog">
     <div class="modal__panel rvault__panel" id="rPanel">
-      <button type="button" aria-label="Close resume vault" class="x-btn" id="rClose">×</button>
+      <button type="button" aria-label="Close resume dialog" class="x-btn" id="rClose">×</button>
       <div class="mhead">
-        <p>Resume Archive · Select Track</p>
-        <h2 id="rTitle">Role Dossiers</h2>
+        <p>Resume · Select Track</p>
+        <h2 id="rTitle">Dev Patel Resumes</h2>
       </div>
       <div class="rvault__tabs" id="rvTabs" role="tablist" aria-label="Resume tracks">
         <button type="button" class="rvault__tab on" role="tab" aria-selected="true" data-rv="aiml">01 · AI / ML &amp; GenAI</button>
@@ -700,13 +698,13 @@
       </div>
       <div class="rvault__card" id="rvCard">
         <div class="rvault__meta">
-          <span class="rvault__idx" id="rvIdx">TRACK 01 · ATS VERIFIED PDF</span>
-          <span class="rvault__size">1-Page Executive</span>
+          <span class="rvault__idx" id="rvIdx">TRACK 01 · 1-PAGE PDF</span>
+          <span class="rvault__size">1-Page Resume</span>
         </div>
         <h3 class="rvault__title" id="rvTitle">AI / ML &amp; GenAI Engineer</h3>
-        <p class="rvault__desc" id="rvDesc">Multi-PDF Vector RAG (Gemini), LangGraph workflows, Groq LPU inference, Serper agents, and XGBoost 5-fold CV pipelines.</p>
+        <p class="rvault__desc" id="rvDesc">Multi-PDF RAG (Gemini + LangGraph), Groq + Serper AI Travel Planner, and 22-class Crop Recommendation ML pipelines.</p>
         <div class="rvault__tags" id="rvTags">
-          <span>LangGraph</span><span>Gemini RAG</span><span>Groq</span><span>XGBoost</span><span>PyTorch / Sklearn</span>
+          <span>LangGraph</span><span>Gemini RAG</span><span>Groq</span><span>Scikit-learn</span><span>Python &amp; SQL</span>
         </div>
         <div class="rvault__acts">
           <a class="rvault__prim" id="rvPreview" href="assets/resumes/Dev_Patel_AI_ML_Resume.pdf" target="_blank" rel="noopener noreferrer">Preview PDF ↗</a>
@@ -768,6 +766,6 @@
     </div>
   </div>
 
-  <script src="main.js?v=2.2"></script>
+  <script src="main.js?v=2.3"></script>
 </body>
 </html>

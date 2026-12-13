@@ -4,9 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dev Patel — GenAI, RAG &amp; Autonomous Agents</title>
+  <meta name="description" content="Multi-PDF RAG chatbot (Gemini embeddings + LangGraph + Groq) and AI Travel Planner tool-calling agent built by Dev Patel." />
   <link rel="canonical" href="https://dev-7-patel-portfolio.vercel.app/genai-agents/" />
+  <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dev-7-patel-portfolio.vercel.app/genai-agents/" />
   <meta property="og:title" content="Dev Patel — GenAI, RAG &amp; Autonomous Agents" />
+  <meta property="og:description" content="Multi-PDF RAG chatbot and LangGraph + Groq tool-calling agents by Dev Patel." />
+  <meta property="og:image" content="https://dev-7-patel-portfolio.vercel.app/assets/og-banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dev Patel — GenAI, RAG &amp; Autonomous Agents" />
+  <meta name="twitter:description" content="Multi-PDF RAG pipelines and Groq + Serper AI agents by Dev Patel." />
+  <meta name="twitter:image" content="https://dev-7-patel-portfolio.vercel.app/assets/og-banner.png" />
   <script src="../rooms/prepaint.js"></script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -113,9 +121,8 @@
                 <div class="w-kpi"><span>Also Built</span><strong>thingQbator</strong></div>
               </div>
               <pre class="w-pre">state = {"city": "Udaipur", "days": 3, "budget": "Moderate"}
--> node_search_venues(Serper) [280ms]
--> node_compose_itinerary(Groq Llama-3) [410ms]
--> return structured_markdown_plan</pre>
+-> node_search_venues(Serper Live Search) [sample trace]
+-> node_compose_itinerary(Groq LLM) -> structured_plan</pre>
             </div>
           </div>
           <div class="mon__neck"></div>
