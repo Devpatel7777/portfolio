@@ -18,8 +18,7 @@ function escapeHtml(s) {
 }
 
 function allowedOrigin(origin) {
-  if (!origin) return 'https://dev-7-patel-portfolio.vercel.app';
-  if (/^https:\/\/dev-7-patel-portfolio[\w-]*\.vercel\.app$/i.test(origin)) return origin;
+  if (!origin || origin === 'https://dev-7-patel-portfolio.vercel.app') return 'https://dev-7-patel-portfolio.vercel.app';
   if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) return origin;
   return 'https://dev-7-patel-portfolio.vercel.app';
 }
@@ -46,7 +45,11 @@ export default async function handler(req, res) {
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-    const { name, email, role, message } = body;
+    const { name, email, role, message, company_site } = body;
+
+    if (String(company_site || '').trim()) {
+      return res.status(200).json({ success: true, delivered: false });
+    }
 
     const cleanName = String(name || 'Anonymous Recruiter').slice(0, 100).trim();
     const cleanEmail = String(email || '').slice(0, 120).trim();

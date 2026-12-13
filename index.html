@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="rooms/prepaint.js"></script>
-  <link rel="stylesheet" href="style.css?v=2.4">
+  <link rel="stylesheet" href="style.css?v=2.5">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -361,7 +361,7 @@
               <p class="ch__org">Prodigy InfoTech · Awarded Outstanding Remarks</p>
               <ul class="ch__b">
                 <li>Audited and standardized 500,000+ records across 5 datasets (US Accidents, Bank Data, World Population, Titanic, Twitter Sentiment) using Pandas schema normalization and IQR checks.</li>
-                <li>Delivered visual EDA briefings covering customer cohorts, accident hotspots, and sentiment trends across 5 version-controlled notebooks (<a class="ch__link" href="https://github.com/Devpatel7777/Prodigy-InfoTech" target="_blank" rel="noopener noreferrer">GitHub ↗</a> · <a class="ch__link" href="https://drive.google.com/file/d/1jrLZBwkZjw5exvMf7jlMG7QEKeTgCXMH/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>).</li>
+                <li>Delivered visual EDA briefings covering customer cohorts, accident hotspots, and sentiment trends across 5 version-controlled notebooks (<a class="ch__link" href="https://github.com/Devpatel7777/Prodigy-InfoTech" target="_blank" rel="noopener noreferrer">GitHub ↗</a> · <a class="ch__link" href="assets/certificates/Prodigy_InfoTech_DS_Internship.pdf" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>).</li>
               </ul>
             </li>
             <li class="ch" data-when="Jan 2026 — Sep 2026" data-y="2026">
@@ -394,97 +394,116 @@
         </div>
       </div>
     <!-- ============ Certificates & Credentials ============ -->
-    <section aria-labelledby="certsTitle" class="certs" id="credentials">
+    <section aria-labelledby="certsTitle" class="certs" id="credentials" data-expanded="0">
       <div class="shell">
         <div class="certs__head">
           <div>
             <p class="eyebrow">Credentials &amp; Training · 08 Certificates</p>
             <h2 class="certs__h" id="certsTitle">Internships, Simulations &amp; Certifications</h2>
           </div>
-          <p class="certs__sub">Direct links to official completion certificates and job simulations across Data Science, Power BI, and GenAI.</p>
+          <p class="certs__sub">Self-hosted completion certificates, job simulations, workshops, and technical assessments.</p>
         </div>
 
-        <ul class="certs__grid">
-          <li class="cert cert--feat">
+        <div class="certs__filters" role="tablist" aria-label="Filter certificates">
+          <button type="button" class="cert-filter on" role="tab" aria-selected="true" data-cert-filter="all">All (8)</button>
+          <button type="button" class="cert-filter" role="tab" aria-selected="false" data-cert-filter="internship">Internship &amp; Lab (2)</button>
+          <button type="button" class="cert-filter" role="tab" aria-selected="false" data-cert-filter="simulation">Simulations (3)</button>
+          <button type="button" class="cert-filter" role="tab" aria-selected="false" data-cert-filter="workshop">Workshops &amp; More (3)</button>
+        </div>
+
+        <ul class="certs__grid" id="certsGrid">
+          <li class="cert cert--feat" data-cat="internship">
             <div class="cert__meta">
               <span class="cert__org">Prodigy InfoTech</span>
               <span class="cert__date">Jun 2026</span>
             </div>
             <h3 class="cert__title">Data Science Internship Completion</h3>
             <p class="cert__note">Awarded Outstanding Remarks · 500,000+ row 5-dataset EDA</p>
-            <a class="cert__link" href="https://drive.google.com/file/d/1jrLZBwkZjw5exvMf7jlMG7QEKeTgCXMH/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+            <div class="cert__tags"><span>Python</span><span>Pandas</span><span>500K+ EDA</span></div>
+            <a class="cert__link" href="assets/certificates/Prodigy_InfoTech_DS_Internship.pdf" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
           </li>
 
-          <li class="cert">
-            <div class="cert__meta">
-              <span class="cert__org">TATA · Forage</span>
-              <span class="cert__date">Sep 2026</span>
-            </div>
-            <h3 class="cert__title">GenAI Powered Data Analytics Job Simulation</h3>
-            <p class="cert__note">Exploratory data analysis, risk profiling &amp; AI strategy framing</p>
-            <a class="cert__link" href="https://drive.google.com/file/d/1DxozmFFeGFlo3C_IHTKplQmC7kxOaX9j/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
-          </li>
-
-          <li class="cert">
-            <div class="cert__meta">
-              <span class="cert__org">TATA · Forage</span>
-              <span class="cert__date">Aug 2026</span>
-            </div>
-            <h3 class="cert__title">Data Visualisation: Empowering Business Insights</h3>
-            <p class="cert__note">Executive BI storytelling, metric clarity &amp; boardroom visuals</p>
-            <a class="cert__link" href="https://drive.google.com/file/d/1S5v5Y_dtCZxaw3EcBkMgXRWIS1aidRuI/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
-          </li>
-
-          <li class="cert">
-            <div class="cert__meta">
-              <span class="cert__org">Deloitte · Forage</span>
-              <span class="cert__date">Jun 2026</span>
-            </div>
-            <h3 class="cert__title">Data Analytics Job Simulation</h3>
-            <p class="cert__note">Data quality analysis, anomaly checks &amp; forensic dashboarding</p>
-            <a class="cert__link" href="https://drive.google.com/file/d/1hFh0FkOiKXWtkMssKok-vwl_crYZ9F_q/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
-          </li>
-
-          <li class="cert">
+          <li class="cert cert--feat" data-cat="internship">
             <div class="cert__meta">
               <span class="cert__org">Nasscom thingQbator</span>
               <span class="cert__date">Sep 2026</span>
             </div>
             <h3 class="cert__title">Certificate of Excellence · Chatbot &amp; Smart Assistant</h3>
             <p class="cert__note">Built &amp; shipped conversational AI assistant application</p>
-            <a class="cert__link" href="https://drive.google.com/file/d/16eUtxdO8fnyC3k_wmO86yNo_INl_yPFW/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+            <div class="cert__tags"><span>GenAI</span><span>Chatbot</span><span>LLM</span></div>
+            <a class="cert__link" href="assets/certificates/Nasscom_thingQbator_Chatbot.pdf" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
           </li>
 
-          <li class="cert">
+          <li class="cert" data-cat="simulation">
+            <div class="cert__meta">
+              <span class="cert__org">TATA · Forage</span>
+              <span class="cert__date">Sep 2026</span>
+            </div>
+            <h3 class="cert__title">GenAI Powered Data Analytics Simulation</h3>
+            <p class="cert__note">Exploratory data analysis, risk profiling &amp; AI strategy framing</p>
+            <div class="cert__tags"><span>GenAI Analytics</span><span>Risk Modeling</span></div>
+            <a class="cert__link" href="assets/certificates/TATA_GenAI_Data_Analytics.pdf" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+          </li>
+
+          <li class="cert" data-cat="simulation">
+            <div class="cert__meta">
+              <span class="cert__org">TATA · Forage</span>
+              <span class="cert__date">Aug 2026</span>
+            </div>
+            <h3 class="cert__title">Data Visualisation: Empowering Business Insights</h3>
+            <p class="cert__note">Executive BI storytelling, metric clarity &amp; boardroom visuals</p>
+            <div class="cert__tags"><span>Power BI</span><span>KPI Design</span></div>
+            <a class="cert__link" href="assets/certificates/TATA_Data_Visualisation.pdf" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+          </li>
+
+          <li class="cert" data-cat="simulation" data-extra="1">
+            <div class="cert__meta">
+              <span class="cert__org">Deloitte · Forage</span>
+              <span class="cert__date">Jun 2026</span>
+            </div>
+            <h3 class="cert__title">Data Analytics Job Simulation</h3>
+            <p class="cert__note">Data quality analysis, anomaly checks &amp; forensic dashboarding</p>
+            <div class="cert__tags"><span>Data Audit</span><span>Analytics</span></div>
+            <a class="cert__link" href="assets/certificates/Deloitte_Data_Analytics.pdf" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+          </li>
+
+          <li class="cert" data-cat="workshop" data-extra="1">
             <div class="cert__meta">
               <span class="cert__org">Tech Tip 24</span>
               <span class="cert__date">Jun 2026</span>
             </div>
             <h3 class="cert__title">Data Analytics Using Power BI Workshop</h3>
             <p class="cert__note">Hands-on Power Query ETL, schema modeling &amp; DAX KPIs</p>
-            <a class="cert__link" href="https://drive.google.com/file/d/1FNmzMnEqI194zq9pq1YlgpnFRXCS_BCz/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+            <div class="cert__tags"><span>Power BI</span><span>DAX</span></div>
+            <a class="cert__link" href="assets/certificates/TechTip24_PowerBI_Workshop.webp" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
           </li>
 
-          <li class="cert">
+          <li class="cert" data-cat="workshop" data-extra="1">
             <div class="cert__meta">
               <span class="cert__org">Red &amp; White · TechWar</span>
               <span class="cert__date">Jan 2026</span>
             </div>
             <h3 class="cert__title">Python Analyzers · TechWar 2026</h3>
             <p class="cert__note">Certificate of Participation in Python data challenge</p>
-            <a class="cert__link" href="https://drive.google.com/file/d/1gubDTaD1soGEEdjfIrfw1Vy3rzJv75eu/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+            <div class="cert__tags"><span>Python</span><span>Participation</span></div>
+            <a class="cert__link" href="assets/certificates/TechWar2026_Python_Analyzers.webp" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
           </li>
 
-          <li class="cert">
+          <li class="cert" data-cat="workshop" data-extra="1">
             <div class="cert__meta">
               <span class="cert__org">Labmentix · LCAT</span>
               <span class="cert__date">Dec 2026</span>
             </div>
             <h3 class="cert__title">LCAT · Internship Common Aptitude Test</h3>
             <p class="cert__note">Certificate of Participation · ID: LCAT-2026-B3B9F8</p>
+            <div class="cert__tags"><span>Aptitude</span><span>Participation</span></div>
             <a class="cert__link" href="assets/certificates/LCAT_Certificate_Dev_Patel.pdf" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
           </li>
         </ul>
+
+        <div class="certs__more-wrap" id="certsMoreWrap">
+          <button type="button" class="certs__more" id="certsMoreBtn" aria-expanded="false">Show all 8 certificates ↓</button>
+        </div>
       </div>
     </section>
   </main>
@@ -729,6 +748,7 @@
           <h2 id="mTitle">Schedule an interview</h2>
         </div>
         <form class="mform" id="reqForm">
+          <input name="company_site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;pointer-events:none">
           <div class="mform__row">
             <label>
               <span>Recruiter / Hiring name</span>
@@ -860,6 +880,6 @@
     </div>
   </div>
 
-  <script src="main.js?v=2.4"></script>
+  <script src="main.js?v=2.5"></script>
 </body>
 </html>

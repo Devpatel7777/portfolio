@@ -259,6 +259,7 @@
     const email = String(fd.get('email') || '').trim();
     const role = String(fd.get('role') || 'Full-Time Data / ML Role').trim();
     const message = String(fd.get('message') || '').trim();
+    const company_site = String(fd.get('company_site') || '').trim();
     const submitBtn = form.querySelector('.mform__submit');
     const prevBtnTxt = submitBtn ? submitBtn.textContent : '';
     if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
@@ -276,7 +277,7 @@
       const apiRes = await fetch('/api/contact/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, role, message })
+        body: JSON.stringify({ name, email, role, message, company_site })
       });
       if (apiRes.ok) {
         const resData = await apiRes.json();
@@ -873,6 +874,7 @@
       sleeping = false; lastT = 0; acc = 0; requestAnimationFrame(loop);
     }
     function loop(now) {
+      if (!wrap.clientWidth) { sleeping = true; return; }
       if (!lastT) lastT = now;
       const dt = Math.min((now - lastT) / 1000, 1 / 20); lastT = now;
       bulbTarget = getMode() === 'light' ? 1 : 0;
@@ -966,6 +968,7 @@
       if (document.hidden) { setTimeout(flip, 600); return; }
       const next = (i + 1) % n;
       if (reduced) { i = next; paint(face, i); updateArticle(i); paint(under, (i + 1) % n); setTimeout(flip, HOLD + 600); return; }
+      setTimeout(() => { if (!document.hidden) updateArticle(next); }, Math.round(FLIP * .29));
       face.animate([{ opacity: 1 }, { opacity: 1, offset: .285 }, { opacity: 0, offset: .295 }, { opacity: 0 }], { duration: FLIP, easing: 'linear', fill: 'forwards' });
       $('.cal__rear', leaf).animate([{ filter: 'brightness(1)' }, { filter: 'brightness(1.02)', offset: .29 }, { filter: 'brightness(.96)', offset: .45 }, { filter: 'brightness(.9)' }], { duration: FLIP, easing: 'linear', fill: 'forwards' });
       const a = leaf.animate([{ transform: 'translateZ(.004em) rotateX(0deg)' }, { transform: 'translateZ(.004em) rotateX(352deg)' }], { duration: FLIP, easing: 'cubic-bezier(.5,.05,.2,1)', fill: 'forwards' });
@@ -2610,5 +2613,33 @@
       }
     }
     requestAnimationFrame(tick);
+  })();
+
+  /* ---------- Certificates Filter & Mobile Collapse Toggle ---------- */
+  (function initCertsFilter() {
+    const sec = $('#credentials'), grid = $('#certsGrid');
+    const btns = [...document.querySelectorAll('[data-cert-filter]')];
+    const moreWrap = $('#certsMoreWrap'), moreBtn = $('#certsMoreBtn');
+    if (!sec || !grid || !btns.length) return;
+    const cards = [...grid.querySelectorAll('.cert')];
+
+    const applyFilter = cat => {
+      btns.forEach(b => {
+        const on = b.dataset.certFilter === cat;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      cards.forEach(c => {
+        c.hidden = (cat !== 'all' && c.dataset.cat !== cat);
+      });
+      if (moreWrap) moreWrap.hidden = (cat !== 'all' || sec.dataset.expanded === '1');
+    };
+
+    btns.forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.certFilter || 'all')));
+    moreBtn?.addEventListener('click', () => {
+      sec.dataset.expanded = '1';
+      moreBtn.setAttribute('aria-expanded', 'true');
+      if (moreWrap) moreWrap.hidden = true;
+    });
   })();
 })();
