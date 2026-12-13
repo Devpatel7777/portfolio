@@ -2510,7 +2510,7 @@
       if (isHosted) {
         try {
           const ctrl = new AbortController();
-          const tid = setTimeout(() => ctrl.abort(), 1800);
+          const tid = setTimeout(() => ctrl.abort(), 5000);
           const apiRes = await fetch('/api/chat/', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },

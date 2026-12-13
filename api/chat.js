@@ -41,8 +41,8 @@ module.exports = async function handler(req, res) {
   if (!q) return res.status(400).json({ error: 'Empty question' });
 
   const promptUser = `Recruiter evaluation lens: ${lens.toUpperCase()}.\nRecruiter query: ${q}`;
-  const groqKey = process.env.GROQ_API_KEY;
-  const geminiKey = process.env.GEMINI_API_KEY;
+  const groqKey = String(process.env.GROQ_API_KEY || '').trim();
+  const geminiKey = String(process.env.GEMINI_API_KEY || '').trim();
   if (!groqKey && !geminiKey) return res.status(200).json({ live: false, mode: 'local-grounded' });
 
   try {
@@ -51,34 +51,38 @@ module.exports = async function handler(req, res) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${groqKey}` },
         body: JSON.stringify({
-          model: 'llama-3.1-8b-instant',
+          model: 'openai/gpt-oss-20b',
           temperature: 0.45,
-          max_tokens: 280,
+          reasoning_effort: 'low',
+          reasoning_format: 'parsed',
+          max_completion_tokens: 800,
           messages: [{ role: 'system', content: PORTFOLIO_FACTS }, { role: 'user', content: promptUser }]
         }),
-        signal: AbortSignal.timeout(4500)
+        signal: AbortSignal.timeout(5500)
       });
       if (r.ok) {
         const data = await r.json();
         const answer = data?.choices?.[0]?.message?.content?.trim();
-        if (answer) return res.status(200).json({ live: true, model: 'groq-llama-3.1', answer });
+        if (answer) return res.status(200).json({ live: true, model: 'groq-gpt-oss-20b', answer });
       }
     }
     if (geminiKey) {
-      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: PORTFOLIO_FACTS }] },
-          contents: [{ role: 'user', parts: [{ text: promptUser }] }],
-          generationConfig: { temperature: 0.45, maxOutputTokens: 280 }
-        }),
-        signal: AbortSignal.timeout(4500)
-      });
-      if (r.ok) {
-        const data = await r.json();
-        const answer = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-        if (answer) return res.status(200).json({ live: true, model: 'gemini-2.0-flash', answer });
+      for (const gm of ['gemini-3.8-flash', 'gemini-4-hydrogen']) {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${gm}:generateContent`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: PORTFOLIO_FACTS }] },
+            contents: [{ role: 'user', parts: [{ text: promptUser }] }],
+            generationConfig: { temperature: 0.45, maxOutputTokens: 800 }
+          }),
+          signal: AbortSignal.timeout(5500)
+        });
+        if (r.ok) {
+          const data = await r.json();
+          const answer = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+          if (answer) return res.status(200).json({ live: true, model: gm, answer });
+        }
       }
     }
   } catch (_) {}
