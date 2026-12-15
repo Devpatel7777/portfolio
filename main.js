@@ -1176,18 +1176,16 @@
         beams.push({ beam, from: i, to: i + 1 });
 
         frag.append(base, beam);
-        if (!sameRow) {
-          [[x1, y1], [x2, y2]].forEach(([px, py], endIdx) => {
-            const dot = document.createElementNS(NS, 'circle');
-            dot.setAttribute('cx', px.toFixed(1));
-            dot.setAttribute('cy', py.toFixed(1));
-            dot.setAttribute('r', '4.2');
-            dot.setAttribute('fill', dark ? '#1A181B' : '#FAF7F5');
-            dot.setAttribute('stroke', dark ? NODE_ACCENTS[endIdx ? i + 1 : i] : NODE_ACCENTS_LIGHT[endIdx ? i + 1 : i]);
-            dot.setAttribute('stroke-width', '2');
-            frag.appendChild(dot);
-          });
-        }
+        [[x1, y1], [x2, y2]].forEach(([px, py], endIdx) => {
+          const dot = document.createElementNS(NS, 'circle');
+          dot.setAttribute('cx', px.toFixed(1));
+          dot.setAttribute('cy', py.toFixed(1));
+          dot.setAttribute('r', '4.2');
+          dot.setAttribute('fill', dark ? '#1A181B' : '#FAF7F5');
+          dot.setAttribute('stroke', dark ? NODE_ACCENTS[endIdx ? i + 1 : i] : NODE_ACCENTS_LIGHT[endIdx ? i + 1 : i]);
+          dot.setAttribute('stroke-width', '2');
+          frag.appendChild(dot);
+        });
       }
       wiresSvg.setAttribute('viewBox', `0 0 ${br.width.toFixed(1)} ${br.height.toFixed(1)}`);
       wiresSvg.replaceChildren(frag);
@@ -2036,12 +2034,16 @@
 
     function buildFormattedFragment(str) {
       const frag = document.createDocumentFragment();
-      const parts = String(str || '').split(/(\*\*[^*]+?\*\*|`[^`]+?`)/g);
+      const parts = String(str || '').split(/(\*\*[^*]+?\*\*|\*[^*\n]+?\*|`[^`]+?`)/g);
       for (const part of parts) {
         if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
           const b = document.createElement('strong');
           b.textContent = part.slice(2, -2);
           frag.appendChild(b);
+        } else if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+          const em = document.createElement('em');
+          em.textContent = part.slice(1, -1);
+          frag.appendChild(em);
         } else if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
           const c = document.createElement('code');
           c.textContent = part.slice(1, -1);
@@ -2250,7 +2252,7 @@
       };
 
       if (instant || reduced) { finish(); return; }
-      const words = res.text.replace(/\*\*/g, '').replace(/`/g, '').split(' ');
+      const words = res.text.replace(/[*`]/g, '').split(' ');
       let wi = 0;
       streamTimer = setInterval(() => {
         wi = Math.min(words.length, wi + 4);
