@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="rooms/prepaint.js"></script>
-  <link rel="stylesheet" href="style.css?v=3.0">
+  <link rel="stylesheet" href="style.css?v=3.2">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -210,27 +210,27 @@
 
         <nav class="wb__stepper" id="wbStepper" aria-label="Pipeline stages">
           <button type="button" class="wb-step" data-node="0" aria-pressed="false">
-            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[01 BI]</span>
+            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[01 BI]<span class="wb-step__hint" aria-hidden="true">OPEN ↗</span></span>
             <span class="wb-step__tag">STAR SCHEMA</span>
           </button>
           <span class="wb-arrow" aria-hidden="true"></span>
           <button type="button" class="wb-step" data-node="1" aria-pressed="false">
-            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[02 SQL]</span>
+            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[02 SQL]<span class="wb-step__hint" aria-hidden="true">OPEN ↗</span></span>
             <span class="wb-step__tag">3NF &amp; 500K EDA</span>
           </button>
           <span class="wb-arrow" aria-hidden="true"></span>
           <button type="button" class="wb-step is-active" data-node="2" aria-pressed="true">
-            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[03 ML]</span>
+            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[03 ML]<span class="wb-step__hint" aria-hidden="true">OPEN ↗</span></span>
             <span class="wb-step__tag">MODEL TRAINING</span>
           </button>
           <span class="wb-arrow" aria-hidden="true"></span>
           <button type="button" class="wb-step" data-node="3" aria-pressed="false">
-            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[04 RAG]</span>
+            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[04 RAG]<span class="wb-step__hint" aria-hidden="true">OPEN ↗</span></span>
             <span class="wb-step__tag">LANGGRAPH + GROQ</span>
           </button>
           <span class="wb-arrow" aria-hidden="true"></span>
           <button type="button" class="wb-step" data-node="4" aria-pressed="false">
-            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[05 CLI]</span>
+            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[05 CLI]<span class="wb-step__hint" aria-hidden="true">OPEN ↗</span></span>
             <span class="wb-step__tag">LAB &amp; RESUMES</span>
           </button>
         </nav>
@@ -831,7 +831,7 @@
     </div>
   </div>
 
-  <script src="main.js?v=3.0"></script>
+  <script src="main.js?v=3.2"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

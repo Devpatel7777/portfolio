@@ -20,13 +20,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../rooms/room.css" />
+  <link rel="stylesheet" href="../rooms/room.css?v=3.1" />
 </head>
 <body>
   <header class="rn">
     <a class="backd" id="backDoors" href="../#works">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      <span>Back to the doors</span>
+      <span>Back to Workbench</span>
     </a>
     <nav class="rn__rooms" aria-label="Switch room">
       <a class="rn__pill" href="../power-bi/" data-door="0">Power BI</a>
@@ -74,15 +74,16 @@
           <div class="mon__bezel">
             <div class="mon__bar">
               <div class="mon__dots"><i></i><i></i><i></i></div>
-              <span class="mon__path">ml://crop-recommender · sample browser estimator</span>
+              <span class="mon__path">ml://crop-recommender · 22-class interactive inference</span>
             </div>
             <div class="mon__screen">
               <div class="w-tabs" id="mlPresets" aria-label="Soil climate presets">
                 <button type="button" class="w-tab on" data-preset="paddy">Monsoon Paddy</button>
                 <button type="button" class="w-tab" data-preset="cotton">Semi-Arid Cotton</button>
-                <button type="button" class="w-tab" data-preset="orchard">Hill Orchard</button>
+                <button type="button" class="w-tab" data-preset="fruit">Tropical Mango</button>
+                <button type="button" class="w-tab" data-preset="orchard">Hill Apple</button>
               </div>
-              <div class="w-sliders">
+              <div class="w-sliders w-sliders--grid">
                 <div class="w-slider">
                   <label><span>Nitrogen (N)</span><strong id="vN">90</strong></label>
                   <input type="range" id="sN" min="0" max="140" value="90" />
@@ -92,24 +93,34 @@
                   <input type="range" id="sP" min="5" max="145" value="42" />
                 </div>
                 <div class="w-slider">
-                  <label><span>Soil pH</span><strong id="vPh">6.5</strong></label>
-                  <input type="range" id="sPh" min="3.5" max="9.0" step="0.1" value="6.5" />
+                  <label><span>Potassium (K)</span><strong id="vK">43</strong></label>
+                  <input type="range" id="sK" min="5" max="205" value="43" />
                 </div>
                 <div class="w-slider">
-                  <label><span>Rainfall (mm)</span><strong id="vRain">200</strong></label>
-                  <input type="range" id="sRain" min="20" max="300" value="200" />
+                  <label><span>Temp (°C)</span><strong id="vTemp">21.0</strong></label>
+                  <input type="range" id="sTemp" min="8" max="44" step="0.5" value="21" />
+                </div>
+                <div class="w-slider">
+                  <label><span>Humidity (%)</span><strong id="vHum">82</strong></label>
+                  <input type="range" id="sHum" min="14" max="100" value="82" />
+                </div>
+                <div class="w-slider">
+                  <label><span>Soil pH</span><strong id="vPh">6.5</strong></label>
+                  <input type="range" id="sPh" min="3.5" max="9.5" step="0.1" value="6.5" />
+                </div>
+                <div class="w-slider" style="grid-column: 1 / -1;">
+                  <label><span>Rainfall (mm)</span><strong id="vRain">202</strong></label>
+                  <input type="range" id="sRain" min="20" max="300" value="202" />
                 </div>
               </div>
-              <div class="w-kpis" style="margin-top:14px;">
-                <div class="w-kpi"><span>Sample Prediction</span><strong id="cropPred">Rice</strong></div>
-                <div class="w-kpi"><span>Proximity Score</span><strong id="cropConf">96.4%</strong></div>
-                <div class="w-kpi"><span>Prod Pipeline</span><strong>Pickle · NB</strong></div>
+              <div class="w-kpis" style="margin-top:12px;">
+                <div class="w-kpi"><span>Predicted Crop</span><strong id="cropPred">Rice</strong></div>
+                <div class="w-kpi"><span>Class Match</span><strong id="cropConf">96.4%</strong></div>
+                <div class="w-kpi"><span>22-Class Engine</span><strong>NB · 0.4ms</strong></div>
               </div>
               <div class="ml-bars" id="mlBars" aria-live="polite"></div>
             </div>
           </div>
-          <div class="mon__neck"></div>
-          <div class="mon__base"></div>
         </div>
       </article>
 
@@ -135,29 +146,29 @@
               <span class="mon__path">eval://stratified_split_and_feature_signals</span>
             </div>
             <div class="mon__screen">
-              <table class="w-table">
-                <thead>
-                  <tr><th>Estimator</th><th>Why Tested</th><th>Fold Pipeline</th><th>Selection Role</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Gaussian Naive Bayes</td><td>Fast probabilistic boundary</td><td>MinMaxScaler (train fold)</td><td>Selected Model (0.4 ms)</td></tr>
-                  <tr><td>K-Nearest Neighbors</td><td>Local cluster separation</td><td>MinMaxScaler (train fold)</td><td>Distance Benchmark</td></tr>
-                  <tr><td>Logistic Regression</td><td>Linear multi-class baseline</td><td>MinMaxScaler (train fold)</td><td>Baseline Comparator</td></tr>
-                </tbody>
-              </table>
-              <pre class="w-pre" style="margin-top:10px;">Dataset: Kaggle Crop Recommendation (2,200 rows · 22 classes · balanced 100/class)
-Validation: 80/20 Stratified Split · Zero Train/Test Leakage
-Top Signal Features: Rainfall (mm) &gt; Humidity (%) &gt; K / P / N Ratios</pre>
+              <div class="w-tabs" id="mlModelTabs" aria-label="Compare classifiers">
+                <button type="button" class="w-tab on" data-m="nb">Gaussian NB</button>
+                <button type="button" class="w-tab" data-m="knn">KNN (k=5)</button>
+                <button type="button" class="w-tab" data-m="lr">Logistic Regression</button>
+              </div>
+              <div class="w-kpis">
+                <div class="w-kpi"><span>Stratified Eval</span><strong id="mlAcc">Top Selected</strong></div>
+                <div class="w-kpi"><span>Inference</span><strong id="mlLat">0.4 ms</strong></div>
+                <div class="w-kpi"><span>Scaler Scope</span><strong>Train Fold</strong></div>
+              </div>
+              <pre class="w-pre w-pre--wrap" id="mlModelNote">Fast Gaussian probability boundary with zero train/test leakage; deployed in Streamlit via Pickle.</pre>
+              <div class="pbi-box" style="margin-top:10px;">
+                <div class="pbi-box__lbl"><span>FEATURE SIGNAL WEIGHTS</span><b>MINMAX SCALED</b></div>
+                <div class="pbi-bars" id="mlFeatBars"></div>
+              </div>
             </div>
           </div>
-          <div class="mon__neck"></div>
-          <div class="mon__base"></div>
         </div>
       </article>
     </section>
   </main>
 
-  <script src="../rooms/room.js"></script>
+  <script src="../rooms/room.js?v=3.1"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

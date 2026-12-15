@@ -199,28 +199,105 @@
     if (embedded) window.parent.postMessage({ wall: 'go' }, TARGET_ORIGIN);
   });
 
-  /* ---------- Room 1: Power BI Regional Slicer ---------- */
+  /* ---------- Room 1: Interactive Cross-Filtered Power BI Workspace ---------- */
   const biWrap = document.getElementById('biFilter');
   if (biWrap) {
-    const data = {
-      ALL:   { rev: '₹48.6L', ord: '10,420', mgn: '31.4%' },
-      WEST:  { rev: '₹19.2L', ord: '4,110',  mgn: '33.8%' },
-      SOUTH: { rev: '₹16.8L', ord: '3,590',  mgn: '30.9%' },
-      EAST:  { rev: '₹12.6L', ord: '2,720',  mgn: '28.5%' }
+    const regBase = {
+      ALL:   { rev: 48.6, ord: 10420, mgn: 31.4, yoy: '+18.4% YoY', q: [48, 64, 78, 96] },
+      WEST:  { rev: 19.2, ord: 4110,  mgn: 33.8, yoy: '+22.1% YoY', q: [52, 70, 82, 98] },
+      SOUTH: { rev: 16.8, ord: 3590,  mgn: 30.9, yoy: '+16.2% YoY', q: [44, 58, 74, 88] },
+      EAST:  { rev: 12.6, ord: 2720,  mgn: 28.5, yoy: '+14.0% YoY', q: [38, 52, 66, 76] }
     };
+    const catMult = {
+      ALL:    { share: 1.0,  mgnOff: 0,    bars: [['Phones', 92], ['Chairs', 76], ['Storage', 64], ['Binders', 52]] },
+      TECH:   { share: .44,  mgnOff: 2.8,  bars: [['Phones', 96], ['Machines', 78], ['Copiers', 68], ['Accessories', 58]] },
+      FURN:   { share: .32,  mgnOff: -1.6, bars: [['Chairs', 94], ['Tables', 72], ['Bookcases', 56], ['Furnishings', 44]] },
+      OFFICE: { share: .24,  mgnOff: 1.4,  bars: [['Storage', 90], ['Binders', 79], ['Paper', 62], ['Appliances', 48]] }
+    };
+    let curReg = 'ALL', curCat = 'ALL';
+    const catWrap = document.getElementById('biCatFilter');
+    const viewWrap = document.getElementById('biViewTabs');
+    const trendSvg = document.getElementById('biTrendSvg');
+    const catsEl = document.getElementById('biCats');
+
+    const renderBi = () => {
+      const r = regBase[curReg] || regBase.ALL;
+      const c = catMult[curCat] || catMult.ALL;
+      document.getElementById('biRev').textContent = `₹${(r.rev * c.share).toFixed(1)}L`;
+      document.getElementById('biOrd').textContent = Math.round(r.ord * c.share).toLocaleString('en-IN');
+      document.getElementById('biMgn').textContent = `${(r.mgn + c.mgnOff).toFixed(1)}%`;
+      const yoyEl = document.getElementById('biYoy');
+      if (yoyEl) yoyEl.textContent = r.yoy;
+
+      if (trendSvg) {
+        const NS = 'http://www.w3.org/2000/svg';
+        const els = [];
+        const pts = [];
+        r.q.forEach((v, idx) => {
+          const h = Math.round(v * (0.45 + 0.55 * c.share) * 0.66);
+          const x = 22 + idx * 54, y = 74 - h;
+          const rect = document.createElementNS(NS, 'rect');
+          rect.setAttribute('x', x); rect.setAttribute('y', y); rect.setAttribute('width', '28'); rect.setAttribute('height', h);
+          rect.setAttribute('rx', '4'); rect.setAttribute('fill', idx === 3 ? '#DFBA74' : 'rgba(232,228,224,.28)');
+          const lbl = document.createElementNS(NS, 'text');
+          lbl.setAttribute('x', x + 14); lbl.setAttribute('y', '85'); lbl.setAttribute('text-anchor', 'middle');
+          lbl.setAttribute('fill', '#C4B0B0'); lbl.setAttribute('font-size', '8.5'); lbl.setAttribute('font-family', 'JetBrains Mono, monospace');
+          lbl.textContent = `Q${idx + 1}`;
+          els.push(rect, lbl);
+          pts.push(`${x + 14},${Math.max(8, y - 4)}`);
+        });
+        const line = document.createElementNS(NS, 'polyline');
+        line.setAttribute('points', pts.join(' ')); line.setAttribute('stroke', '#DFBA74'); line.setAttribute('stroke-width', '1.8');
+        els.push(line);
+        trendSvg.replaceChildren(...els);
+      }
+
+      if (catsEl) {
+        catsEl.replaceChildren(...c.bars.map(([name, w]) => {
+          const pct = Math.min(98, Math.max(24, Math.round(w * (0.85 + r.mgn / 220))));
+          const row = document.createElement('div'); row.className = 'pbi-bar';
+          const n = document.createElement('span'); n.textContent = name;
+          const tr = document.createElement('span'); tr.className = 'pbi-bar__track';
+          const fl = document.createElement('i'); fl.className = 'pbi-bar__fill'; fl.style.width = `${pct}%`;
+          tr.appendChild(fl);
+          const vl = document.createElement('span'); vl.textContent = `${pct}%`;
+          row.append(n, tr, vl);
+          return row;
+        }));
+      }
+    };
+    renderBi();
+
     biWrap.addEventListener('click', e => {
       const b = e.target.closest('[data-reg]');
       if (!b) return;
+      curReg = b.dataset.reg;
       biWrap.querySelectorAll('.w-tab').forEach(x => x.classList.remove('on'));
       b.classList.add('on');
-      const d = data[b.dataset.reg] || data.ALL;
-      document.getElementById('biRev').textContent = d.rev;
-      document.getElementById('biOrd').textContent = d.ord;
-      document.getElementById('biMgn').textContent = d.mgn;
+      renderBi();
+    });
+    catWrap?.addEventListener('click', e => {
+      const b = e.target.closest('[data-cat]');
+      if (!b) return;
+      curCat = b.dataset.cat;
+      catWrap.querySelectorAll('.w-tab').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      renderBi();
+    });
+    viewWrap?.addEventListener('click', e => {
+      const b = e.target.closest('[data-bv]');
+      if (!b) return;
+      viewWrap.querySelectorAll('.w-tab').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      const showDash = b.dataset.bv !== 'dax';
+      const dashPane = document.getElementById('biDashPane');
+      const daxEl = document.getElementById('biDax');
+      if (dashPane) dashPane.hidden = !showDash;
+      if (daxEl) daxEl.hidden = showDash;
     });
   }
 
-  /* ---------- Room 2: SQL Query Bench ---------- */
+  /* ---------- Room 2: SQL Query Bench & 5-Dataset Prodigy Explorer ---------- */
   const sqlTabs = document.getElementById('sqlTabs');
   if (sqlTabs) {
     const queries = {
@@ -243,8 +320,7 @@
     const out = document.getElementById('sqlOut');
     const code = document.getElementById('sqlCode');
     const tierWrap = document.getElementById('sqlTierFilter');
-    let activeSqlKey = 'ltv';
-    let activeTier = 'ALL';
+    let activeSqlKey = 'ltv', activeTier = 'ALL';
     const makeRow = (tag, cells) => {
       const tr = document.createElement('tr');
       cells.forEach(c => { const cell = document.createElement(tag); cell.textContent = c; tr.appendChild(cell); });
@@ -255,11 +331,7 @@
       const q = queries[key] || queries.ltv;
       const showTier = key === 'ltv' && activeTier !== 'ALL';
       if (tierWrap) tierWrap.hidden = key !== 'ltv';
-      if (code) {
-        code.textContent = showTier
-          ? q.sql.replace(/;$/, `\nHAVING loyalty_status = '${activeTier}';`)
-          : q.sql;
-      }
+      if (code) code.textContent = showTier ? q.sql.replace(/;$/, `\nHAVING loyalty_status = '${activeTier}';`) : q.sql;
       if (out) {
         const rows = showTier ? q.rows.filter(r => r[1] === activeTier) : q.rows;
         const thead = document.createElement('thead'); thead.appendChild(makeRow('th', q.head));
@@ -285,44 +357,90 @@
     });
   }
 
-  /* ---------- Room 3: Crop Recommendation ML Inference Simulator ---------- */
+  const edaTabs = document.getElementById('edaTabs');
+  if (edaTabs) {
+    const sets = {
+      accidents: { rows: '350,000+', fix: 'Timestamp + Geo', note: '# Task 05 · US Accidents EDA\ndf.dropna(subset=[\'City\', \'Weather_Condition\'])\n-> Standardized timestamps, severity & hotspot geo-bins' },
+      bank:      { rows: '45,211',    fix: 'Decision Tree',   note: '# Task 03 · Bank Marketing Classification\nDecisionTreeClassifier(max_depth=5)\n-> Audited unknown-category bias & term-deposit subscription segments' },
+      pop:       { rows: '266 Sets',  fix: 'IQR & Reshape',   note: '# Task 01 · World Bank Population EDA\ndf.melt(id_vars=[\'Country Name\'])\n-> Cleaned missing census decades & plotted distribution bins' },
+      titanic:   { rows: '891 Audited',fix: 'Age Imputation', note: '# Task 02 · Titanic Survival EDA\ndf[\'Age\'] = df.groupby(\'Pclass\')[\'Age\'].transform(median)\n-> Quantified survival lift across class, fare & embarkation port' },
+      sent:      { rows: '74,682',    fix: 'Regex + Token',   note: '# Task 04 · Twitter Entity Sentiment EDA\ndf[\'clean_text\'] = df[\'text\'].str.replace(r\'http\\S+\', \'\')\n-> Normalized noisy tweets and mapped positive/neutral/negative shares' }
+    };
+    edaTabs.addEventListener('click', e => {
+      const b = e.target.closest('[data-ds]');
+      const d = b && sets[b.dataset.ds];
+      if (!d) return;
+      edaTabs.querySelectorAll('.w-tab').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      document.getElementById('edaRows').textContent = d.rows;
+      document.getElementById('edaFix').textContent = d.fix;
+      document.getElementById('edaOut').textContent = d.note;
+    });
+  }
+
+  /* ---------- Room 3: Full 22-Class Crop ML Engine & Benchmark Tabs ---------- */
   if (document.getElementById('sN')) {
     const crops = [
-      { name: 'Rice',        n: 80,  p: 48, ph: 6.4, rain: 220 },
-      { name: 'Cotton',      n: 115, p: 46, ph: 6.9, rain: 80  },
-      { name: 'Maize',       n: 78,  p: 48, ph: 6.2, rain: 85  },
-      { name: 'Chickpea',    n: 40,  p: 68, ph: 7.3, rain: 75  },
-      { name: 'Coffee',      n: 100, p: 28, ph: 6.8, rain: 165 },
-      { name: 'Pomegranate', n: 18,  p: 18, ph: 6.5, rain: 105 },
-      { name: 'Apple',       n: 20,  p: 130,ph: 5.9, rain: 112 }
+      { name: 'Rice',        n: 80,  p: 48,  k: 40,  t: 23.7, h: 82, ph: 6.4, r: 236 },
+      { name: 'Maize',       n: 78,  p: 48,  k: 20,  t: 22.4, h: 65, ph: 6.2, r: 85  },
+      { name: 'Chickpea',    n: 40,  p: 68,  k: 80,  t: 18.9, h: 17, ph: 7.3, r: 80  },
+      { name: 'Kidneybeans', n: 21,  p: 68,  k: 20,  t: 20.1, h: 22, ph: 5.7, r: 106 },
+      { name: 'Pigeonpeas',  n: 21,  p: 68,  k: 20,  t: 27.7, h: 48, ph: 5.8, r: 149 },
+      { name: 'Mothbeans',   n: 21,  p: 48,  k: 20,  t: 28.2, h: 53, ph: 6.8, r: 51  },
+      { name: 'Mungbean',    n: 21,  p: 47,  k: 20,  t: 28.5, h: 85, ph: 6.7, r: 48  },
+      { name: 'Blackgram',   n: 40,  p: 67,  k: 19,  t: 30.0, h: 65, ph: 7.1, r: 68  },
+      { name: 'Lentil',      n: 19,  p: 68,  k: 19,  t: 24.5, h: 65, ph: 6.9, r: 46  },
+      { name: 'Pomegranate', n: 19,  p: 19,  k: 40,  t: 21.8, h: 90, ph: 6.4, r: 108 },
+      { name: 'Banana',      n: 100, p: 82,  k: 50,  t: 27.4, h: 80, ph: 6.0, r: 105 },
+      { name: 'Mango',       n: 20,  p: 27,  k: 30,  t: 31.2, h: 50, ph: 5.8, r: 95  },
+      { name: 'Grapes',      n: 23,  p: 132, k: 200, t: 23.8, h: 82, ph: 6.0, r: 70  },
+      { name: 'Watermelon',  n: 99,  p: 17,  k: 50,  t: 25.6, h: 85, ph: 6.5, r: 51  },
+      { name: 'Muskmelon',   n: 100, p: 18,  k: 50,  t: 28.7, h: 92, ph: 6.4, r: 24  },
+      { name: 'Apple',       n: 21,  p: 134, k: 200, t: 22.6, h: 92, ph: 5.9, r: 113 },
+      { name: 'Orange',      n: 20,  p: 17,  k: 10,  t: 22.8, h: 92, ph: 7.0, r: 110 },
+      { name: 'Papaya',      n: 50,  p: 59,  k: 50,  t: 33.7, h: 92, ph: 6.7, r: 143 },
+      { name: 'Coconut',     n: 22,  p: 17,  k: 31,  t: 27.4, h: 95, ph: 6.0, r: 176 },
+      { name: 'Cotton',      n: 118, p: 46,  k: 20,  t: 24.0, h: 80, ph: 6.9, r: 80  },
+      { name: 'Jute',        n: 78,  p: 47,  k: 40,  t: 25.0, h: 80, ph: 6.7, r: 175 },
+      { name: 'Coffee',      n: 101, p: 29,  k: 30,  t: 25.5, h: 59, ph: 6.8, r: 158 }
     ];
     const presets = {
-      paddy:   { n: 90,  p: 42, ph: 6.5, rain: 200 },
-      cotton:  { n: 115, p: 46, ph: 6.9, rain: 80  },
-      orchard: { n: 22,  p: 126,ph: 5.9, rain: 112 }
+      paddy:   { n: 85,  p: 48,  k: 40,  t: 23.5, h: 82, ph: 6.4, r: 230 },
+      cotton:  { n: 118, p: 46,  k: 20,  t: 24.0, h: 80, ph: 6.9, r: 80  },
+      fruit:   { n: 20,  p: 27,  k: 30,  t: 31.0, h: 50, ph: 5.8, r: 95  },
+      orchard: { n: 21,  p: 134, k: 200, t: 22.5, h: 92, ph: 5.9, r: 112 }
     };
+    const ids = ['sN', 'sP', 'sK', 'sTemp', 'sHum', 'sPh', 'sRain'];
     const barsEl = document.getElementById('mlBars');
     const predict = () => {
       const N = Number(document.getElementById('sN').value);
       const P = Number(document.getElementById('sP').value);
+      const K = Number(document.getElementById('sK').value);
+      const T = Number(document.getElementById('sTemp').value);
+      const H = Number(document.getElementById('sHum').value);
       const ph = Number(document.getElementById('sPh').value);
       const rain = Number(document.getElementById('sRain').value);
       document.getElementById('vN').textContent = N;
       document.getElementById('vP').textContent = P;
+      document.getElementById('vK').textContent = K;
+      document.getElementById('vTemp').textContent = T.toFixed(1);
+      document.getElementById('vHum').textContent = H;
       document.getElementById('vPh').textContent = ph.toFixed(1);
       document.getElementById('vRain').textContent = rain;
+
       const scored = crops.map(c => {
-        const d = Math.hypot((N - c.n) / 40, (P - c.p) / 40, (ph - c.ph) * 1.4, (rain - c.rain) / 80);
-        return { name: c.name, d, w: Math.exp(-d * 1.6) };
+        const d = Math.hypot((N - c.n) / 38, (P - c.p) / 36, (K - c.k) / 48, (T - c.t) / 6.5, (H - c.h) / 22, (ph - c.ph) / 1.1, (rain - c.r) / 62);
+        return { name: c.name, d, w: Math.exp(-d * 1.9) };
       }).sort((a, b) => a.d - b.d);
-      const totalW = scored.reduce((s, x) => s + x.w, 0) || 1;
+
+      const totalW = scored.slice(0, 6).reduce((s, x) => s + x.w, 0) || 1;
       const top = scored[0];
-      const conf = Math.max(76, Math.min(99.2, 98.8 - top.d * 7.5));
+      const conf = Math.max(74, Math.min(99.4, 99.1 - top.d * 6.5));
       document.getElementById('cropPred').textContent = top.name;
       document.getElementById('cropConf').textContent = conf.toFixed(1) + '%';
       if (barsEl) {
-        barsEl.replaceChildren(...scored.slice(0, 3).map(item => {
-          const pct = Math.max(4, Math.min(99, Math.round((item.w / totalW) * 100)));
+        barsEl.replaceChildren(...scored.slice(0, 4).map(item => {
+          const pct = Math.max(3, Math.min(99, Math.round((item.w / totalW) * 100)));
           const row = document.createElement('div'); row.className = 'ml-bar';
           const lbl = document.createElement('span'); lbl.textContent = item.name;
           const trk = document.createElement('span'); trk.className = 'ml-bar__track';
@@ -334,7 +452,7 @@
         }));
       }
     };
-    ['sN', 'sP', 'sPh', 'sRain'].forEach(id => document.getElementById(id)?.addEventListener('input', () => {
+    ids.forEach(id => document.getElementById(id)?.addEventListener('input', () => {
       document.querySelectorAll('#mlPresets .w-tab').forEach(x => x.classList.remove('on'));
       predict();
     }));
@@ -344,58 +462,123 @@
       if (!p) return;
       document.getElementById('sN').value = p.n;
       document.getElementById('sP').value = p.p;
+      document.getElementById('sK').value = p.k;
+      document.getElementById('sTemp').value = p.t;
+      document.getElementById('sHum').value = p.h;
       document.getElementById('sPh').value = p.ph;
-      document.getElementById('sRain').value = p.rain;
+      document.getElementById('sRain').value = p.r;
       document.querySelectorAll('#mlPresets .w-tab').forEach(x => x.classList.remove('on'));
       b.classList.add('on');
       predict();
     });
     predict();
+
+    const mlModelTabs = document.getElementById('mlModelTabs');
+    const featWrap = document.getElementById('mlFeatBars');
+    const models = {
+      nb:  { acc: 'Top Selected', lat: '0.4 ms', note: 'Gaussian probability boundaries fit well-separated NPK/climate clusters cleanly with zero train/test leakage.', feat: [['Rainfall (mm)', 94], ['Humidity (%)', 86], ['Potassium (K)', 78], ['Nitrogen (N)', 68]] },
+      knn: { acc: 'Close Benchmark', lat: '2.1 ms', note: 'k=5 Euclidean distance on MinMax-scaled splits captures non-linear tropical fruit pockets.', feat: [['Humidity (%)', 92], ['Potassium (K)', 85], ['Rainfall (mm)', 80], ['Phosphorus (P)', 71]] },
+      lr:  { acc: 'Linear Baseline', lat: '0.9 ms', note: 'Multinomial Logistic Regression establishes a fast linear baseline across all 22 balanced crop labels.', feat: [['Nitrogen (N)', 88], ['Soil pH', 76], ['Rainfall (mm)', 72], ['Temp (°C)', 64]] }
+    };
+    const renderModel = k => {
+      const m = models[k] || models.nb;
+      const acc = document.getElementById('mlAcc'), lat = document.getElementById('mlLat'), note = document.getElementById('mlModelNote');
+      if (acc) acc.textContent = m.acc;
+      if (lat) lat.textContent = m.lat;
+      if (note) note.textContent = m.note;
+      if (featWrap) {
+        featWrap.replaceChildren(...m.feat.map(([nm, w]) => {
+          const row = document.createElement('div'); row.className = 'pbi-bar';
+          const n = document.createElement('span'); n.textContent = nm;
+          const tr = document.createElement('span'); tr.className = 'pbi-bar__track';
+          const fl = document.createElement('i'); fl.className = 'pbi-bar__fill'; fl.style.width = `${w}%`;
+          tr.appendChild(fl);
+          const vl = document.createElement('span'); vl.textContent = `${w}%`;
+          row.append(n, tr, vl);
+          return row;
+        }));
+      }
+    };
+    renderModel('nb');
+    mlModelTabs?.addEventListener('click', e => {
+      const b = e.target.closest('[data-m]');
+      if (!b) return;
+      mlModelTabs.querySelectorAll('.w-tab').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      renderModel(b.dataset.m);
+    });
   }
 
-  /* ---------- Room 4: GenAI RAG Architecture Tabs ---------- */
+  /* ---------- Room 4: Live GenAI RAG & AI Travel Planner Agent ---------- */
+  async function queryLiveAi(question, lens = 'aiml') {
+    const ctrl = new AbortController();
+    const tid = setTimeout(() => ctrl.abort(), 5500);
+    try {
+      const r = await fetch('/api/chat/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question, lens }),
+        signal: ctrl.signal
+      });
+      clearTimeout(tid);
+      if (r.ok) {
+        const d = await r.json();
+        if (d?.live && d.answer) return `[LIVE · ${d.model || 'groq'}]\n${d.answer}`;
+      }
+    } catch (_) {
+      clearTimeout(tid);
+    }
+    return null;
+  }
+
   const ragTabs = document.getElementById('ragTabs');
   const ragOut = document.getElementById('ragOut');
+  const ragForm = document.getElementById('ragForm');
+  const ragInp = document.getElementById('ragInput');
   if (ragTabs && ragOut) {
     const views = {
       arch: `[PDF Upload] -> RecursiveTextSplitter(chunk=1000, overlap=150)\n             -> GeminiEmbeddings -> VectorStore.similarity_search(k=4)\n             -> Grounded Prompt -> Cited Stream Response`,
       query: `Query: "Compare Q3 operating cash flow in the uploaded annual report."\nMatched Chunks: doc_01#p14 (score 0.91), doc_01#p27 (score 0.88)\nAnswer: Grounded strictly to retrieved tables [p.14, p.27].`
     };
     let liveCache = '';
-    ragTabs.addEventListener('click', async e => {
+    const askRag = async customQ => {
+      ragOut.classList.add('w-pre--wrap');
+      const q = customQ || 'In 2 crisp sentences, explain how Dev Patel built his Multi-PDF RAG and LangGraph Study Buddy.';
+      if (!customQ && liveCache) { ragOut.textContent = liveCache; return; }
+      ragOut.textContent = 'Querying live Groq edge endpoint (/api/chat/)...';
+      const ans = await queryLiveAi(q, 'aiml');
+      const finalOut = ans || 'Grounded summary: Multi-PDF RAG uses PyPDFLoader + RecursiveTextSplitter + Gemini embeddings + InMemoryVectorStore (k=4) with LangGraph orchestration.';
+      if (!customQ && ans) liveCache = finalOut;
+      ragOut.textContent = finalOut;
+    };
+    ragTabs.addEventListener('click', e => {
       const b = e.target.closest('[data-r]');
       if (!b) return;
       ragTabs.querySelectorAll('.w-tab').forEach(x => x.classList.remove('on'));
       b.classList.add('on');
-      const key = b.dataset.r;
-      if (key !== 'live') {
-        ragOut.classList.remove('w-pre--wrap');
-        ragOut.textContent = views[key] || views.arch;
-        return;
-      }
-      ragOut.classList.add('w-pre--wrap');
-      if (liveCache) { ragOut.textContent = liveCache; return; }
-      ragOut.textContent = 'Querying live Groq edge endpoint (/api/chat/)...';
-      try {
-        const ctrl = new AbortController();
-        const tid = setTimeout(() => ctrl.abort(), 5000);
-        const r = await fetch('/api/chat/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ question: 'In 2 crisp sentences, explain how Dev Patel built his Multi-PDF RAG and Travel Planner agents.', lens: 'aiml' }),
-          signal: ctrl.signal
-        });
-        clearTimeout(tid);
-        if (r.ok) {
-          const d = await r.json();
-          if (d?.live && d.answer) {
-            liveCache = `[LIVE · ${d.model || 'edge'}]\n${d.answer}`;
-            ragOut.textContent = liveCache;
-            return;
-          }
-        }
-      } catch (_) {}
-      ragOut.textContent = 'Offline fallback: Multi-PDF RAG uses PyPDFLoader + Gemini embeddings + InMemoryVectorStore; Travel Planner combines LangGraph + Groq LPU + Serper Google Search.';
+      if (b.dataset.r === 'live') askRag('');
+      else { ragOut.classList.remove('w-pre--wrap'); ragOut.textContent = views[b.dataset.r] || views.arch; }
+    });
+    ragForm?.addEventListener('submit', e => {
+      e.preventDefault();
+      const q = String(ragInp?.value || '').trim();
+      if (!q) return;
+      ragTabs.querySelectorAll('.w-tab').forEach(x => x.classList.remove('on'));
+      ragTabs.querySelector('[data-r="live"]')?.classList.add('on');
+      askRag(q);
+    });
+  }
+
+  const tpForm = document.getElementById('tpForm');
+  const tpOut = document.getElementById('tpOut');
+  if (tpForm && tpOut) {
+    tpForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const city = document.getElementById('tpCity')?.value || 'Udaipur';
+      const days = document.getElementById('tpDays')?.value || '3';
+      tpOut.textContent = `Running LangGraph node_search_venues(${city}) + Groq planner...`;
+      const ans = await queryLiveAi(`Acting as Dev Patel's Groq + Serper Travel Planner agent design demo, write a crisp 3-bullet sample ${days}-day itinerary summary for ${city}, India and mention Dev's AI-Travel-Planner repo.`, 'aiml');
+      tpOut.textContent = ans || `[${city} · ${days}-Day Sample Agent Trace]\n• Day 1: Heritage core walk & evening lake/market route (grounded via Serper query)\n• Day 2: Regional food & local museum circuit timed for low crowd\n• Day 3: Sunrise viewpoint & return transit checklist (github.com/Devpatel7777/AI-Travel-Planner)`;
     });
   }
 
@@ -403,7 +586,7 @@
   const termForm = document.getElementById('termForm');
   const termOut = document.getElementById('termOut');
   const termInp = document.getElementById('termInput');
-  if (termForm && termOut && termInp) {
+  if (termForm && termOut) {
     const cmds = {
       help: 'Commands: about · skills · projects · certs · contact · clear',
       about: 'Dev Patel · B.Tech CSE (Parul University) · Data Analyst & ML Engineer · Prodigy InfoTech Intern (Outstanding Remarks).',
@@ -412,20 +595,28 @@
       certs: 'TATA GenAI & Data Vis · Deloitte Data Analytics · Nasscom thingQbator Chatbot · TechWar 2026 · Labmentix LCAT (Dec 2026).',
       contact: 'Email: devpatel846211@gmail.com | Phone: +91 93289 77322 | github.com/Devpatel7777'
     };
-    termForm.addEventListener('submit', e => {
-      e.preventDefault();
-      const raw = termInp.value.trim().toLowerCase();
-      termInp.value = '';
-      if (!raw) return;
-      if (raw === 'clear') { termOut.replaceChildren(); return; }
+    const execCmd = raw => {
+      const cmd = String(raw || '').trim().toLowerCase();
+      if (!cmd) return;
+      if (cmd === 'clear') { termOut.replaceChildren(); return; }
       const echo = document.createElement('div');
-      echo.textContent = `$ ${raw}`;
+      echo.textContent = `$ ${cmd}`;
       const rep = document.createElement('div');
-      rep.style.color = '#C4B0B0';
+      rep.style.color = '#DFBA74';
       rep.style.marginBottom = '6px';
-      rep.textContent = cmds[raw] || `Unknown command '${raw}'. Try: help`;
+      rep.textContent = cmds[cmd] || `Unknown command '${cmd}'. Try: help`;
       termOut.append(echo, rep);
       termOut.scrollTop = termOut.scrollHeight;
+    };
+    termForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const raw = termInp?.value || '';
+      if (termInp) termInp.value = '';
+      execCmd(raw);
+    });
+    document.getElementById('termQuick')?.addEventListener('click', e => {
+      const b = e.target.closest('[data-cmd]');
+      if (b) execCmd(b.dataset.cmd);
     });
   }
 })();

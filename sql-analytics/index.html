@@ -20,13 +20,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../rooms/room.css" />
+  <link rel="stylesheet" href="../rooms/room.css?v=3.1" />
 </head>
 <body>
   <header class="rn">
     <a class="backd" id="backDoors" href="../#works">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      <span>Back to the doors</span>
+      <span>Back to Workbench</span>
     </a>
     <nav class="rn__rooms" aria-label="Switch room">
       <a class="rn__pill" href="../power-bi/" data-door="0">Power BI</a>
@@ -98,8 +98,6 @@ GROUP BY customer_id;</pre>
               <table class="w-table" id="sqlOut"></table>
             </div>
           </div>
-          <div class="mon__neck"></div>
-          <div class="mon__base"></div>
         </div>
       </article>
 
@@ -129,27 +127,29 @@ GROUP BY customer_id;</pre>
               <span class="mon__path">python://prodigy_eda_audit.py</span>
             </div>
             <div class="mon__screen">
-              <div class="w-kpis">
-                <div class="w-kpi"><span>Rows Audited</span><strong>500,000+</strong></div>
-                <div class="w-kpi"><span>Notebooks</span><strong>5 Datasets</strong></div>
-                <div class="w-kpi"><span>Mentor Rating</span><strong>Outstanding</strong></div>
+              <div class="w-tabs" id="edaTabs" aria-label="Explore 5 Prodigy datasets">
+                <button type="button" class="w-tab on" data-ds="accidents">US Accidents</button>
+                <button type="button" class="w-tab" data-ds="bank">Bank Data</button>
+                <button type="button" class="w-tab" data-ds="pop">World Pop</button>
+                <button type="button" class="w-tab" data-ds="titanic">Titanic</button>
+                <button type="button" class="w-tab" data-ds="sent">Sentiment</button>
               </div>
-              <pre class="w-pre">raw_rows = len(df)
-df = (df.pipe(normalize_headers)
-        .pipe(impute_numeric_medians, cols=num_cols)
-        .pipe(clamp_iqr_outliers, factor=1.5)
-        .drop_duplicates())
-print(f"Audited {raw_rows:,} -> Clean {len(df):,} rows")</pre>
+              <div class="w-kpis">
+                <div class="w-kpi"><span>Rows Audited</span><strong id="edaRows">350,000+</strong></div>
+                <div class="w-kpi"><span>Cleaned Target</span><strong id="edaFix">Missing Drops</strong></div>
+                <div class="w-kpi"><span>Portfolio Total</span><strong>500,000+</strong></div>
+              </div>
+              <pre class="w-pre w-pre--wrap" id="edaOut"># Task 05 · US Accidents EDA
+df.dropna(subset=['City', 'Weather_Condition'])
+-> Standardized timestamps, severity & hotspot geo-bins</pre>
             </div>
           </div>
-          <div class="mon__neck"></div>
-          <div class="mon__base"></div>
         </div>
       </article>
     </section>
   </main>
 
-  <script src="../rooms/room.js"></script>
+  <script src="../rooms/room.js?v=3.1"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

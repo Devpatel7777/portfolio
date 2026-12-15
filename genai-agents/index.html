@@ -20,13 +20,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../rooms/room.css" />
+  <link rel="stylesheet" href="../rooms/room.css?v=3.1" />
 </head>
 <body>
   <header class="rn">
     <a class="backd" id="backDoors" href="../#works">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      <span>Back to the doors</span>
+      <span>Back to Workbench</span>
     </a>
     <nav class="rn__rooms" aria-label="Switch room">
       <a class="rn__pill" href="../power-bi/" data-door="0">Power BI</a>
@@ -80,16 +80,18 @@
             <div class="mon__screen">
               <div class="w-tabs" id="ragTabs">
                 <button type="button" class="w-tab on" data-r="arch">RAG Pipeline</button>
-                <button type="button" class="w-tab" data-r="query">Trace Sample</button>
-                <button type="button" class="w-tab" data-r="live">Ask Live AI ↗</button>
+                <button type="button" class="w-tab" data-r="query">Chunk Trace</button>
+                <button type="button" class="w-tab" data-r="live">Auto Live Test ↗</button>
               </div>
-              <pre class="w-pre" id="ragOut">[PDF Upload] -> RecursiveTextSplitter(chunk=1000, overlap=150)
+              <form class="w-form" id="ragForm" autocomplete="off">
+                <input class="w-input" id="ragInput" type="text" placeholder="Ask Dev's RAG system live..." aria-label="Test RAG endpoint live" />
+                <button class="w-submit" type="submit">Run RAG →</button>
+              </form>
+              <pre class="w-pre w-pre--wrap" id="ragOut">[PDF Upload] -> RecursiveTextSplitter(chunk=1000, overlap=150)
              -> GeminiEmbeddings -> VectorStore.similarity_search(k=4)
              -> Grounded Prompt -> Cited Stream Response</pre>
             </div>
           </div>
-          <div class="mon__neck"></div>
-          <div class="mon__base"></div>
         </div>
       </article>
 
@@ -118,24 +120,36 @@
               <span class="mon__path">agent://travel-planner-graph</span>
             </div>
             <div class="mon__screen">
+              <form class="w-form" id="tpForm" autocomplete="off">
+                <select class="w-select" id="tpCity" aria-label="Select destination">
+                  <option value="Udaipur">Udaipur</option>
+                  <option value="Manali">Manali</option>
+                  <option value="Goa">Goa</option>
+                  <option value="Jaipur">Jaipur</option>
+                </select>
+                <select class="w-select" id="tpDays" aria-label="Select trip days">
+                  <option value="2">2 Days</option>
+                  <option value="3" selected>3 Days</option>
+                  <option value="4">4 Days</option>
+                </select>
+                <button class="w-submit" type="submit">Run Agent ↗</button>
+              </form>
               <div class="w-kpis">
                 <div class="w-kpi"><span>Inference</span><strong>Groq LPU</strong></div>
-                <div class="w-kpi"><span>Live Grounding</span><strong>Serper API</strong></div>
+                <div class="w-kpi"><span>Search Tool</span><strong>Serper API</strong></div>
                 <div class="w-kpi"><span>Also Built</span><strong>thingQbator</strong></div>
               </div>
-              <pre class="w-pre">state = {"city": "Udaipur", "days": 3, "budget": "Moderate"}
--> node_search_venues(Serper Live Search) [sample trace]
--> node_compose_itinerary(Groq LLM) -> structured_plan</pre>
+              <pre class="w-pre w-pre--wrap" id="tpOut">state = {"city": "Udaipur", "days": 3, "budget": "Moderate"}
+-> node_search_venues(Serper Live Search)
+-> Pick a city &amp; click "Run Agent ↗" to test live itinerary generation.</pre>
             </div>
           </div>
-          <div class="mon__neck"></div>
-          <div class="mon__base"></div>
         </div>
       </article>
     </section>
   </main>
 
-  <script src="../rooms/room.js"></script>
+  <script src="../rooms/room.js?v=3.1"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

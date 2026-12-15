@@ -1197,6 +1197,35 @@
       obs.observe(sec);
     }
 
+    function renderKpis(items) {
+      if (!kpisEl) return;
+      kpisEl.replaceChildren(...items.map(([val, lbl], k) => {
+        const cell = document.createElement('div'); cell.className = 'wb__kpi' + (k === 0 ? ' is-hi' : '');
+        const s = document.createElement('strong'); s.className = 'wb__kv'; s.textContent = val;
+        const sp = document.createElement('span'); sp.className = 'wb__kl'; sp.textContent = lbl;
+        cell.append(s, sp);
+        return cell;
+      }));
+    }
+
+    function makeMiniTabs(items, onPick) {
+      const wrap = document.createElement('div'); wrap.className = 'wb-mini-tabs';
+      const btns = items.map(([id, label], idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'wb-mini-tab' + (idx === 0 ? ' is-on' : '');
+        b.textContent = label;
+        b.addEventListener('click', () => {
+          btns.forEach(x => x.classList.remove('is-on'));
+          b.classList.add('is-on');
+          onPick(id);
+        });
+        return b;
+      });
+      wrap.append(...btns);
+      return wrap;
+    }
+
     function renderPlot(st) {
       if (!plotEl) return;
       const top = document.createElement('div'); top.className = 'wb-plot__top';
@@ -1206,12 +1235,23 @@
 
       const NS = 'http://www.w3.org/2000/svg';
       if (st.kind === 'bi') {
+        const biReg = {
+          ALL:   { kpis: [['10,420+', 'SALES ROWS'], ['₹48.6L', 'MODELED REVENUE'], ['31.4%', 'AVG MARGIN']], note: '+18.4% YoY · TOP: PHONES (WEST)' },
+          WEST:  { kpis: [['4,110', 'SALES ROWS'], ['₹19.2L', 'MODELED REVENUE'], ['33.8%', 'AVG MARGIN']], note: '+22.1% YoY · TOP SEGMENT: WEST' },
+          SOUTH: { kpis: [['3,590', 'SALES ROWS'], ['₹16.8L', 'MODELED REVENUE'], ['30.9%', 'AVG MARGIN']], note: '+16.2% YoY · GROWING LOGISTICS' },
+          EAST:  { kpis: [['2,720', 'SALES ROWS'], ['₹12.6L', 'MODELED REVENUE'], ['28.5%', 'AVG MARGIN']], note: '+14.0% YoY · CORE TECH ORDERS' }
+        };
+        const tabs = makeMiniTabs([['ALL', 'All Regions'], ['WEST', 'West'], ['SOUTH', 'South'], ['EAST', 'East']], id => {
+          const d = biReg[id]; if (!d) return;
+          r.textContent = d.note;
+          renderKpis(d.kpis);
+        });
         const img = document.createElement('img');
         img.src = 'assets/powerbi-dashboard.webp';
         img.alt = 'Power BI executive sales star-schema dashboard preview';
         img.className = 'wb__shot';
         img.loading = 'lazy';
-        plotEl.replaceChildren(top, img);
+        plotEl.replaceChildren(top, tabs, img);
         return;
       }
 
@@ -1275,17 +1315,33 @@
           txt.textContent = label;
           svg.append(rect, txt);
         });
-      } else {
-        svg.appendChild(grid('M20 124 C 100 124, 145 26, 200 26 C 255 26, 300 124, 380 124', '#DFBA74', 2));
-        svg.appendChild(grid('M20 124 C 95 124, 150 56, 200 56 C 250 56, 305 124, 380 124', 'rgba(232,228,224,.65)', 1.5));
-        svg.appendChild(grid('M132 18V128M268 18V128', '#DFBA74', 1, '3 3'));
-        const lbl = document.createElementNS(NS, 'text');
-        lbl.setAttribute('x', '200'); lbl.setAttribute('y', '142'); lbl.setAttribute('text-anchor', 'middle');
-        lbl.setAttribute('fill', '#C4B0B0'); lbl.setAttribute('font-size', '9.5'); lbl.setAttribute('font-family', 'JetBrains Mono, monospace');
-        lbl.textContent = '-3σ          μ (SELECTED NB)          +3σ';
-        svg.appendChild(lbl);
+        plotEl.replaceChildren(top, svg);
+        return;
       }
-      plotEl.replaceChildren(top, svg);
+      const mlPresets = {
+        paddy:  { crop: 'Rice (99.4%)', specs: 'N 90 · Hum 82% · Rain 210mm', kpis: [['Rice', 'PREDICTED CROP'], ['99.4%', 'GNB CONFIDENCE'], ['0.4ms', 'INFERENCE LATENCY']] },
+        cotton: { crop: 'Cotton (98.8%)', specs: 'N 118 · K 20 · pH 6.9', kpis: [['Cotton', 'PREDICTED CROP'], ['98.8%', 'GNB CONFIDENCE'], ['0.4ms', 'INFERENCE LATENCY']] },
+        apple:  { crop: 'Apple (99.6%)', specs: 'K 200 · Temp 22°C · Rain 112mm', kpis: [['Apple', 'PREDICTED CROP'], ['99.6%', 'GNB CONFIDENCE'], ['0.4ms', 'INFERENCE LATENCY']] }
+      };
+      const readout = document.createElement('div'); readout.className = 'wb-mini-readout';
+      const rSpan = document.createElement('span'); rSpan.textContent = mlPresets.paddy.specs;
+      const rStrong = document.createElement('strong'); rStrong.textContent = '→ ' + mlPresets.paddy.crop;
+      readout.append(rSpan, rStrong);
+      const mlTabs = makeMiniTabs([['paddy', 'Paddy Soil'], ['cotton', 'Cotton Belt'], ['apple', 'Orchard Cool']], id => {
+        const p = mlPresets[id]; if (!p) return;
+        rSpan.textContent = p.specs;
+        rStrong.textContent = '→ ' + p.crop;
+        renderKpis(p.kpis);
+      });
+      svg.appendChild(grid('M20 124 C 100 124, 145 26, 200 26 C 255 26, 300 124, 380 124', '#DFBA74', 2));
+      svg.appendChild(grid('M20 124 C 95 124, 150 56, 200 56 C 250 56, 305 124, 380 124', 'rgba(232,228,224,.65)', 1.5));
+      svg.appendChild(grid('M132 18V128M268 18V128', '#DFBA74', 1, '3 3'));
+      const lbl = document.createElementNS(NS, 'text');
+      lbl.setAttribute('x', '200'); lbl.setAttribute('y', '142'); lbl.setAttribute('text-anchor', 'middle');
+      lbl.setAttribute('fill', '#C4B0B0'); lbl.setAttribute('font-size', '9.5'); lbl.setAttribute('font-family', 'JetBrains Mono, monospace');
+      lbl.textContent = '-3σ          μ (SELECTED NB)          +3σ';
+      svg.appendChild(lbl);
+      plotEl.replaceChildren(top, mlTabs, readout, svg);
     }
 
     function renderSubgrid(st) {
@@ -1348,15 +1404,7 @@
           return li;
         }));
       }
-      if (kpisEl) {
-        kpisEl.replaceChildren(...st.kpis.map(([val, lbl], k) => {
-          const cell = document.createElement('div'); cell.className = 'wb__kpi' + (k === 0 ? ' is-hi' : '');
-          const s = document.createElement('strong'); s.className = 'wb__kv'; s.textContent = val;
-          const sp = document.createElement('span'); sp.className = 'wb__kl'; sp.textContent = lbl;
-          cell.append(s, sp);
-          return cell;
-        }));
-      }
+      renderKpis(st.kpis);
       if (openActiveBtn) openActiveBtn.textContent = `Open Interactive Room →`;
       renderPlot(st);
       renderSubgrid(st);
@@ -1368,8 +1416,15 @@
     }).observe(root, { attributes: true, attributeFilter: ['data-mode'] });
 
     steps.forEach((btn, i) => {
-      btn.addEventListener('pointerenter', () => warm(i));
-      btn.addEventListener('click', () => { warm(i); setActive(i); });
+      btn.addEventListener('pointerenter', () => {
+        warm(i);
+        if (canHover) setActive(i);
+      });
+      btn.addEventListener('click', () => {
+        warm(i);
+        if (canHover || activeIdx === i) { enter(i); return; }
+        setActive(i);
+      });
       btn.addEventListener('keydown', e => {
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
           e.preventDefault();

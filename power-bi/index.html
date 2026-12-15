@@ -20,13 +20,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../rooms/room.css" />
+  <link rel="stylesheet" href="../rooms/room.css?v=3.1" />
 </head>
 <body>
   <header class="rn">
     <a class="backd" id="backDoors" href="../#works">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      <span>Back to the doors</span>
+      <span>Back to Workbench</span>
     </a>
     <nav class="rn__rooms" aria-label="Switch room">
       <a class="rn__pill on" href="../power-bi/" data-door="0">Power BI</a>
@@ -75,7 +75,7 @@
           <div class="mon__bezel">
             <div class="mon__bar">
               <div class="mon__dots"><i></i><i></i><i></i></div>
-              <span class="mon__path">powerbi://sales-star-schema.pbix · sample preview</span>
+              <span class="mon__path">powerbi://sales-star-schema.pbix · interactive slicers</span>
             </div>
             <div class="mon__screen">
               <div class="w-tabs" id="biFilter">
@@ -84,20 +84,38 @@
                 <button type="button" class="w-tab" data-reg="SOUTH">South Zone</button>
                 <button type="button" class="w-tab" data-reg="EAST">East Zone</button>
               </div>
+              <div class="w-tabs" id="biCatFilter" aria-label="Filter category">
+                <button type="button" class="w-tab on" data-cat="ALL">All Categories</button>
+                <button type="button" class="w-tab" data-cat="TECH">Technology</button>
+                <button type="button" class="w-tab" data-cat="FURN">Furniture</button>
+                <button type="button" class="w-tab" data-cat="OFFICE">Office Supplies</button>
+              </div>
               <div class="w-kpis">
-                <div class="w-kpi"><span>Net Revenue (Sample)</span><strong id="biRev">₹48.6L</strong></div>
-                <div class="w-kpi"><span>Orders Modeled</span><strong id="biOrd">10,420</strong></div>
+                <div class="w-kpi"><span>Net Revenue</span><strong id="biRev">₹48.6L</strong></div>
+                <div class="w-kpi"><span>Orders</span><strong id="biOrd">10,420</strong></div>
                 <div class="w-kpi"><span>Gross Margin</span><strong id="biMgn">31.4%</strong></div>
               </div>
-              <pre class="w-pre" id="biDax">Net Revenue := SUM(FactSales[NetAmount])
+              <div class="w-tabs" id="biViewTabs">
+                <button type="button" class="w-tab on" data-bv="dash">Interactive Charts</button>
+                <button type="button" class="w-tab" data-bv="dax">DAX Measures</button>
+              </div>
+              <div class="pbi-viz" id="biDashPane">
+                <div class="pbi-box">
+                  <div class="pbi-box__lbl"><span>QUARTERLY TREND (Q1–Q4)</span><b id="biYoy">+18.4% YoY</b></div>
+                  <svg id="biTrendSvg" viewBox="0 0 240 88" fill="none"></svg>
+                </div>
+                <div class="pbi-box">
+                  <div class="pbi-box__lbl"><span>SUB-CATEGORY MIX</span><b>STAR SCHEMA</b></div>
+                  <div class="pbi-bars" id="biCats"></div>
+                </div>
+              </div>
+              <pre class="w-pre" id="biDax" hidden>Net Revenue := SUM(FactSales[NetAmount])
 
 YoY % :=
 VAR Prev = CALCULATE([Net Revenue], SAMEPERIODLASTYEAR(DimDate[Date]))
 RETURN DIVIDE([Net Revenue] - Prev, Prev)</pre>
             </div>
           </div>
-          <div class="mon__neck"></div>
-          <div class="mon__base"></div>
         </div>
       </article>
 
@@ -132,14 +150,12 @@ RETURN DIVIDE([Net Revenue] - Prev, Prev)</pre>
               <p class="w-shot-cap">Live screenshot from Dev's power-bi-final repository (.pbix semantic model).</p>
             </div>
           </div>
-          <div class="mon__neck"></div>
-          <div class="mon__base"></div>
         </div>
       </article>
     </section>
   </main>
 
-  <script src="../rooms/room.js"></script>
+  <script src="../rooms/room.js?v=3.1"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
