@@ -294,9 +294,12 @@ html[data-mode="dark"] .hdr.stuck {
 .menu-btn > span { display: inline-flex; align-items: center; gap: .42rem; }
 .menu-btn svg { width: 1.05rem; height: 1.05rem; }
 @media (min-width: 1200px) { .menu-btn { display: none; } }
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .hdr__right { margin-right: 4.5rem; }
+}
 
-/* ---------- Pull Cord & Ambient Lamp Lighting (Desktop >=1200px only to prevent heading overlap on mobile/tablet) ---------- */
-@media (max-width: 1199.98px) {
+/* ---------- Pull Cord & Ambient Lamp Lighting (Tablet & Desktop >=768px) ---------- */
+@media (max-width: 767.98px) {
   .cord,
   .lamp-ambient { display: none !important; }
 }
@@ -372,7 +375,7 @@ html:not([data-mode="dark"]) .lamp-ambient.lit {
     radial-gradient(360px 260px at 62px 58px, rgba(255, 206, 98, .44) 0%, rgba(255, 178, 52, .16) 44%, transparent 76%),
     radial-gradient(560px 380px at 78px 68px, rgba(223, 186, 116, .22) 0%, transparent 72%);
 }
-@media (min-width: 1200px) {
+@media (min-width: 768px) {
   .hero::before {
     background:
       radial-gradient(460px 340px at calc(100% - 76px) 128px, rgba(255, 208, 102, .46) 0%, rgba(255, 178, 52, .18) 44%, transparent 76%),

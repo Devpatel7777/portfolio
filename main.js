@@ -438,17 +438,17 @@
       const rem = parseFloat(getComputedStyle(root).fontSize) || 16;
       const vw = innerWidth, vh = innerHeight;
       let rL, rExt, bL, bExt, gap;
-      if (vw >= 1024) {
+      if (vw >= 1200) {
         rL = Math.min(265, Math.max(195, vh * .29)); rExt = 72;
         bL = 110; bExt = 48; thick = 3.7; knobS = 1.3; bulbSc = 1; gap = 34; dir = -1;
-      } else if (vw >= 640) {
-        rL = Math.min(210, Math.max(155, vh * .21)); rExt = 62;
-        bL = 86; bExt = 40; thick = 3.4; knobS = 1.2; bulbSc = .88; gap = 28; dir = 1;
+      } else if (vw >= 768) {
+        rL = Math.min(185, Math.max(130, vh * .18)); rExt = 52;
+        bL = 82; bExt = 36; thick = 3.2; knobS = 1.15; bulbSc = .85; gap = 24; dir = -1;
       } else {
         rL = 74; rExt = 42;
         bL = 56; bExt = 36; thick = 3.0; knobS = .95; bulbSc = .76; gap = 26; dir = 1;
       }
-      W = vw < 1024 ? vw : Math.min(vw, 440);
+      W = vw < 768 ? vw : Math.min(vw, 440);
       H = Math.round(rL + rExt + 165);
       wrap.style.width = W + 'px';
       wrap.style.height = H + 'px';
@@ -457,10 +457,12 @@
 
       const ck = document.querySelector('.hdr .clock');
       let offset;
-      if (vw >= 1024) {
+      if (vw >= 1200) {
         const safeRight = (ck && ck.offsetWidth) ? ck.getBoundingClientRect().right : vw - 120;
         const maxOff = Math.max(1.55 * rem, vw - safeRight - (gap + 2.8 * rem));
         offset = Math.min(2.35 * rem, maxOff);
+      } else if (vw >= 768) {
+        offset = 1.45 * rem;
       } else {
         offset = W - 2.25 * rem;
       }
