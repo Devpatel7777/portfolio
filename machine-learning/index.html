@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../rooms/room.css?v=3.1" />
+  <link rel="stylesheet" href="../rooms/room.css?v=3.2" />
 </head>
 <body>
   <header class="rn">
@@ -33,7 +33,6 @@
       <a class="rn__pill" href="../sql-analytics/" data-door="1">SQL Systems</a>
       <a class="rn__pill on" href="../machine-learning/" data-door="2">ML Models</a>
       <a class="rn__pill" href="../genai-agents/" data-door="3">GenAI &amp; RAG</a>
-      <a class="rn__pill" href="../system-terminal/" data-door="4">Lab &amp; CLI</a>
     </nav>
     <a class="rbtn" href="https://github.com/Devpatel7777/ML-Crop-Recommendation" target="_blank" rel="noopener noreferrer">Crop ML Repo ↗</a>
   </header>
@@ -129,7 +128,7 @@
           <span class="card__kicker">02 / Validation &amp; Feature Signals</span>
           <h2>Model Selection &amp; Holdout Verification</h2>
           <p class="card__desc">
-            On the well-separated 2,200-row public Crop Recommendation benchmark (7 numerical features, 80/20 stratified holdout + 5-fold CV, scaler fit strictly on training fold), Gaussian Naive Bayes achieved top validation accuracy and fastest sub-millisecond inference, with Rainfall, Humidity, and K/P/N carrying the strongest class separation.
+            On the balanced 2,200-row Crop Recommendation dataset (7 numerical features, 80/20 train-test split, MinMaxScaler fit strictly on training fold), Gaussian Naive Bayes achieved 99.5% holdout accuracy (vs KNN 97.0% and Logistic Regression 91.8%) with sub-millisecond inference.
           </p>
           <div class="tags">
             <span class="tag">Gaussian NB</span>
@@ -168,7 +167,7 @@
     </section>
   </main>
 
-  <script src="../rooms/room.js?v=3.1"></script>
+  <script src="../rooms/room.js?v=3.2"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

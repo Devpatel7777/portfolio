@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../rooms/room.css?v=3.1" />
+  <link rel="stylesheet" href="../rooms/room.css?v=3.2" />
 </head>
 <body>
   <header class="rn">
@@ -33,7 +33,6 @@
       <a class="rn__pill" href="../sql-analytics/" data-door="1">SQL Systems</a>
       <a class="rn__pill" href="../machine-learning/" data-door="2">ML Models</a>
       <a class="rn__pill on" href="../genai-agents/" data-door="3">GenAI &amp; RAG</a>
-      <a class="rn__pill" href="../system-terminal/" data-door="4">Lab &amp; CLI</a>
     </nav>
     <a class="rbtn" href="../assets/resumes/Dev_Patel_AI_ML_Resume.pdf" target="_blank" rel="noopener noreferrer">AI / ML PDF ↗</a>
   </header>
@@ -43,7 +42,7 @@
       <p class="eyebrow">Door 04 · Generative AI &amp; Retrieval Systems</p>
       <h1>Grounded Multi-PDF RAG pipelines and fast tool-calling agents.</h1>
       <p>
-        Built with LangChain, LangGraph, Gemini embeddings, Groq LPU inference, and real-time Serper API orchestration.
+        Built with LangChain, LangGraph MemorySaver (RAG Coach), Google Gemini embeddings, Groq LPU inference, and real-time Serper API tool-calling.
       </p>
       <div class="intro__acts">
         <button type="button" class="rbtn" data-arch="rag">Architecture &amp; Metrics ↗</button>
@@ -60,9 +59,9 @@
           </p>
           <div class="tags">
             <span class="tag">LangChain</span>
-            <span class="tag">Gemini API</span>
-            <span class="tag">Vector RAG</span>
-            <span class="tag">Streamlit</span>
+            <span class="tag">LangGraph Memory</span>
+            <span class="tag">Gemini Embeddings</span>
+            <span class="tag">Groq · chunk=200</span>
           </div>
           <div class="card__actions">
             <a class="rbtn" href="https://github.com/Devpatel7777/Gen_AI" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
@@ -87,7 +86,7 @@
                 <input class="w-input" id="ragInput" type="text" placeholder="Ask Dev's RAG system live..." aria-label="Test RAG endpoint live" />
                 <button class="w-submit" type="submit">Run RAG →</button>
               </form>
-              <pre class="w-pre w-pre--wrap" id="ragOut">[PDF Upload] -> RecursiveTextSplitter(chunk=1000, overlap=150)
+              <pre class="w-pre w-pre--wrap" id="ragOut">[PDF Upload] -> RecursiveTextSplitter(chunk=1000, overlap=200)
              -> GeminiEmbeddings -> VectorStore.similarity_search(k=4)
              -> Grounded Prompt -> Cited Stream Response</pre>
             </div>
@@ -97,16 +96,16 @@
 
       <article class="card flip">
         <div class="card__body">
-          <span class="card__kicker">02 / Multi-Step Agent · Groq LPU</span>
+          <span class="card__kicker">02 / Tool-Calling Agent · Groq LPU</span>
           <h2>AI Travel Planner Agent</h2>
           <p class="card__desc">
-            Stateful agent orchestrating sub-second Groq inference with live Serper search tools—turning city preferences, budget tiers, and travel dates into structured multi-day itineraries without stale hallucinations.
+            LangChain tool-calling agent pairing sub-second Groq inference (Llama-3.1-8B) with GoogleSerperAPIWrapper search tools—turning destination preferences, budgets, and dates into structured multi-day itineraries in Streamlit.
           </p>
           <div class="tags">
             <span class="tag">Groq LPU</span>
-            <span class="tag">LangGraph</span>
+            <span class="tag">LangChain Agent</span>
             <span class="tag">Serper API</span>
-            <span class="tag">Python</span>
+            <span class="tag">Streamlit</span>
           </div>
           <div class="card__actions">
             <a class="rbtn" href="https://github.com/Devpatel7777/AI-Travel-Planner" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
@@ -139,8 +138,8 @@
                 <div class="w-kpi"><span>Search Tool</span><strong>Serper API</strong></div>
                 <div class="w-kpi"><span>Also Built</span><strong>thingQbator</strong></div>
               </div>
-              <pre class="w-pre w-pre--wrap" id="tpOut">state = {"city": "Udaipur", "days": 3, "budget": "Moderate"}
--> node_search_venues(Serper Live Search)
+              <pre class="w-pre w-pre--wrap" id="tpOut">agent = create_agent(llm=ChatGroq("llama-3.1-8b"), tools=[google_search])
+-> serper_search("Udaipur · 3 Days")
 -> Pick a city &amp; click "Run Agent ↗" to test live itinerary generation.</pre>
             </div>
           </div>
@@ -149,7 +148,7 @@
     </section>
   </main>
 
-  <script src="../rooms/room.js?v=3.1"></script>
+  <script src="../rooms/room.js?v=3.2"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dev Patel — MySQL Relational Schemas &amp; 500K EDA</title>
-  <meta name="description" content="Normalized MySQL e-commerce schema with CTEs and window functions, plus 500,000+ record Python EDA from Prodigy InfoTech by Dev Patel." />
+  <title>Dev Patel — MySQL Relational Schemas &amp; 5-Dataset EDA</title>
+  <meta name="description" content="Normalized MySQL e-commerce schema with JOINs, CASE tiers, and window functions, plus 500K-row US Accidents sample & 4-dataset Python EDA from Prodigy InfoTech by Dev Patel." />
   <link rel="canonical" href="https://dev-7-patel-portfolio.vercel.app/sql-analytics/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dev-7-patel-portfolio.vercel.app/sql-analytics/" />
-  <meta property="og:title" content="Dev Patel — MySQL Relational Schemas &amp; 500K EDA" />
-  <meta property="og:description" content="Normalized MySQL e-commerce schema and 500,000+ record Python EDA across 5 datasets by Dev Patel." />
+  <meta property="og:title" content="Dev Patel — MySQL Relational Schemas &amp; 5-Dataset EDA" />
+  <meta property="og:description" content="Normalized MySQL e-commerce schema and 5-dataset Python EDA (500K-row US Accidents sample + 4 sets) by Dev Patel." />
   <meta property="og:image" content="https://dev-7-patel-portfolio.vercel.app/assets/og-banner.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Dev Patel — MySQL Relational Schemas &amp; 500K EDA" />
-  <meta name="twitter:description" content="Normalized MySQL queries and 500K+ row Pandas EDA by Dev Patel." />
+  <meta name="twitter:title" content="Dev Patel — MySQL Relational Schemas &amp; 5-Dataset EDA" />
+  <meta name="twitter:description" content="Normalized MySQL queries and 5-dataset Pandas EDA by Dev Patel." />
   <meta name="twitter:image" content="https://dev-7-patel-portfolio.vercel.app/assets/og-banner.png" />
   <script src="../rooms/prepaint.js"></script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../rooms/room.css?v=3.1" />
+  <link rel="stylesheet" href="../rooms/room.css?v=3.2" />
 </head>
 <body>
   <header class="rn">
@@ -33,7 +33,6 @@
       <a class="rn__pill on" href="../sql-analytics/" data-door="1">SQL Systems</a>
       <a class="rn__pill" href="../machine-learning/" data-door="2">ML Models</a>
       <a class="rn__pill" href="../genai-agents/" data-door="3">GenAI &amp; RAG</a>
-      <a class="rn__pill" href="../system-terminal/" data-door="4">Lab &amp; CLI</a>
     </nav>
     <a class="rbtn" href="https://github.com/Devpatel7777/ecommerce-sql-analysis" target="_blank" rel="noopener noreferrer">SQL Repo ↗</a>
   </header>
@@ -43,7 +42,7 @@
       <p class="eyebrow">Door 02 · Relational SQL &amp; EDA</p>
       <h1>Normalized MySQL schemas and high-volume Python data auditing.</h1>
       <p>
-        From 6-table 3NF transaction systems using CTEs and window functions to 500,000+ record data standardization during my Prodigy InfoTech internship.
+        From 6-table 3NF transaction systems using window functions and subqueries to multi-dataset Pandas data standardization during my Prodigy InfoTech internship.
       </p>
       <div class="intro__acts">
         <button type="button" class="rbtn" data-arch="sql">Architecture &amp; Metrics ↗</button>
@@ -56,12 +55,12 @@
           <span class="card__kicker">01 / Relational Modeling</span>
           <h2>E-Commerce MySQL Schema &amp; Window Analysis</h2>
           <p class="card__desc">
-            <strong>Problem → Approach → Result:</strong> Modeled a normalized relational database (<code>ecommerce_management</code> on InnoDB with Foreign Keys across Categories, Products, Customers, Orders, Order_Items, Payments &amp; Shipping) and authored 15+ analytical queries using JOINs, CTEs, CASE tiers, and <code>RANK()</code> / <code>SUM() OVER()</code> window functions for cohort &amp; unshipped-order tracking.
+            <strong>Problem → Approach → Result:</strong> Modeled a normalized relational database (<code>ecommerce_management</code> on InnoDB with Foreign Keys across Categories, Products, Customers, Orders, Order_Items, Payments &amp; Shipping) and authored 15+ analytical queries using JOINs, subqueries, gap-free CASE tiers, and <code>RANK()</code> / <code>SUM() OVER()</code> window functions for cohort &amp; unshipped-order tracking.
           </p>
           <div class="tags">
             <span class="tag">MySQL 8.0</span>
             <span class="tag">3NF Normalization</span>
-            <span class="tag">CTEs &amp; Windows</span>
+            <span class="tag">Windows &amp; Subqueries</span>
             <span class="tag">Foreign Keys</span>
           </div>
           <div class="card__actions">
@@ -84,7 +83,7 @@
               <pre class="w-pre" id="sqlCode">SELECT customer_id,
   CASE
     WHEN SUM(total_amount) &gt; 250000 THEN 'Gold'
-    WHEN SUM(total_amount) BETWEEN 20000 AND 50000 THEN 'Silver'
+    WHEN SUM(total_amount) BETWEEN 20000 AND 250000 THEN 'Silver'
     ELSE 'Bronze'
   END AS loyalty_status
 FROM Orders
@@ -104,12 +103,12 @@ GROUP BY customer_id;</pre>
       <article class="card flip">
         <div class="card__body">
           <span class="card__kicker">02 / Internship · Outstanding Remarks</span>
-          <h2>500,000+ Records EDA — Prodigy InfoTech</h2>
+          <h2>5-Dataset Python EDA — Prodigy InfoTech</h2>
           <p class="card__desc">
-            <strong>Problem → Approach → Result:</strong> Raw public dumps had schema mismatches, nulls, and extreme outliers. Audited 500,000+ combined rows across 5 datasets (US Accidents, Bank Customer Data, World Population, Titanic, Twitter Sentiment) using Pandas shape/null diffs before/after IQR bounds, versioning all 5 notebooks on GitHub.
+            <strong>Problem → Approach → Result:</strong> Raw public Kaggle dumps had schema mismatches, nulls, and extreme outliers. Audited a 500K-row US Accidents sample plus 4 datasets (~121K combined rows: Bank Customer Data, World Population, Titanic, Twitter Sentiment) using Pandas shape/null checks &amp; IQR bounds across 5 GitHub notebooks.
           </p>
           <div class="tags">
-            <span class="tag">500K+ Records</span>
+            <span class="tag">500K Sample + 4 Sets</span>
             <span class="tag">5 Datasets</span>
             <span class="tag">Pandas / NumPy</span>
             <span class="tag">Matplotlib &amp; Seaborn</span>
@@ -137,7 +136,7 @@ GROUP BY customer_id;</pre>
               <div class="w-kpis">
                 <div class="w-kpi"><span>Rows Audited</span><strong id="edaRows">350,000+</strong></div>
                 <div class="w-kpi"><span>Cleaned Target</span><strong id="edaFix">Missing Drops</strong></div>
-                <div class="w-kpi"><span>Portfolio Total</span><strong>500,000+</strong></div>
+                <div class="w-kpi"><span>Repo Scope</span><strong>500K Sample+4</strong></div>
               </div>
               <pre class="w-pre w-pre--wrap" id="edaOut"># Task 05 · US Accidents EDA
 df.dropna(subset=['City', 'Weather_Condition'])
@@ -149,7 +148,7 @@ df.dropna(subset=['City', 'Weather_Condition'])
     </section>
   </main>
 
-  <script src="../rooms/room.js?v=3.1"></script>
+  <script src="../rooms/room.js?v=3.2"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

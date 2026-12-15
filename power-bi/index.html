@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../rooms/room.css?v=3.1" />
+  <link rel="stylesheet" href="../rooms/room.css?v=3.2" />
 </head>
 <body>
   <header class="rn">
@@ -33,7 +33,6 @@
       <a class="rn__pill" href="../sql-analytics/" data-door="1">SQL Systems</a>
       <a class="rn__pill" href="../machine-learning/" data-door="2">ML Models</a>
       <a class="rn__pill" href="../genai-agents/" data-door="3">GenAI &amp; RAG</a>
-      <a class="rn__pill" href="../system-terminal/" data-door="4">Lab &amp; CLI</a>
     </nav>
     <a class="rbtn" href="../assets/resumes/Dev_Patel_Data_Analyst_Resume.pdf" target="_blank" rel="noopener noreferrer">Analyst Resume ↗</a>
   </header>
@@ -143,11 +142,17 @@ RETURN DIVIDE([Net Revenue] - Prev, Prev)</pre>
           <div class="mon__bezel">
             <div class="mon__bar">
               <div class="mon__dots"><i></i><i></i><i></i></div>
-              <span class="mon__path">powerbi://power_bi_final_project_.pbix · actual dashboard</span>
+              <span class="mon__path" id="pbiShotPath">powerbi://power_bi_final_project_.pbix · Main Page</span>
             </div>
             <div class="mon__screen">
-              <img class="w-shot" src="../assets/powerbi-dashboard.webp" alt="Dev Patel Power BI Sales Analytics Dashboard screenshot showing 844.02K total sales, 253.21K profit, 1K orders, regional split, and sub-category breakdown" loading="lazy" />
-              <p class="w-shot-cap">Live screenshot from Dev's power-bi-final repository (.pbix semantic model).</p>
+              <div class="w-tabs" id="pbiShotTabs" aria-label="Switch real Power BI report page">
+                <button type="button" class="w-tab on" data-shot="main">Main Page</button>
+                <button type="button" class="w-tab" data-shot="region">Region Sales</button>
+                <button type="button" class="w-tab" data-shot="sales">Sales Report</button>
+                <button type="button" class="w-tab" data-shot="customer">Customer Analysis</button>
+              </div>
+              <img class="w-shot" id="pbiShotImg" src="../assets/pbi-main.webp" alt="Dev Patel Power BI Sales Analytics Dashboard Main Page screenshot" loading="lazy" />
+              <p class="w-shot-cap" id="pbiShotCap">Main Executive Page — 4 real report screenshots exported directly from Dev's power-bi-final .pbix file.</p>
             </div>
           </div>
         </div>
@@ -155,7 +160,7 @@ RETURN DIVIDE([Net Revenue] - Prev, Prev)</pre>
     </section>
   </main>
 
-  <script src="../rooms/room.js?v=3.1"></script>
+  <script src="../rooms/room.js?v=3.2"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

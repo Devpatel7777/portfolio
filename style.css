@@ -143,7 +143,7 @@ img { display: block; max-width: 100%; }
   position: fixed; inset: 0; z-index: 150;
   display: flex; flex-direction: column; justify-content: flex-end;
   pointer-events: auto;
-  transition: opacity .55s var(--e-soft), visibility 0s linear .55s;
+  transition: opacity .26s var(--e-soft), visibility 0s linear .26s;
 }
 .loader.out { opacity: 0; visibility: hidden; pointer-events: none; }
 
@@ -166,7 +166,7 @@ img { display: block; max-width: 100%; }
   padding: 0 1.4rem; font-weight: 600; font-size: .95rem; letter-spacing: -.01em;
   opacity: 0;
   transform: translateX(calc(var(--dir, 1) * 42px)) scale(.94);
-  transition: transform .55s var(--e-spring), opacity .45s ease;
+  transition: transform .28s var(--e-spring), opacity .24s ease;
   box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .45);
 }
 .ld__pill.on { opacity: 1; transform: none; }
@@ -275,16 +275,6 @@ html[data-mode="dark"] .hdr.stuck {
   color: rgba(var(--fg-rgb), .82);
   white-space: nowrap;
 }
-.clock__lbl { color: rgba(var(--fg-rgb), .68); font-weight: 400; }
-.clock__time { color: var(--foreground); font-weight: 600; }
-.clock__sep { color: rgba(var(--fg-rgb), .42); }
-.clock__date { color: rgba(var(--fg-rgb), .72); }
-.clock__ds { display: none; color: rgba(var(--fg-rgb), .72); }
-@media (max-width: 639.98px) {
-  .clock { padding: .42rem .65rem; font-size: .75rem; gap: .32rem; }
-  .clock__lbl, .clock__date { display: none; }
-  .clock__ds { display: inline; }
-}
 
 .menu-btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -294,12 +284,9 @@ html[data-mode="dark"] .hdr.stuck {
 .menu-btn > span { display: inline-flex; align-items: center; gap: .42rem; }
 .menu-btn svg { width: 1.05rem; height: 1.05rem; }
 @media (min-width: 1200px) { .menu-btn { display: none; } }
-@media (min-width: 768px) and (max-width: 1199.98px) {
-  .hdr__right { margin-right: 4.5rem; }
-}
 
-/* ---------- Pull Cord & Ambient Lamp Lighting (Tablet & Desktop >=768px) ---------- */
-@media (max-width: 767.98px) {
+/* ---------- Pull Cord & Ambient Lamp Lighting (Desktop >=1200px Only) ---------- */
+@media (max-width: 1199.98px) {
   .cord,
   .lamp-ambient { display: none !important; }
 }
@@ -2016,7 +2003,7 @@ html[data-mode="dark"] .cp-modal {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem .6rem;
   padding-bottom: .68rem; border-bottom: 1px solid var(--line);
 }
-.cp__brand { display: flex; align-items: center; gap: .68rem; min-width: 0; flex: 1 1 auto; }
+.cp__brand { display: flex; align-items: center; gap: .68rem; min-width: 0; flex: 1 1 210px; }
 .cp__mark {
   width: 2.25rem; height: 2.25rem; flex: none; border-radius: .65rem;
   display: grid; place-items: center;

@@ -81,16 +81,16 @@
       ]
     },
     sql: {
-      eyebrow: 'DOOR 02 · RELATIONAL & 500K PIPELINE',
+      eyebrow: 'DOOR 02 · RELATIONAL & MULTI-DATASET EDA',
       title: 'Normalized MySQL Schema & 5-Dataset Audit',
       steps: [
-        ['01 / Raw Datasets', '500,000+ Records (5 Public Sets)'],
+        ['01 / Raw Datasets', '500K-Row Accidents + 4 Kaggle Sets'],
         ['02 / Pandas Audit', 'Headers, Medians & IQR Bounds'],
         ['03 / InnoDB 3NF', 'Normalized Tables + Foreign Keys'],
-        ['04 / SQL Queries', 'JOINs, CTEs, CASE & Window Rank']
+        ['04 / SQL Queries', 'JOINs, Subqueries, CASE & Window Rank']
       ],
       metrics: [
-        ['500,000+', 'Rows Standardized'],
+        ['500K + 4', 'US Accidents + 4 Sets'],
         ['5 Notebooks', 'Prodigy-InfoTech Repo'],
         ['InnoDB 3NF', 'Normalized MySQL'],
         ['Outstanding', 'Prodigy Evaluation']
@@ -98,34 +98,34 @@
     },
     ml: {
       eyebrow: 'DOOR 03 · SUPERVISED ML PIPELINE',
-      title: '22-Class Crop Classifier & Feature Signals',
+      title: '22-Class Crop Classifier & Holdout Eval',
       steps: [
         ['01 / Soil Inputs', 'N, P, K, Temp, Humidity, pH, Rain'],
         ['02 / Preprocess', 'MinMaxScaler (Train Fold Only)'],
-        ['03 / Benchmarks', 'Gaussian NB, KNN, LogReg'],
+        ['03 / 80/20 Split', 'NB 99.5% · KNN 97.0% · LR 91.8%'],
         ['04 / Serving', 'Streamlit 22-Class Pickle UI']
       ],
       metrics: [
         ['2,200 Rows', 'Balanced Agronomy Data'],
-        ['22 Crops', 'Multi-Class Target'],
-        ['Gaussian NB', 'Selected Pickle Model'],
-        ['80/20 Split', 'Fold-Isolated Scaler']
+        ['99.5% NB', '80/20 Holdout Score'],
+        ['KNN 97.0%', 'LogReg 91.8%'],
+        ['0.4 ms', 'Inference Latency']
       ]
     },
     rag: {
-      eyebrow: 'DOOR 04 · GENAI & AGENT GRAPH',
-      title: 'Multi-PDF Vector RAG & LangGraph Orchestrator',
+      eyebrow: 'DOOR 04 · GENAI & VECTOR RAG',
+      title: 'Multi-PDF Vector RAG & Tool-Calling Agent',
       steps: [
-        ['01 / Document Split', 'Recursive Chunker (1000 / 150)'],
+        ['01 / Document Split', 'Recursive Chunker (1000 / 200)'],
         ['02 / Embeddings', 'Google Gemini Embeddings'],
-        ['03 / Retrieval', 'InMemoryVectorStore Search'],
-        ['04 / Tool Agents', 'LangGraph + Groq + Serper Search']
+        ['03 / Retrieval', 'InMemoryVectorStore Search (k=4)'],
+        ['04 / Orchestration', 'LangGraph Memory (RAG) · Groq + Serper']
       ],
       metrics: [
-        ['Multi-PDF', 'PyPDFLoader Index'],
-        ['Serper API', 'Live Search Tool'],
+        ['chunk=200', 'Overlap in Rag_Chatbot'],
+        ['Serper API', 'Travel Agent Search'],
         ['Groq LLM', 'Fast Agent Reasoning'],
-        ['AI Coach', 'LangGraph + Study Buddy']
+        ['AI Coach', 'LangGraph MemorySaver']
       ]
     }
   };
@@ -297,12 +297,37 @@
     });
   }
 
+  /* ---------- Room 1 Card 02: 4 Real Power BI Screenshots Switcher ---------- */
+  const pbiShotTabs = document.getElementById('pbiShotTabs');
+  const pbiShotImg = document.getElementById('pbiShotImg');
+  if (pbiShotTabs && pbiShotImg) {
+    const shots = {
+      main:     { src: '../assets/pbi-main.webp',     path: 'powerbi://power_bi_final_project_.pbix · Main Page',         cap: 'Main Executive Page — 4 real report screenshots exported from Dev\'s power-bi-final .pbix file.', alt: 'Power BI Main Page dashboard screenshot' },
+      region:   { src: '../assets/pbi-region.webp',   path: 'powerbi://power_bi_final_project_.pbix · Region Sales',      cap: 'Region Sales View — geographic revenue comparison and regional contribution breakdown.', alt: 'Power BI Region Sales dashboard screenshot' },
+      sales:    { src: '../assets/pbi-sales.webp',    path: 'powerbi://power_bi_final_project_.pbix · Sales Report',      cap: 'Sales Report View — product category performance, profitability, and trend variance.', alt: 'Power BI Sales Report screenshot' },
+      customer: { src: '../assets/pbi-customer.webp', path: 'powerbi://power_bi_final_project_.pbix · Customer Analysis', cap: 'Customer Analysis View — order frequency, top accounts, and segment retention.', alt: 'Power BI Customer Analysis screenshot' }
+    };
+    pbiShotTabs.addEventListener('click', e => {
+      const b = e.target.closest('[data-shot]');
+      if (!b) return;
+      const s = shots[b.dataset.shot];
+      if (!s) return;
+      pbiShotTabs.querySelectorAll('.w-tab').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      pbiShotImg.src = s.src;
+      pbiShotImg.alt = s.alt;
+      const pEl = document.getElementById('pbiShotPath'), cEl = document.getElementById('pbiShotCap');
+      if (pEl) pEl.textContent = s.path;
+      if (cEl) cEl.textContent = s.cap;
+    });
+  }
+
   /* ---------- Room 2: SQL Query Bench & 5-Dataset Prodigy Explorer ---------- */
   const sqlTabs = document.getElementById('sqlTabs');
   if (sqlTabs) {
     const queries = {
       ltv: {
-        sql: `SELECT customer_id,\n  CASE\n    WHEN SUM(total_amount) > 250000 THEN 'Gold'\n    WHEN SUM(total_amount) BETWEEN 20000 AND 50000 THEN 'Silver'\n    ELSE 'Bronze'\n  END AS loyalty_status\nFROM Orders GROUP BY customer_id;`,
+        sql: `SELECT customer_id,\n  CASE\n    WHEN SUM(total_amount) > 250000 THEN 'Gold'\n    WHEN SUM(total_amount) BETWEEN 20000 AND 250000 THEN 'Silver'\n    ELSE 'Bronze'\n  END AS loyalty_status\nFROM Orders GROUP BY customer_id;`,
         head: ['customer_id', 'loyalty_status'],
         rows: [['C-104 (Sample)', 'Gold'], ['C-109 (Sample)', 'Silver'], ['C-112 (Sample)', 'Bronze']]
       },
@@ -476,9 +501,9 @@
     const mlModelTabs = document.getElementById('mlModelTabs');
     const featWrap = document.getElementById('mlFeatBars');
     const models = {
-      nb:  { acc: 'Top Selected', lat: '0.4 ms', note: 'Gaussian probability boundaries fit well-separated NPK/climate clusters cleanly with zero train/test leakage.', feat: [['Rainfall (mm)', 94], ['Humidity (%)', 86], ['Potassium (K)', 78], ['Nitrogen (N)', 68]] },
-      knn: { acc: 'Close Benchmark', lat: '2.1 ms', note: 'k=5 Euclidean distance on MinMax-scaled splits captures non-linear tropical fruit pockets.', feat: [['Humidity (%)', 92], ['Potassium (K)', 85], ['Rainfall (mm)', 80], ['Phosphorus (P)', 71]] },
-      lr:  { acc: 'Linear Baseline', lat: '0.9 ms', note: 'Multinomial Logistic Regression establishes a fast linear baseline across all 22 balanced crop labels.', feat: [['Nitrogen (N)', 88], ['Soil pH', 76], ['Rainfall (mm)', 72], ['Temp (°C)', 64]] }
+      nb:  { acc: '99.5% Holdout', lat: '0.4 ms', note: 'Gaussian NB scored 99.5% on the 80/20 split (440 test rows) with MinMaxScaler fit strictly on train fold.', feat: [['Rainfall (mm)', 94], ['Humidity (%)', 86], ['Potassium (K)', 78], ['Nitrogen (N)', 68]] },
+      knn: { acc: '97.0% Holdout', lat: '2.1 ms', note: 'KNN scored 97.0% on the 80/20 split; Euclidean distance on scaled NPK/humidity captures fruit clusters.', feat: [['Humidity (%)', 92], ['Potassium (K)', 85], ['Rainfall (mm)', 80], ['Phosphorus (P)', 71]] },
+      lr:  { acc: '91.8% Holdout', lat: '0.9 ms', note: 'Multinomial Logistic Regression scored 91.8% on the 80/20 holdout split across all 22 crop classes.', feat: [['Nitrogen (N)', 88], ['Soil pH', 76], ['Rainfall (mm)', 72], ['Temp (°C)', 64]] }
     };
     const renderModel = k => {
       const m = models[k] || models.nb;
@@ -537,7 +562,7 @@
   const ragInp = document.getElementById('ragInput');
   if (ragTabs && ragOut) {
     const views = {
-      arch: `[PDF Upload] -> RecursiveTextSplitter(chunk=1000, overlap=150)\n             -> GeminiEmbeddings -> VectorStore.similarity_search(k=4)\n             -> Grounded Prompt -> Cited Stream Response`,
+      arch: `[PDF Upload] -> RecursiveTextSplitter(chunk=1000, overlap=200)\n             -> GeminiEmbeddings -> VectorStore.similarity_search(k=4)\n             -> LangGraph MemorySaver -> Cited Stream Response`,
       query: `Query: "Compare Q3 operating cash flow in the uploaded annual report."\nMatched Chunks: doc_01#p14 (score 0.91), doc_01#p27 (score 0.88)\nAnswer: Grounded strictly to retrieved tables [p.14, p.27].`
     };
     let liveCache = '';
@@ -576,47 +601,9 @@
       e.preventDefault();
       const city = document.getElementById('tpCity')?.value || 'Udaipur';
       const days = document.getElementById('tpDays')?.value || '3';
-      tpOut.textContent = `Running LangGraph node_search_venues(${city}) + Groq planner...`;
+      tpOut.textContent = `Running ChatGroq + google_search(${city}) Serper agent...`;
       const ans = await queryLiveAi(`Acting as Dev Patel's Groq + Serper Travel Planner agent design demo, write a crisp 3-bullet sample ${days}-day itinerary summary for ${city}, India and mention Dev's AI-Travel-Planner repo.`, 'aiml');
       tpOut.textContent = ans || `[${city} · ${days}-Day Sample Agent Trace]\n• Day 1: Heritage core walk & evening lake/market route (grounded via Serper query)\n• Day 2: Regional food & local museum circuit timed for low crowd\n• Day 3: Sunrise viewpoint & return transit checklist (github.com/Devpatel7777/AI-Travel-Planner)`;
-    });
-  }
-
-  /* ---------- Room 5: Interactive System CLI ---------- */
-  const termForm = document.getElementById('termForm');
-  const termOut = document.getElementById('termOut');
-  const termInp = document.getElementById('termInput');
-  if (termForm && termOut) {
-    const cmds = {
-      help: 'Commands: about · skills · projects · certs · contact · clear',
-      about: 'Dev Patel · B.Tech CSE (Parul University) · Data Analyst & ML Engineer · Prodigy InfoTech Intern (Outstanding Remarks).',
-      skills: 'Power BI, DAX, MySQL (3NF), Python, Pandas, NumPy, Scikit-learn, LangChain, LangGraph, Gemini, Groq.',
-      projects: '1) power-bi-final (10K+ rows) · 2) ecommerce-sql-analysis (MySQL schema) · 3) Prodigy-InfoTech (500K+ rows, 5 notebooks) · 4) ML-Crop-Recommendation (22 classes) · 5) Gen_AI (Multi-PDF RAG) · 6) AI-Travel-Planner.',
-      certs: 'TATA GenAI & Data Vis · Deloitte Data Analytics · Nasscom thingQbator Chatbot · TechWar 2026 · Labmentix LCAT (Dec 2026).',
-      contact: 'Email: devpatel846211@gmail.com | Phone: +91 93289 77322 | github.com/Devpatel7777'
-    };
-    const execCmd = raw => {
-      const cmd = String(raw || '').trim().toLowerCase();
-      if (!cmd) return;
-      if (cmd === 'clear') { termOut.replaceChildren(); return; }
-      const echo = document.createElement('div');
-      echo.textContent = `$ ${cmd}`;
-      const rep = document.createElement('div');
-      rep.style.color = '#DFBA74';
-      rep.style.marginBottom = '6px';
-      rep.textContent = cmds[cmd] || `Unknown command '${cmd}'. Try: help`;
-      termOut.append(echo, rep);
-      termOut.scrollTop = termOut.scrollHeight;
-    };
-    termForm.addEventListener('submit', e => {
-      e.preventDefault();
-      const raw = termInp?.value || '';
-      if (termInp) termInp.value = '';
-      execCmd(raw);
-    });
-    document.getElementById('termQuick')?.addEventListener('click', e => {
-      const b = e.target.closest('[data-cmd]');
-      if (b) execCmd(b.dataset.cmd);
     });
   }
 })();
