@@ -1066,11 +1066,18 @@
     }, { passive: true });
   })();
 
-  /* ---------- Doors Engine (Desktop Hover Reveal + Mobile Pin + Walk-Through Portal) ---------- */
-  (function doors() {
+  /* ---------- Live AI & Data Pipeline Graph (Interactive DAG + Smooth Room Portal) ---------- */
+  (function pipelineGraph() {
     const ROUTES = ['power-bi/', 'sql-analytics/', 'machine-learning/', 'genai-agents/', 'system-terminal/'];
     const SLUGS = ['power-bi', 'sql-analytics', 'machine-learning', 'genai-agents', 'system-terminal'];
     const TITLES = ['Power BI & BI', 'SQL & 500K EDA', 'Machine Learning', 'GenAI & Agents', 'Open Source & CLI'];
+    const NODE_STATUS = [
+      '[01/05] POWER BI · CURATING 10,420+ STAR SCHEMA KPIs',
+      '[02/05] SQL SYSTEMS · CLEANING 500K+ PRODIGY ROWS',
+      '[03/05] ML MODELS · SCORING 22-CLASS CROP CLASSIFIER',
+      '[04/05] GENAI & RAG · GROUNDING MULTI-PDF + GROQ AGENTS',
+      '[05/05] LAB & CLI · COMPILING 35+ REPOS & 3 RESUMES'
+    ];
     const INFO = [
       ['Power BI & BI', 'Star Schema · 10,000+ Sales Rows', ['10,000+ sample sales rows', 'Star-schema tables & DAX', 'Fixed YoY SAMEPERIODLASTYEAR', 'Retention & margin metrics', 'Interactive region slicer']],
       ['SQL & 500K EDA', 'Normalized MySQL & Prodigy EDA', ['Normalized MySQL InnoDB schema', 'JOINs, CTEs, CASE & RANK()', '500K+ rows across 5 datasets', 'Pandas & NumPy validation', 'Prodigy-InfoTech 5 notebooks']],
@@ -1078,51 +1085,28 @@
       ['GenAI & Agents', 'Multi-PDF RAG · LangGraph', ['Multi-PDF Vector RAG chatbot', 'Gemini API + InMemoryVectorStore', 'AI Travel Planner (Groq + Serper)', 'Smart Study Buddy generator', 'thingQbator enterprise chatbot']],
       ['Open Source & CLI', '35+ Repos · DP-Systems Shell', ['Interactive DP-Systems CLI (~$)', '35 public GitHub repositories', 'TATA, Deloitte & TechWar 2026', 'Timeline & project proofs', '3 role-tailored PDF resumes']]
     ];
+    const NODE_ACCENTS = ['#eab308', '#38bdf8', '#34d399', '#c084fc', '#4ade80'];
+    const NODE_ACCENTS_LIGHT = ['#a16207', '#0369a1', '#047857', '#7e22ce', '#15803d'];
 
     const sec = $('#works');
     if (!sec) return;
-    const units = [...sec.querySelectorAll('.unit')];
+    const board = $('#pipeBoard', sec);
+    const wiresSvg = $('#pipeWires', sec);
+    const statusEl = $('#pipeStatus', sec);
+    const runBtn = $('#pipeRunBtn', sec);
+    const dinfo = $('#dinfo', sec);
+    const openActiveBtn = $('#pipeOpenActive', sec);
+    const nodes = [...sec.querySelectorAll('.pnode')];
+    const cards = nodes.map(n => $('.pnode__card', n));
     const veil = $('#veil'), wallv = $('#wallv');
-    const ANG = 70, ANG_WALK = 70;
-    let busy = false;
-
-    const doorsState = units.map(u => {
-      const door = $('.door', u);
-      const s = spring({ tension: 120, friction: 14 }, o => {
-        door.style.transform = `rotateY(${Math.max(0, o) * ANG}deg)`;
-        u.style.setProperty('--o', Math.max(0, o).toFixed(4));
-      });
-      return { u, door, s, way: $('.doorway', u) };
-    });
-
-    if ('IntersectionObserver' in window && !reduced) {
-      sec.classList.add('pre');
-      const io = new IntersectionObserver(es => {
-        if (es.some(e => e.isIntersecting)) {
-          sec.classList.add('in');
-          requestAnimationFrame(() => sec.classList.remove('pre'));
-          io.disconnect();
-        }
-      }, { threshold: .15 });
-      io.observe(sec);
-    }
-
-    const badge = $('#doorCursor');
-    let over = false;
-    const placeBadge = e => { badge.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`; };
-    const showBadge = on => { over = on; badge.classList.toggle('on', on); };
-    if (canHover && badge) {
-      addEventListener('pointermove', e => { if (over) placeBadge(e); }, { passive: true });
-      units.forEach(u => {
-        const w = $('.doorway', u);
-        w.addEventListener('pointerenter', e => { placeBadge(e); if (!busy) showBadge(true); });
-        w.addEventListener('pointerleave', () => showBadge(false));
-      });
-    }
+    const MOB = matchMedia('(max-width: 639.98px)');
+    let activeIdx = 0, busy = false;
 
     const SAME_ORIGIN = location.origin === 'null' ? '*' : location.origin;
     const frames = [], ready = [], warmed = new Set();
-    let frame = null, frameReady = false, cur = 0, inWall = false, pushed = false;
+    let frame = null, frameReady = false, cur = 0, inWall = false, pushed = false, afterLeave = null;
+    const DOC_TITLE = document.title;
+
     function loadRoom(i) {
       if (frames[i]) return;
       const f = document.createElement('iframe');
@@ -1144,267 +1128,180 @@
       const near = new IntersectionObserver(es => {
         if (es.some(e => e.isIntersecting)) {
           near.disconnect();
-          if (MOB.matches) warm(0);
-          else setTimeout(() => [0, 1, 2, 3].forEach(warm), 600);
+          if (!MOB.matches) setTimeout(() => [0, 1, 2, 3].forEach(warm), 600);
         }
       }, { rootMargin: '240px' });
       near.observe(sec);
     }
 
-    const lift = () => { if (!sec.classList.contains('lift')) sec.classList.add('lift'); };
-    sec.addEventListener('pointerenter', lift);
-    doorsState.forEach((d, i) => {
-      d.way.addEventListener('focus', () => {
-        lift(); warm(i);
-        if (d.way.matches?.(':focus-visible') && !busy) {
-          d.s.set(.1);
-          window.__doorHover?.(i);
+    const beams = [];
+    function drawWires() {
+      if (!board || !wiresSvg || cards.length < 2) return;
+      const br = board.getBoundingClientRect();
+      if (!br.width) return;
+      const NS = 'http://www.w3.org/2000/svg';
+      const dark = getMode() === 'dark';
+      const frag = document.createDocumentFragment();
+      beams.length = 0;
+
+      for (let i = 0; i < cards.length - 1; i++) {
+        const rA = cards[i].getBoundingClientRect();
+        const rB = cards[i + 1].getBoundingClientRect();
+        const cyA = rA.top + rA.height / 2 - br.top;
+        const cyB = rB.top + rB.height / 2 - br.top;
+        const sameRow = Math.abs(cyB - cyA) < rA.height * 0.55 && rB.left > rA.right - 8;
+
+        let x1, y1, x2, y2, d;
+        if (sameRow) {
+          x1 = rA.right - br.left; y1 = cyA;
+          x2 = rB.left - br.left;  y2 = cyB;
+          const dx = Math.max(24, (x2 - x1) * 0.48);
+          d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + dx).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - dx).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+        } else {
+          x1 = rA.left + rA.width / 2 - br.left; y1 = rA.bottom - br.top;
+          x2 = rB.left + rB.width / 2 - br.left; y2 = rB.top - br.top;
+          const gapY = (y1 + y2) / 2;
+          d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${gapY.toFixed(1)}, ${x2.toFixed(1)} ${gapY.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
         }
-      });
-      d.way.addEventListener('blur', () => {
-        if (!busy) {
-          d.s.set(0);
-          window.__doorHover?.(-1);
+
+        const wireColor = dark ? NODE_ACCENTS[i] : NODE_ACCENTS_LIGHT[i];
+        const base = document.createElementNS(NS, 'path');
+        base.setAttribute('d', d);
+        base.setAttribute('class', 'wire__base');
+
+        const beam = document.createElementNS(NS, 'path');
+        beam.setAttribute('d', d);
+        beam.setAttribute('class', 'wire__beam' + (i === activeIdx || i + 1 === activeIdx ? ' is-hot' : ''));
+        beam.style.setProperty('--wire-c', wireColor);
+        beams.push({ beam, from: i, to: i + 1 });
+
+        frag.append(base, beam);
+        if (!sameRow) {
+          [[x1, y1], [x2, y2]].forEach(([px, py], endIdx) => {
+            const dot = document.createElementNS(NS, 'circle');
+            dot.setAttribute('cx', px.toFixed(1));
+            dot.setAttribute('cy', py.toFixed(1));
+            dot.setAttribute('r', '4.2');
+            dot.setAttribute('fill', dark ? '#1A181B' : '#FAF7F5');
+            dot.setAttribute('stroke', dark ? NODE_ACCENTS[endIdx ? i + 1 : i] : NODE_ACCENTS_LIGHT[endIdx ? i + 1 : i]);
+            dot.setAttribute('stroke-width', '2');
+            frag.appendChild(dot);
+          });
         }
-      });
-      d.way.addEventListener('pointerenter', () => warm(i));
-      if (canHover) {
-        d.way.addEventListener('mouseenter', () => { if (!busy) d.s.set(.1); });
-        d.way.addEventListener('mouseleave', () => { if (!busy) d.s.set(0); });
       }
-      d.way.addEventListener('click', () => enter(i));
+      wiresSvg.setAttribute('viewBox', `0 0 ${br.width.toFixed(1)} ${br.height.toFixed(1)}`);
+      wiresSvg.replaceChildren(frag);
+    }
+
+    function setActive(i, statusOverride) {
+      activeIdx = Math.max(0, Math.min(INFO.length - 1, i));
+      nodes.forEach((n, k) => n.classList.toggle('is-active', k === activeIdx));
+      beams.forEach(b => b.beam.classList.toggle('is-hot', b.from === activeIdx || b.to === activeIdx));
+      if (dinfo) {
+        const [title, tag, bullets] = INFO[activeIdx];
+        dinfo.querySelector('.dinfo__h').textContent = title;
+        dinfo.querySelector('.dinfo__t').textContent = tag;
+        const listEl = dinfo.querySelector('.dinfo__p');
+        if (listEl) {
+          listEl.replaceChildren(...bullets.map(text => {
+            const li = document.createElement('li');
+            li.textContent = text;
+            return li;
+          }));
+        }
+        const col = getMode() === 'dark' ? NODE_ACCENTS[activeIdx] : NODE_ACCENTS_LIGHT[activeIdx];
+        if (col) dinfo.style.setProperty('--dinfo-accent', col);
+      }
+      if (openActiveBtn) openActiveBtn.textContent = `Launch ${TITLES[activeIdx]} Room ↗`;
+      if (statusEl) statusEl.textContent = statusOverride || NODE_STATUS[activeIdx];
+    }
+
+    setActive(0, 'DAG READY · CLICK ANY NODE TO OPEN ROOM');
+    requestAnimationFrame(drawWires);
+    document.fonts?.ready.then(drawWires);
+    if ('ResizeObserver' in window && board) new ResizeObserver(drawWires).observe(board);
+    addEventListener('resize', drawWires, { passive: true });
+    new MutationObserver(() => {
+      setActive(activeIdx, statusEl?.textContent);
+      drawWires();
+      frames.forEach(f => { try { f?.contentWindow?.postMessage({ wall: 'mode', mode: getMode(), theme: getMode() }, SAME_ORIGIN); } catch (e) {} });
+    }).observe(root, { attributes: true, attributeFilter: ['data-mode'] });
+
+    nodes.forEach((n, i) => {
+      const btn = cards[i];
+      if (!btn) return;
+      btn.addEventListener('pointerenter', () => { warm(i); setActive(i); });
+      btn.addEventListener('focus', () => { warm(i); setActive(i); });
+      btn.addEventListener('click', () => enter(i));
     });
+    openActiveBtn?.addEventListener('click', () => enter(activeIdx));
 
-    const DOOR_ACCENTS = ['#2DD4BF', '#D8B4FE', '#6EE7B7', '#FB923C', '#94A3B8'];
-    const DOOR_ACCENTS_LIGHT = ['#0E7490', '#6B21A8', '#047857', '#C2410C', '#334155'];
-    const dinfo = $('#dinfo'), wallEl = $('.doors__wall', sec), MOB = matchMedia('(max-width: 639.98px)');
-    const setInfo = i => {
-      dinfo.querySelector('.dinfo__h').textContent = INFO[i][0];
-      dinfo.querySelector('.dinfo__t').textContent = INFO[i][1];
-      dinfo.querySelector('.dinfo__p').innerHTML = INFO[i][2].map(s => `<li>${s}</li>`).join('');
-      const col = getMode() === 'dark' ? DOOR_ACCENTS[i] : DOOR_ACCENTS_LIGHT[i];
-      if (col) dinfo.style.setProperty('--dinfo-accent', col);
-    };
-
-    if (canHover && dinfo && wallEl) {
-      let active = -1, token = 0, px = -1, py = -1;
-      const show = i => {
-        const my = ++token;
-        units.forEach((u, k) => u.classList.toggle('on', k === i));
-        sec.classList.add('focus');
-        const visible = units.filter(u => getComputedStyle(u).visibility !== 'hidden');
-        const vi = visible.indexOf(units[i]);
-        if (vi < 0) return;
-        const wr = wallEl.getBoundingClientRect(), r = units[i].getBoundingClientRect();
-        const toRight = vi < 2 && visible[vi + 2];
-        const a = toRight ? visible[vi + 1].getBoundingClientRect() : (visible[vi - 2] || visible[vi - 1]).getBoundingClientRect();
-        const b = toRight ? visible[vi + 2].getBoundingClientRect() : visible[vi - 1].getBoundingClientRect();
-        const left = Math.min(a.left, b.left), right = Math.max(a.right, b.right);
-        const place = () => {
-          if (my !== token || active !== i) return;
-          setInfo(i);
-          const w = Math.min(right - left, 22 * 16);
-          dinfo.style.width = w + 'px';
-          dinfo.style.left = (left - wr.left + (right - left - w) / 2) + 'px';
-          dinfo.style.top = (r.top - wr.top + r.height * .5 - dinfo.offsetHeight / 2) + 'px';
-          dinfo.classList.add('on');
-        };
-        if (dinfo.classList.contains('on')) { dinfo.classList.remove('on'); setTimeout(place, 120); } else place();
-      };
-      const hide = () => { token++; sec.classList.remove('focus'); units.forEach(u => u.classList.remove('on')); dinfo.classList.remove('on'); };
-      const set = i => { if (busy) i = -1; if (i === active) return; active = i; if (i < 0) hide(); else show(i); };
-      const under = el => { const w = el && el.closest ? el.closest('.doorway') : null; return w ? units.findIndex(u => u.contains(w)) : -1; };
-      addEventListener('pointermove', e => {
-        px = e.clientX; py = e.clientY; set(under(e.target));
-        const sr = sec.getBoundingClientRect();
-        const inside = sr.top < innerHeight && sr.bottom > 0 && px >= sr.left && px <= sr.right && py >= sr.top && py <= sr.bottom;
-        sec.classList.toggle('lit', inside);
-        if (inside) {
-          sec.style.setProperty('--lx', `${(px - sr.left).toFixed(1)}px`);
-          sec.style.setProperty('--ly', `${(py - sr.top).toFixed(1)}px`);
+    let runTimer = 0;
+    runBtn?.addEventListener('click', () => {
+      clearTimeout(runTimer);
+      nodes.forEach(n => n.classList.remove('is-done'));
+      runBtn.classList.add('running');
+      runBtn.textContent = 'Running DAG...';
+      let stepIdx = 0;
+      const tick = () => {
+        if (stepIdx > 0) nodes[stepIdx - 1]?.classList.add('is-done');
+        if (stepIdx < nodes.length) {
+          setActive(stepIdx, NODE_STATUS[stepIdx]);
+          warm(stepIdx);
+          stepIdx += 1;
+          runTimer = setTimeout(tick, reduced ? 40 : 440);
+        } else {
+          if (statusEl) statusEl.textContent = 'PIPELINE COMPLETE · ALL 5 NODES VERIFIED ✓';
+          runBtn.classList.remove('running');
+          runBtn.textContent = '▶ Run Again';
         }
-      }, { passive: true });
-      addEventListener('scroll', () => { if (px >= 0) set(under(document.elementFromPoint(px, py))); }, { passive: true });
-      document.documentElement.addEventListener('pointerleave', () => { set(-1); sec.classList.remove('lit'); });
-      addEventListener('blur', () => { set(-1); sec.classList.remove('lit'); });
-      window.__doorHover = set;
-    }
-
-    /* Mobile Doors Sticky Carousel */
-    const mRow = $('.doors__row', sec), mPin = $('.doors__pin', sec), mDots = $('.doors__dots', sec);
-    let mIdx = 0, mForce = -1, mShown = -1, mCur = 0, mRaf = 0, mLast = 0, swipeLock = 0, mStep = 0;
-    const mSpan = () => Math.max(1, sec.offsetHeight - innerHeight);
-    const mobY = i => sec.getBoundingClientRect().top + pageYOffset + (Math.min(4, Math.max(0, i)) / 4) * mSpan();
-    const mDwell = f => { const i = Math.floor(f), t = f - i, u = Math.min(1, Math.max(0, (t - .2) / .6)); return i + u * u * (3 - 2 * u); };
-    const mProgress = () => Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / mSpan()));
-    const mTarget = () => mForce >= 0 ? mForce : mDwell(mProgress() * 4);
-
-    function mShow(i) {
-      if (i === mShown) return;
-      mShown = i; setInfo(i);
-      if (!MOB.matches) warm(i);
-      mDots?.querySelectorAll('i').forEach((d, k) => d.classList.toggle('on', k === Math.min(4, i)));
-    }
-    function mFrame(now) {
-      mRaf = 0;
-      if (!MOB.matches) { mRow.style.transform = ''; return; }
-      const dt = Math.min(64, now - (mLast || now)); mLast = now;
-      const t = mTarget();
-      mCur = reduced ? t : mCur + (t - mCur) * Math.min(1, dt / 1000 * 22);
-      mCur = Math.max(t - 1, Math.min(t + 1, mCur));
-      if (Math.abs(t - mCur) < .002) mCur = t;
-      const step = mStep || (units[1]?.offsetLeft - units[0]?.offsetLeft) || (innerWidth * 0.44);
-      mRow.style.transform = `translate3d(${(-mCur * step).toFixed(2)}px,0,0)`;
-      mIdx = Math.round(t); mShow(mForce >= 0 ? mForce : mIdx);
-      if (mCur !== t) mRaf = requestAnimationFrame(mFrame);
-    }
-    function mApply() { if (!mRaf) mRaf = requestAnimationFrame(mFrame); }
-    function mSize() {
-      if (!MOB.matches) { mPin.style.removeProperty('--uw'); sec.classList.remove('compact'); return; }
-      const fit = () => {
-        const pr = mPin.getBoundingClientRect(), rr = mRow.getBoundingClientRect();
-        const avail = pr.bottom - rr.top - parseFloat(getComputedStyle(mRow).paddingTop) - 2;
-        return Math.min(innerWidth * .6, avail / 2.25);
       };
-      sec.classList.remove('compact');
-      let w = fit();
-      if (w < 150) { sec.classList.add('compact'); w = fit(); }
-      mPin.style.setProperty('--uw', Math.max(110, w).toFixed(1) + 'px');
-      if (units[1] && units[0]) mStep = units[1].offsetLeft - units[0].offsetLeft;
-      mApply();
-    }
-    mSize(); addEventListener('resize', mSize); document.fonts?.ready.then(mSize);
-    function mFromScroll() {
-      if (!MOB.matches || busy) return;
-      mApply();
-    }
-    addEventListener('scroll', mFromScroll, { passive: true });
-    let tx0 = 0, ty0 = 0, i0 = 0;
-    sec.addEventListener('touchstart', e => { tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY; i0 = Math.round(mProgress() * 4); }, { passive: true });
-    sec.addEventListener('touchend', e => {
-      if (!MOB.matches || busy || mForce >= 0) return;
-      const dx = e.changedTouches[0].clientX - tx0, dy = e.changedTouches[0].clientY - ty0;
-      if (Math.abs(dx) < 32 || Math.abs(dx) < Math.abs(dy) * 1.1) return;
-      const to = Math.min(4, Math.max(0, i0 + (dx < 0 ? 1 : -1)));
-      swipeLock = performance.now() + 380;
-      window.__snapTo(mobY(to));
-    }, { passive: true });
-    mDots?.querySelectorAll('i').forEach((dot, k) => {
-      dot.style.cursor = 'pointer';
-      dot.addEventListener('click', e => {
-        e.stopPropagation();
-        if (MOB.matches) window.__snapTo(mobY(k));
-      });
+      tick();
     });
-    if (MOB.matches) { mShow(0); dinfo.classList.add('on'); mCur = mTarget(); mApply(); }
-    MOB.addEventListener?.('change', () => { mForce = -1; mShown = -1; mFromScroll(); mApply(); if (MOB.matches) { dinfo.classList.add('on'); secretUnit?.removeAttribute('inert'); } else if (!sec.classList.contains('reveal')) { secretUnit?.setAttribute('inert', ''); } });
-
-    const SECRET = 4, secretUnit = units[SECRET];
-    function reveal(on) {
-      sec.classList.toggle('reveal', on);
-      if (secretUnit) {
-        if (on || MOB.matches) secretUnit.removeAttribute('inert');
-        else secretUnit.setAttribute('inert', '');
-      }
-    }
-    if (!MOB.matches) reveal(false);
-
-    window.openDoor = i => {
-      if (busy || inWall) return;
-      if (MOB.matches) {
-        location.href = ROUTES[i];
-        return;
-      }
-      const top = sec.getBoundingClientRect().top + pageYOffset;
-      if (Math.abs(pageYOffset - top) > 4) scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
-      const t0 = performance.now();
-      warm(i);
-      const settle = () => {
-        if (Math.abs(pageYOffset - top) > 24 && performance.now() - t0 < 1200) return requestAnimationFrame(settle);
-        let wait = 0;
-        if (i === SECRET && !sec.classList.contains('reveal')) { reveal(true); wait = reduced ? 0 : 750; }
-        setTimeout(() => enter(i), wait);
-      };
-      requestAnimationFrame(settle);
-    };
-
-    const swallow = e => e.preventDefault();
-    const keysStop = e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key) && !inWall) e.preventDefault(); };
-    function holdScroll(on) {
-      if (on) { addEventListener('wheel', swallow, { passive: false }); addEventListener('touchmove', swallow, { passive: false }); addEventListener('keydown', keysStop); }
-      else { removeEventListener('wheel', swallow); removeEventListener('touchmove', swallow); removeEventListener('keydown', keysStop); }
-    }
-
-    let walkRaf = 0, afterLeave = null;
-    const DOC_TITLE = document.title;
 
     function enter(i) {
       if (busy) return;
-      busy = true; warm(i); lift(); showBadge(false);
-      window.__doorHover?.(-1);
-      sec.classList.remove('focus'); units.forEach(u => u.classList.remove('on')); dinfo.classList.remove('on');
-      const d = doorsState[i];
-      doorsState.forEach((o, k) => { if (k !== i) o.s.set(0); });
-      d.u.classList.add('press');
-      setTimeout(() => d.u.classList.remove('press'), 350);
-      setTimeout(() => d.s.set(ANG_WALK / ANG), reduced ? 0 : 110);
-      setTimeout(() => through(i), reduced ? 0 : (MOB.matches ? 160 : 520));
-    }
-
-    function zoomTarget() { return MOB.matches ? (mPin || sec) : sec; }
-
-    function through(i) {
-      const u = units[i], z = zoomTarget();
-      const r = $('.opening', u).getBoundingClientRect(), dr = $('.door', u).getBoundingClientRect();
-      const gapL = Math.min(Math.max(dr.right, r.left), r.right - 6);
-      const gw = Math.max(r.width * .34, r.right - gapL, 28), gh = r.height;
-      const cx = (gapL + r.right) / 2, cy = r.top + gh * .5;
-      holdScroll(true);
-      $('#cord')?.classList.add('away'); $('.hdr')?.classList.add('away');
-      sec.classList.add('through');
-
+      busy = true;
+      setActive(i);
+      warm(i);
+      nodes[i]?.classList.add('is-launching');
       if (MOB.matches) {
-        // Instant native mobile navigation: zero memory leak, 100% native viewport
-        u.style.transition = 'transform .18s ease, opacity .18s ease';
-        u.style.transform = 'scale(0.96)';
-        setTimeout(() => {
-          location.href = ROUTES[i];
-        }, 120);
+        setTimeout(() => { location.href = ROUTES[i]; }, 95);
         return;
       }
-
-      const sr = z.getBoundingClientRect();
-      z.style.transformOrigin = `${cx - sr.left}px ${cy - sr.top}px`;
-      const tx = innerWidth / 2 - cx, ty = innerHeight / 2 - cy;
-      const sEnd = Math.min(6.5, Math.max(innerWidth / gw, innerHeight / gh) * 1.05);
-      const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-      const zoomOf = e => Math.exp(Math.log(sEnd) * e);
-      const t0 = performance.now(), D = reduced ? 1 : 680;
-      let handed = false;
-      const step = now => {
-        const p = Math.min(1, (now - t0) / D), e = ease(p), sc = zoomOf(e), f = Math.min(1, e * 1.6);
-        z.style.transform = `translate(${tx * f}px, ${ty * f}px) scale(${sc})`;
-        if (!handed && (p >= .82 || p >= 1)) { handed = true; handoff(); }
-        if (p < 1) walkRaf = requestAnimationFrame(step);
-      };
-      walkRaf = requestAnimationFrame(step);
-
-      function handoff() {
+      setTimeout(() => {
+        nodes[i]?.classList.remove('is-launching');
         pick(i);
         if (frameReady) {
           wallv.classList.add('on');
-          setTimeout(() => {
-            inWall = true; wallv.classList.add('live');
+          $('#cord')?.classList.add('away');
+          $('.hdr')?.classList.add('away');
+          requestAnimationFrame(() => {
+            inWall = true;
+            wallv.classList.add('live');
             try { history.pushState({ wall: 1 }, '', ROUTES[i]); pushed = true; } catch (e) { pushed = false; }
             document.title = TITLES[i] + ' — Dev Patel';
             try { frame.contentWindow?.postMessage({ wall: 'enter', mode: getMode(), theme: getMode() }, SAME_ORIGIN); frame.contentWindow?.focus(); } catch (e) {}
-          }, 0);
+          });
         } else {
-          veil.className = 'veil veil--glow'; veil.style.clipPath = 'none'; veil.hidden = false;
+          veil.className = 'veil veil--glow';
+          veil.style.clipPath = 'none';
+          veil.hidden = false;
           requestAnimationFrame(() => { location.href = ROUTES[i]; });
         }
-      }
+      }, reduced ? 0 : 120);
     }
+
+    window.openDoor = i => {
+      const idx = Math.max(0, Math.min(ROUTES.length - 1, Number(i) || 0));
+      if (busy || inWall) return;
+      if (MOB.matches) { location.href = ROUTES[idx]; return; }
+      const top = sec.getBoundingClientRect().top + pageYOffset;
+      if (Math.abs(pageYOffset - top) > 80) scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
+      warm(idx);
+      setActive(idx);
+      setTimeout(() => enter(idx), reduced ? 0 : 320);
+    };
 
     function leaveWall() {
       if (!inWall) return;
@@ -1414,50 +1311,12 @@
       try { frame?.contentWindow?.postMessage({ wall: 'exit' }, SAME_ORIGIN); } catch (e) {}
       setTimeout(() => {
         wallv.classList.remove('on');
-        setTimeout(() => {
-          cancelAnimationFrame(walkRaf);
-          doorsState[cur].s.set(0);
-          const z = zoomTarget();
-
-          if (MOB.matches) {
-            // Mobile: instant zero-lag reset to native 100% viewport scale
-            z.style.transform = ''; z.style.transformOrigin = '';
-            sec.classList.remove('through', 'lift');
-            doorsState[cur].s.set(0);
-            $('#cord')?.classList.remove('away'); $('.hdr')?.classList.remove('away');
-            busy = false; holdScroll(false);
-            if (afterLeave) { const f = afterLeave; afterLeave = null; setTimeout(f, 40); }
-            units[cur]?.querySelector('.doorway')?.focus?.({ preventScroll: true });
-            return;
-          }
-
-          const from = z.style.transform;
-          const m = /translate\(([-\d.]+)px, ([-\d.]+)px\) scale\(([\d.]+)\)/.exec(from) || [0, 0, 0, 1];
-          const X = +m[1], Y = +m[2], S = +m[3], t0 = performance.now(), D = reduced ? 1 : 420;
-          const ease = x => 1 - Math.pow(1 - x, 3);
-          const step = now => {
-            const p = Math.min(1, (now - t0) / D), e = ease(p);
-            const sc = Math.exp(Math.log(S) * (1 - e));
-            z.style.transform = `translate(${X * (1 - e)}px, ${Y * (1 - e)}px) scale(${sc})`;
-            if (p < 1) requestAnimationFrame(step);
-            else {
-              z.style.transform = ''; z.style.transformOrigin = '';
-              sec.classList.remove('through', 'lift');
-              doorsState[cur].s.set(0);
-              $('#cord')?.classList.remove('away'); $('.hdr')?.classList.remove('away');
-              busy = false; holdScroll(false);
-              if (cur === SECRET) {
-                reveal(false);
-                units[SECRET - 1].querySelector('.doorway').focus({ preventScroll: true });
-              } else {
-                doorsState[cur].way.focus({ preventScroll: true });
-              }
-              if (afterLeave) { const f = afterLeave; afterLeave = null; setTimeout(f, 40); }
-            }
-          };
-          requestAnimationFrame(step);
-        }, reduced ? 0 : 40);
-      }, reduced ? 0 : 80);
+        $('#cord')?.classList.remove('away');
+        $('.hdr')?.classList.remove('away');
+        busy = false;
+        cards[cur]?.focus({ preventScroll: true });
+        if (afterLeave) { const f = afterLeave; afterLeave = null; setTimeout(f, 40); }
+      }, reduced ? 0 : 180);
     }
 
     addEventListener('message', e => {
@@ -1478,25 +1337,16 @@
       if (pushed) { pushed = false; history.back(); } else leaveWall();
     });
     addEventListener('popstate', () => { if (inWall && !(history.state && history.state.wall)) { pushed = false; leaveWall(); } });
-    addEventListener('pageshow', e => {
-      cancelAnimationFrame(walkRaf);
+    addEventListener('pageshow', () => {
       busy = false; inWall = false; pushed = false; afterLeave = null;
-      holdScroll(false);
       wallv.classList.remove('on', 'live');
       veil.hidden = true;
-      sec.classList.remove('through', 'lift', 'focus');
-      if (!MOB.matches) reveal(false);
       $('#cord')?.classList.remove('away'); $('.hdr')?.classList.remove('away');
-      zoomTarget().style.transform = '';
-      zoomTarget().style.transformOrigin = '';
-      units.forEach((u, k) => { u.classList.remove('on', 'press'); u.style.transform = ''; u.style.transition = ''; doorsState[k]?.s.set(0); });
+      nodes.forEach(n => n.classList.remove('is-launching'));
       document.title = DOC_TITLE;
-      if (e.persisted && MOB.matches) mApply();
+      drawWires();
     });
     addEventListener('keydown', e => { if (e.key === 'Escape' && inWall && modal.hidden && navm.hidden) { if (pushed) { pushed = false; history.back(); } else leaveWall(); } });
-    new MutationObserver(() => frames.forEach(f => {
-      try { f?.contentWindow?.postMessage({ wall: 'mode', mode: getMode(), theme: getMode() }, SAME_ORIGIN); } catch (e) {}
-    })).observe(root, { attributes: true, attributeFilter: ['data-mode'] });
 
     const hashSlug = SLUGS.indexOf(decodeURIComponent(location.hash.slice(1)));
     if (hashSlug >= 0) {

@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="rooms/prepaint.js"></script>
-  <link rel="stylesheet" href="style.css?v=2.5">
+  <link rel="stylesheet" href="style.css?v=2.6">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -196,121 +196,117 @@
       </div>
     </section>
 
-    <!-- ============ Doors ============ -->
-    <section aria-labelledby="doorsTitle" class="doors" id="works">
-      <div aria-hidden="true" class="doors__tex"></div>
-      <div class="doors__pin">
-        <div class="shell doors__wall">
-          <h2 class="sr-only" id="doorsTitle">My work, one door per discipline</h2>
-          <p aria-hidden="true" class="paint">Magic happens<br class="mbr"> behind the doors</p>
-          <p aria-hidden="true" class="doors__hint">Swipe or tap door</p>
-          <div aria-live="polite" class="dinfo" id="dinfo">
-            <h3 class="dinfo__h">Power BI &amp; BI</h3>
-            <p class="dinfo__t">Star Schema · 10,000+ Sales Rows</p>
-            <ul class="dinfo__p">
-              <li>10,000+ sales rows modeled</li>
-              <li>Star-schema tables &amp; DAX</li>
-              <li>Time-intelligence YoY KPIs</li>
-              <li>Retention &amp; margin drilldowns</li>
-              <li>Live telemetry simulator</li>
-            </ul>
+    <!-- ============ Live AI & Data Pipeline Graph ============ -->
+    <section aria-labelledby="pipeTitle" class="pipe" id="works">
+      <div aria-hidden="true" class="pipe__grid"></div>
+      <div class="shell pipe__wrap">
+        <header class="pipe__head">
+          <div class="pipe__head-l">
+            <p class="pipe__eyebrow"><i class="pipe__dot" aria-hidden="true"></i><span>LANGGRAPH / N8N ARCHITECTURE · 5 CONNECTED NODES</span></p>
+            <h2 class="pipe__h" id="pipeTitle">End-to-End AI &amp; Data Pipeline</h2>
           </div>
-          <p aria-hidden="true" class="doors__dots"><i class="on"></i><i></i><i></i><i></i><i></i></p>
+          <div class="pipe__controls">
+            <span class="pipe__status" id="pipeStatus" aria-live="polite">DAG READY · CLICK ANY NODE TO OPEN ROOM</span>
+            <button type="button" class="pipe__run" id="pipeRunBtn">▶ Run Pipeline</button>
+          </div>
+        </header>
 
-          <ul class="doors__row">
-            <li class="unit unit--bi" style="--i:0;--door:#1C1917;--door-hi:#2D2620;--door-dk:#100E0C;--glow:234,179,8;--trim:245,212,120">
-              <button type="button" aria-label="Open the Power BI room" class="doorway">
-                <span class="casing"><span class="casing__key" aria-hidden="true">01</span></span>
-                <span class="opening">
-                  <span class="room"></span>
-                  <span class="spill"></span>
-                  <span class="door">
-                    <span class="door__flute"></span>
-                    <span class="plate"><small>01 · EXECUTIVE BI</small><b>Power BI</b></span>
-                    <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
-                    <span class="door__shade"></span>
-                    <span class="leak"></span>
-                  </span>
-                  <span class="sill"></span>
+        <div class="pipe__board" id="pipeBoard">
+          <svg class="pipe__wires" id="pipeWires" aria-hidden="true"></svg>
+
+          <ol class="pipe__nodes" id="pipeNodes">
+            <li class="pnode is-active" data-node="0" style="--glow:234,179,8;--node-accent:#eab308;--node-accent-lt:#a16207">
+              <button type="button" aria-label="Open Node 01 Power BI room" class="pnode__card">
+                <span class="pnode__top">
+                  <span class="pnode__id">01 · INGEST &amp; BI</span>
+                  <span class="pnode__badge">Star Schema</span>
                 </span>
+                <strong class="pnode__title">Power BI</strong>
+                <span class="pnode__sub">10,420+ Sales Rows · Fixed YoY DAX</span>
+                <span class="pnode__chips"><span>FactSales</span><span>Region Slicer</span></span>
+                <span class="pnode__foot"><span class="pnode__io">out: curated_kpis</span><span class="pnode__go">Open →</span></span>
+                <span class="pnode__port pnode__port--out" aria-hidden="true"></span>
               </button>
             </li>
 
-            <li class="unit unit--sql" style="--i:1;--door:#0F172A;--door-hi:#1E293B;--door-dk:#080D1A;--glow:56,189,248;--trim:186,230,253">
-              <button type="button" aria-label="Open the SQL Systems room" class="doorway">
-                <span class="casing"><span class="casing__key" aria-hidden="true">02</span></span>
-                <span class="opening">
-                  <span class="room"></span>
-                  <span class="spill"></span>
-                  <span class="door">
-                    <span class="door__flute"></span>
-                    <span class="plate"><small>02 · 3NF &amp; 500K</small><b>SQL Systems</b></span>
-                    <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
-                    <span class="door__shade"></span>
-                    <span class="leak"></span>
-                  </span>
-                  <span class="sill"></span>
+            <li class="pnode" data-node="1" style="--glow:56,189,248;--node-accent:#38bdf8;--node-accent-lt:#0369a1">
+              <button type="button" aria-label="Open Node 02 SQL Systems room" class="pnode__card">
+                <span class="pnode__port pnode__port--in" aria-hidden="true"></span>
+                <span class="pnode__top">
+                  <span class="pnode__id">02 · STORE &amp; EDA</span>
+                  <span class="pnode__badge">3NF · 500K+</span>
                 </span>
+                <strong class="pnode__title">SQL Systems</strong>
+                <span class="pnode__sub">Normalized MySQL · Prodigy 5-NB Audit</span>
+                <span class="pnode__chips"><span>InnoDB CTEs</span><span>IQR Clean</span></span>
+                <span class="pnode__foot"><span class="pnode__io">out: clean_features</span><span class="pnode__go">Open →</span></span>
+                <span class="pnode__port pnode__port--out" aria-hidden="true"></span>
               </button>
             </li>
 
-            <li class="unit unit--ml" style="--i:2;--door:#062C22;--door-hi:#0E4B3D;--door-dk:#021B14;--glow:52,211,153;--trim:167,243,208">
-              <button type="button" aria-label="Open the ML Engineer room" class="doorway">
-                <span class="casing"><span class="casing__key" aria-hidden="true">03</span></span>
-                <span class="opening">
-                  <span class="room"></span>
-                  <span class="spill"></span>
-                  <span class="door">
-                    <span class="door__flute"></span>
-                    <span class="plate"><small>03 · SCIKIT-LEARN</small><b>ML Models</b></span>
-                    <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
-                    <span class="door__shade"></span>
-                    <span class="leak"></span>
-                  </span>
-                  <span class="sill"></span>
+            <li class="pnode" data-node="2" style="--glow:52,211,153;--node-accent:#34d399;--node-accent-lt:#047857">
+              <button type="button" aria-label="Open Node 03 ML Models room" class="pnode__card">
+                <span class="pnode__port pnode__port--in" aria-hidden="true"></span>
+                <span class="pnode__top">
+                  <span class="pnode__id">03 · TRAIN &amp; EVAL</span>
+                  <span class="pnode__badge">22 Classes</span>
                 </span>
+                <strong class="pnode__title">ML Models</strong>
+                <span class="pnode__sub">Crop Classifier · Fold-Isolated Scaler</span>
+                <span class="pnode__chips"><span>Gaussian NB</span><span>Live Presets</span></span>
+                <span class="pnode__foot"><span class="pnode__io">out: model_preds</span><span class="pnode__go">Open →</span></span>
+                <span class="pnode__port pnode__port--out" aria-hidden="true"></span>
               </button>
             </li>
 
-            <li class="unit unit--rag" style="--i:3;--door:#1C1033;--door-hi:#2E1A52;--door-dk:#110920;--glow:192,132,252;--trim:233,213,255">
-              <button type="button" aria-label="Open the GenAI &amp; RAG room" class="doorway">
-                <span class="casing"><span class="casing__key" aria-hidden="true">04</span></span>
-                <span class="opening">
-                  <span class="room"></span>
-                  <span class="spill"></span>
-                  <span class="door">
-                    <span class="door__flute"></span>
-                    <span class="plate"><small>04 · VECTOR RAG</small><b>GenAI &amp; RAG</b></span>
-                    <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
-                    <span class="door__shade"></span>
-                    <span class="leak"></span>
-                  </span>
-                  <span class="sill"></span>
+            <li class="pnode" data-node="3" style="--glow:192,132,252;--node-accent:#c084fc;--node-accent-lt:#7e22ce">
+              <button type="button" aria-label="Open Node 04 GenAI &amp; RAG room" class="pnode__card">
+                <span class="pnode__port pnode__port--in" aria-hidden="true"></span>
+                <span class="pnode__top">
+                  <span class="pnode__id">04 · VECTOR &amp; AGENT</span>
+                  <span class="pnode__badge">LangGraph</span>
                 </span>
+                <strong class="pnode__title">GenAI &amp; RAG</strong>
+                <span class="pnode__sub">Multi-PDF RAG · Groq + Serper Agents</span>
+                <span class="pnode__chips"><span>Gemini Emb</span><span>Live AI Probe</span></span>
+                <span class="pnode__foot"><span class="pnode__io">out: grounded_reply</span><span class="pnode__go">Open →</span></span>
+                <span class="pnode__port pnode__port--out" aria-hidden="true"></span>
               </button>
             </li>
 
-            <li class="unit unit--secret unit--cli" style="--i:4;--door:#111815;--door-hi:#1A2722;--door-dk:#0A0F0D;--glow:74,222,128;--trim:134,239,172">
-              <button type="button" aria-label="Open the Open Source &amp; CLI room" class="doorway">
-                <span class="casing"><span class="casing__key" aria-hidden="true">05</span></span>
-                <span class="opening">
-                  <span class="room"></span>
-                  <span class="spill"></span>
-                  <span class="door">
-                    <span class="door__flute"></span>
-                    <span class="plate"><small>05 · TERMINAL &amp; CV</small><b>Lab &amp; CLI</b></span>
-                    <span class="handle"><span class="handle__lever"></span><span class="handle__lock"></span></span>
-                    <span class="door__shade"></span>
-                    <span class="leak"></span>
-                  </span>
-                  <span class="sill"></span>
+            <li class="pnode" data-node="4" style="--glow:74,222,128;--node-accent:#4ade80;--node-accent-lt:#15803d">
+              <button type="button" aria-label="Open Node 05 Lab &amp; CLI room" class="pnode__card">
+                <span class="pnode__port pnode__port--in" aria-hidden="true"></span>
+                <span class="pnode__top">
+                  <span class="pnode__id">05 · DEPLOY &amp; SHELL</span>
+                  <span class="pnode__badge">35+ Repos</span>
                 </span>
+                <strong class="pnode__title">Lab &amp; CLI</strong>
+                <span class="pnode__sub">DP-Systems Shell · Certs · 3 Resumes</span>
+                <span class="pnode__chips"><span>Interactive ~$</span><span>Proof Vault</span></span>
+                <span class="pnode__foot"><span class="pnode__io">out: ready_to_hire</span><span class="pnode__go">Open →</span></span>
               </button>
             </li>
+          </ol>
+        </div>
+
+        <div aria-live="polite" class="dinfo pnode-dock" id="dinfo">
+          <div class="pnode-dock__head">
+            <div>
+              <h3 class="dinfo__h">Power BI &amp; BI</h3>
+              <p class="dinfo__t">Star Schema · 10,000+ Sales Rows</p>
+            </div>
+            <button type="button" class="pnode-dock__cta" id="pipeOpenActive">Launch Power BI Room ↗</button>
+          </div>
+          <ul class="dinfo__p">
+            <li>10,000+ sample sales rows</li>
+            <li>Star-schema tables &amp; DAX</li>
+            <li>Fixed YoY SAMEPERIODLASTYEAR</li>
+            <li>Retention &amp; margin metrics</li>
+            <li>Interactive region slicer</li>
           </ul>
         </div>
       </div>
-      <div class="doors__floor"></div>
     </section>
 
     <!-- ============ Story ============ -->
@@ -579,11 +575,8 @@
     <span class="lbl">Back to top</span>
   </button>
 
-  <!-- ============ Door cursor + walk-through layers ============ -->
-  <div aria-hidden="true" class="door-cursor" id="doorCursor">Click to enter</div>
+  <!-- ============ Walk-through overlay layers ============ -->
   <div aria-hidden="true" class="veil" hidden id="veil"></div>
-  <div aria-hidden="true" class="shade" hidden id="shade"></div>
-  <div aria-hidden="true" class="passage" hidden id="passage"></div>
   <div class="wallv" id="wallv"></div>
 
   <!-- ============ Mobile / Quick Nav Overlay ============ -->
@@ -880,7 +873,7 @@
     </div>
   </div>
 
-  <script src="main.js?v=2.5"></script>
+  <script src="main.js?v=2.6"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
