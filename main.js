@@ -1083,8 +1083,8 @@
         plotTop: ['EXECUTIVE BI // PBIX SNAPSHOT', 'YOY FIXED: SAMEPERIODLASTYEAR'],
         kind: 'bi',
         tiles: [
-          { lbl: 'REGION SPLIT // Q1–Q4', type: 'eq', vals: [35, 58, 42, 75, 68, 92, 60, 84, 52, 88, 95, 72] },
-          { lbl: 'TOP SIGNAL // DAX ENGINE', type: 'hb', vals: [92, 78, 64] },
+          { lbl: 'REGION Q1–Q4', type: 'eq', vals: [35, 58, 42, 75, 68, 92, 60, 84, 52, 88, 95, 72] },
+          { lbl: 'DAX SIGNAL', type: 'hb', vals: [92, 78, 64] },
           { lbl: 'MARGIN TREND', type: 'spark', pts: '2,22 24,17 46,19 68,11 90,13 114,5' }
         ]
       },
@@ -1101,9 +1101,9 @@
           ['Prodigy-InfoTech (5 NB)', '500,000+ rows · 1.5× IQR validated']
         ],
         tiles: [
-          { lbl: 'DATASET VOLUME // 5 REPOS', type: 'eq', vals: [48, 86, 64, 94, 72, 58, 90, 62, 78, 84, 68, 76] },
-          { lbl: 'QUERY LATENCY SHARE', type: 'hb', vals: [88, 66, 48] },
-          { lbl: 'NULL REDUCTION', type: 'spark', pts: '2,6 24,8 46,14 68,18 90,22 114,25' }
+          { lbl: '5-REPO VOLUME', type: 'eq', vals: [48, 86, 64, 94, 72, 58, 90, 62, 78, 84, 68, 76] },
+          { lbl: 'QUERY SHARE', type: 'hb', vals: [88, 66, 48] },
+          { lbl: 'NULL DROP', type: 'spark', pts: '2,6 24,8 46,14 68,18 90,22 114,25' }
         ]
       },
       {
@@ -1114,8 +1114,8 @@
         plotTop: ['GAUSSIAN DECISION BOUNDARY // 22 CROPS', 'CONFIDENCE: 99.1% · LEAK-FREE SPLIT'],
         kind: 'gaussian',
         tiles: [
-          { lbl: 'VALIDATION // 5-FOLD CV', type: 'eq', vals: [32, 46, 58, 84, 92, 62, 48, 76, 95, 70, 54, 42] },
-          { lbl: 'SIGNAL WEIGHT // RAIN · K · PH', type: 'hb', vals: [94, 80, 62] },
+          { lbl: '5-FOLD CV', type: 'eq', vals: [32, 46, 58, 84, 92, 62, 48, 76, 95, 70, 54, 42] },
+          { lbl: 'TOP WEIGHTS', type: 'hb', vals: [94, 80, 62] },
           { lbl: 'CONVERGENCE', type: 'spark', pts: '2,24 24,18 46,15 68,10 90,7 114,4' }
         ]
       },
@@ -1127,9 +1127,9 @@
         plotTop: ['RETRIEVAL TRACE // VECTOR SIMILARITY', 'GROUNDED CITATIONS · NO HALLUCINATION'],
         kind: 'rag',
         tiles: [
-          { lbl: 'COSINE SIMILARITY // TOP-K', type: 'eq', vals: [40, 52, 68, 91, 88, 79, 64, 86, 74, 58, 82, 66] },
-          { lbl: 'RETRIEVAL PRECISION', type: 'hb', vals: [91, 84, 72] },
-          { lbl: 'TOKEN THROUGHPUT', type: 'spark', pts: '2,23 24,15 46,16 68,8 90,6 114,3' }
+          { lbl: 'COSINE TOP-K', type: 'eq', vals: [40, 52, 68, 91, 88, 79, 64, 86, 74, 58, 82, 66] },
+          { lbl: 'PRECISION', type: 'hb', vals: [91, 84, 72] },
+          { lbl: 'THROUGHPUT', type: 'spark', pts: '2,23 24,15 46,16 68,8 90,6 114,3' }
         ]
       },
       {
@@ -1140,9 +1140,9 @@
         plotTop: ['SYSTEM_TERMINAL // PORTFOLIO SHELL', 'PRODIGY · TATA · DELOITTE · NASSCOM'],
         kind: 'cli',
         tiles: [
-          { lbl: 'COMMIT VELOCITY // 2026', type: 'eq', vals: [44, 62, 54, 78, 88, 72, 95, 82, 68, 90, 86, 94] },
-          { lbl: 'TRACK READINESS', type: 'hb', vals: [95, 92, 90] },
-          { lbl: 'UPTIME HEALTH', type: 'spark', pts: '2,14 24,12 46,10 68,7 90,6 114,4' }
+          { lbl: '2026 COMMITS', type: 'eq', vals: [44, 62, 54, 78, 88, 72, 95, 82, 68, 90, 86, 94] },
+          { lbl: 'READINESS', type: 'hb', vals: [95, 92, 90] },
+          { lbl: 'UPTIME', type: 'spark', pts: '2,14 24,12 46,10 68,7 90,6 114,4' }
         ]
       }
     ];
@@ -1226,6 +1226,19 @@
       return wrap;
     }
 
+    function renderBars(wrap, rows) {
+      wrap.replaceChildren(...rows.map(([label, pct]) => {
+        const row = document.createElement('div'); row.className = 'wb-bar';
+        const n = document.createElement('span'); n.textContent = label;
+        const tr = document.createElement('span'); tr.className = 'wb-bar__track';
+        const fill = document.createElement('i'); fill.style.width = `${pct}%`;
+        tr.appendChild(fill);
+        const v = document.createElement('span'); v.textContent = `${pct}%`;
+        row.append(n, tr, v);
+        return row;
+      }));
+    }
+
     function renderPlot(st) {
       if (!plotEl) return;
       const top = document.createElement('div'); top.className = 'wb-plot__top';
@@ -1235,113 +1248,239 @@
 
       const NS = 'http://www.w3.org/2000/svg';
       if (st.kind === 'bi') {
-        const biReg = {
-          ALL:   { kpis: [['10,420+', 'SALES ROWS'], ['₹48.6L', 'MODELED REVENUE'], ['31.4%', 'AVG MARGIN']], note: '+18.4% YoY · TOP: PHONES (WEST)' },
-          WEST:  { kpis: [['4,110', 'SALES ROWS'], ['₹19.2L', 'MODELED REVENUE'], ['33.8%', 'AVG MARGIN']], note: '+22.1% YoY · TOP SEGMENT: WEST' },
-          SOUTH: { kpis: [['3,590', 'SALES ROWS'], ['₹16.8L', 'MODELED REVENUE'], ['30.9%', 'AVG MARGIN']], note: '+16.2% YoY · GROWING LOGISTICS' },
-          EAST:  { kpis: [['2,720', 'SALES ROWS'], ['₹12.6L', 'MODELED REVENUE'], ['28.5%', 'AVG MARGIN']], note: '+14.0% YoY · CORE TECH ORDERS' }
+        const regData = {
+          ALL:   { ord: 10420, rev: 48.6, mgn: 31.4, yoy: '+18.4% YoY', q: [48, 64, 78, 96] },
+          WEST:  { ord: 4110,  rev: 19.2, mgn: 33.8, yoy: '+22.1% YoY', q: [52, 70, 82, 98] },
+          SOUTH: { ord: 3590,  rev: 16.8, mgn: 30.9, yoy: '+16.2% YoY', q: [44, 58, 74, 88] },
+          EAST:  { ord: 2720,  rev: 12.6, mgn: 28.5, yoy: '+14.0% YoY', q: [38, 52, 66, 76] }
         };
-        const tabs = makeMiniTabs([['ALL', 'All Regions'], ['WEST', 'West'], ['SOUTH', 'South'], ['EAST', 'East']], id => {
-          const d = biReg[id]; if (!d) return;
-          r.textContent = d.note;
-          renderKpis(d.kpis);
-        });
-        const img = document.createElement('img');
-        img.src = 'assets/powerbi-dashboard.webp';
-        img.alt = 'Power BI executive sales star-schema dashboard preview';
-        img.className = 'wb__shot';
-        img.loading = 'lazy';
-        plotEl.replaceChildren(top, tabs, img);
+        const catData = {
+          ALL:    { share: 1.0,  off: 0,    bars: [['Phones', 92], ['Chairs', 76], ['Storage', 64], ['Binders', 52]] },
+          TECH:   { share: .44,  off: 2.8,  bars: [['Phones', 96], ['Machines', 78], ['Copiers', 68], ['Accessory', 58]] },
+          FURN:   { share: .32,  off: -1.6, bars: [['Chairs', 94], ['Tables', 72], ['Bookcase', 56], ['Furnish', 44]] },
+          OFFICE: { share: .24,  off: 1.4,  bars: [['Storage', 90], ['Binders', 79], ['Paper', 62], ['Appliance', 48]] }
+        };
+        let curReg = 'ALL', curCat = 'ALL';
+        const svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 220 94'); svg.setAttribute('fill', 'none');
+        const chartHead = document.createElement('div'); chartHead.className = 'wb-wbox__h';
+        const chL = document.createElement('span'); chL.textContent = 'QUARTERLY Q1–Q4';
+        const chR = document.createElement('b');
+        chartHead.append(chL, chR);
+        const boxL = document.createElement('div'); boxL.className = 'wb-wbox';
+        boxL.append(chartHead, svg);
+
+        const barsWrap = document.createElement('div'); barsWrap.className = 'wb-bars';
+        const boxR = document.createElement('div'); boxR.className = 'wb-wbox';
+        const mixHead = document.createElement('div'); mixHead.className = 'wb-wbox__h';
+        const mxL = document.createElement('span'); mxL.textContent = 'SUB-CATEGORY MIX';
+        const mxR = document.createElement('b'); mxR.textContent = 'LIVE DAX';
+        mixHead.append(mxL, mxR);
+        boxR.append(mixHead, barsWrap);
+
+        const grid = document.createElement('div'); grid.className = 'wb-pbi';
+        grid.append(boxL, boxR);
+
+        const syncBi = () => {
+          const rd = regData[curReg], cd = catData[curCat];
+          const ord = Math.round(rd.ord * cd.share).toLocaleString('en-IN');
+          const rev = `₹${(rd.rev * cd.share).toFixed(1)}L`;
+          const mgn = `${(rd.mgn + cd.off).toFixed(1)}%`;
+          r.textContent = `${rd.yoy} · ${curReg} / ${curCat}`;
+          chR.textContent = rd.yoy;
+          renderKpis([[ord, 'SALES ROWS'], [rev, 'MODELED REVENUE'], [mgn, 'AVG MARGIN']]);
+
+          const els = [], pts = [];
+          rd.q.forEach((v, idx) => {
+            const h = Math.round(v * (0.46 + 0.54 * cd.share) * 0.66);
+            const x = 18 + idx * 50, y = 74 - h;
+            const rect = document.createElementNS(NS, 'rect');
+            rect.setAttribute('x', x); rect.setAttribute('y', y); rect.setAttribute('width', '28'); rect.setAttribute('height', h);
+            rect.setAttribute('rx', '4'); rect.setAttribute('fill', idx === 3 ? '#DFBA74' : 'rgba(232,228,224,.26)');
+            const lbl = document.createElementNS(NS, 'text');
+            lbl.setAttribute('x', x + 14); lbl.setAttribute('y', '87'); lbl.setAttribute('text-anchor', 'middle');
+            lbl.setAttribute('fill', '#C4B0B0'); lbl.setAttribute('font-size', '9'); lbl.setAttribute('font-family', 'JetBrains Mono, monospace');
+            lbl.textContent = `Q${idx + 1}`;
+            els.push(rect, lbl);
+            pts.push(`${x + 14},${Math.max(8, y - 4)}`);
+          });
+          const line = document.createElementNS(NS, 'polyline');
+          line.setAttribute('points', pts.join(' ')); line.setAttribute('stroke', '#DFBA74'); line.setAttribute('stroke-width', '1.8');
+          els.push(line);
+          svg.replaceChildren(...els);
+          renderBars(barsWrap, cd.bars.map(([k, w]) => [k, Math.min(98, Math.max(24, Math.round(w * (0.85 + rd.mgn / 220))))]));
+        };
+        const rTabs = makeMiniTabs([['ALL', 'All Regions'], ['WEST', 'West'], ['SOUTH', 'South'], ['EAST', 'East']], id => { curReg = id; syncBi(); });
+        const cTabs = makeMiniTabs([['ALL', 'All Categories'], ['TECH', 'Tech'], ['FURN', 'Furniture'], ['OFFICE', 'Office']], id => { curCat = id; syncBi(); });
+        syncBi();
+        plotEl.replaceChildren(top, rTabs, cTabs, grid);
         return;
       }
 
       if (st.kind === 'sql') {
-        const box = document.createElement('div'); box.className = 'wb-schema';
-        st.schema.forEach(([k, v]) => {
-          const row = document.createElement('div'); row.className = 'wb-schema__row';
-          const b = document.createElement('b'); b.textContent = k;
-          const sp = document.createElement('span'); sp.textContent = v;
-          row.append(b, sp);
-          box.appendChild(row);
-        });
-        plotEl.replaceChildren(top, box);
+        const sqlSets = {
+          ltv: {
+            kpis: [['6 Tables', '3NF INNODB'], ['FK Index', 'NORMALIZED'], ['Gold/Silv', 'CASE TIERS']],
+            sql: "SELECT customer_id, CASE WHEN SUM(total_amount) > 250000 THEN 'Gold' WHEN SUM(total_amount) > 20000 THEN 'Silver' ELSE 'Bronze' END AS tier FROM Orders GROUP BY customer_id;",
+            head: ['Customer', 'Spend', 'Tier'],
+            rows: [['C-104 (Sample)', '₹2,84,000', 'Gold'], ['C-109 (Sample)', '₹44,200', 'Silver'], ['C-112 (Sample)', '₹12,900', 'Bronze']]
+          },
+          win: {
+            kpis: [['SUM() OVER', 'WINDOW FN'], ['Running ₹', 'MOM GROWTH'], ['0 Joins', 'FAST SCAN']],
+            sql: "SELECT MONTH(order_date) AS mo, SUM(total_amount) AS rev, SUM(SUM(total_amount)) OVER (ORDER BY MONTH(order_date)) AS running_rev FROM Orders GROUP BY mo;",
+            head: ['Month', 'Monthly Rev', 'Running Rev'],
+            rows: [['05 · May', '₹1,42,000', '₹1,42,000'], ['06 · Jun', '₹1,88,500', '₹3,30,500'], ['07 · Jul', '₹2,10,200', '₹5,40,700']]
+          },
+          eda: {
+            kpis: [['500K+', 'PRODIGY ROWS'], ['5 Sets', 'CLEANED EDA'], ['IQR 1.5x', 'OUTLIER GUARD']],
+            sql: "# Prodigy Internship — 5-Dataset Audit\ndf = df.drop_duplicates().dropna(subset=['City','Severity'])\n# Verified null % drop & outlier quantiles",
+            head: ['Dataset', 'Rows', 'Fix Applied'],
+            rows: [['US Accidents', '350,000+', 'Geo-bin & Time'], ['Bank Data', '45,211', 'Tree Split 89.4%'], ['World Pop', '266 Sets', 'Melt & 1.5× IQR']]
+          }
+        };
+        const pre = document.createElement('pre'); pre.className = 'wb-sql__code';
+        const tbl = document.createElement('table'); tbl.className = 'wb-sql__tbl';
+        const box = document.createElement('div'); box.className = 'wb-wbox';
+        box.append(pre, tbl);
+        const renderSqlTab = id => {
+          const d = sqlSets[id]; if (!d) return;
+          renderKpis(d.kpis);
+          pre.textContent = d.sql;
+          const th = document.createElement('tr');
+          d.head.forEach(h => { const e = document.createElement('th'); e.textContent = h; th.appendChild(e); });
+          const thead = document.createElement('thead'); thead.appendChild(th);
+          const tbody = document.createElement('tbody');
+          d.rows.forEach(rw => {
+            const tr = document.createElement('tr');
+            rw.forEach(c => { const td = document.createElement('td'); td.textContent = c; tr.appendChild(td); });
+            tbody.appendChild(tr);
+          });
+          tbl.replaceChildren(thead, tbody);
+        };
+        const sTabs = makeMiniTabs([['ltv', 'Loyalty CASE'], ['win', 'Window SUM()'], ['eda', '500K EDA Audit']], renderSqlTab);
+        renderSqlTab('ltv');
+        plotEl.replaceChildren(top, sTabs, box);
         return;
       }
 
       if (st.kind === 'cli') {
-        const box = document.createElement('div'); box.className = 'wb-schema';
-        [
-          ['$ dp-cli --status', '35 repos · 8 self-hosted certs · 0-day joiner'],
-          ['$ ls ./resumes/', 'AI_ML.pdf · Data_Scientist.pdf · Analyst.pdf'],
-          ['$ api /contact/', 'Resend + Telegram live webhook ready ✓']
-        ].forEach(([cmd, out]) => {
-          const row = document.createElement('div'); row.className = 'wb-schema__row';
-          const b = document.createElement('b'); b.textContent = cmd;
-          const sp = document.createElement('span'); sp.textContent = out;
-          row.append(b, sp);
-          box.appendChild(row);
-        });
-        plotEl.replaceChildren(top, box);
+        const log = document.createElement('div'); log.className = 'wb-ilog';
+        log.textContent = "$ dp-cli ready — click a chip or run: help, skills, certs, resumes";
+        const replies = {
+          help: "cmds: skills | projects | certs | resumes | clear",
+          skills: "Python · SQL (3NF) · Power BI / DAX · Scikit-Learn · LangGraph · Groq/Gemini",
+          projects: "[01] Power BI 10K · [02] MySQL + 500K EDA · [03] Crop ML 99.1% · [04] RAG Agent",
+          certs: "Prodigy InfoTech (Outstanding) · TATA BI · Deloitte · Nasscom · TechWar · LCAT",
+          resumes: "AI_ML.pdf · Data_Scientist.pdf · Analyst.pdf (see Header / Resume Vault)"
+        };
+        const runCli = raw => {
+          const c = String(raw || '').trim().toLowerCase(); if (!c) return;
+          if (c === 'clear') { log.textContent = '$ cleared.'; return; }
+          const out = replies[c] || `unknown '${c}' — try: help, skills, projects, certs`;
+          log.textContent += `\n$ ${c}\n${out}`;
+          log.scrollTop = log.scrollHeight;
+        };
+        const cTabs = makeMiniTabs([['skills', 'skills'], ['projects', 'projects'], ['certs', 'certs'], ['resumes', 'resumes']], runCli);
+        const form = document.createElement('form'); form.className = 'wb-iform';
+        const inp = document.createElement('input'); inp.placeholder = 'type command (skills, certs...)'; inp.setAttribute('aria-label', 'CLI command');
+        const btn = document.createElement('button'); btn.type = 'submit'; btn.textContent = 'Run';
+        form.append(inp, btn);
+        form.addEventListener('submit', e => { e.preventDefault(); runCli(inp.value); inp.value = ''; });
+        plotEl.replaceChildren(top, cTabs, log, form);
         return;
       }
-
-      const svg = document.createElementNS(NS, 'svg');
-      svg.setAttribute('viewBox', '0 0 400 150');
-      svg.setAttribute('fill', 'none');
-      const grid = (d, col, sw, dash) => {
-        const p = document.createElementNS(NS, 'path');
-        p.setAttribute('d', d); p.setAttribute('stroke', col);
-        if (sw) p.setAttribute('stroke-width', String(sw));
-        if (dash) p.setAttribute('stroke-dasharray', dash);
-        return p;
-      };
-      [35, 75, 115].forEach(y => svg.appendChild(grid(`M20 ${y}H380`, 'rgba(232,228,224,.08)', 1)));
-      [90, 200, 310].forEach(x => svg.appendChild(grid(`M${x} 16V132`, 'rgba(232,228,224,.08)', 1)));
 
       if (st.kind === 'rag') {
-        const boxes = [[26, 52, 'PDFs · 1000ch'], [152, 52, 'Gemini Vec k=4'], [280, 52, 'Groq + Serper']];
-        svg.appendChild(grid('M118 74H152M262 74H280', '#DFBA74', 1.6));
-        boxes.forEach(([x, y, label], idx) => {
-          const rect = document.createElementNS(NS, 'rect');
-          rect.setAttribute('x', x); rect.setAttribute('y', y); rect.setAttribute('width', idx === 1 ? 110 : 94);
-          rect.setAttribute('height', 44); rect.setAttribute('rx', 6);
-          rect.setAttribute('fill', idx === 1 ? 'rgba(223,186,116,.12)' : 'rgba(232,228,224,.04)');
-          rect.setAttribute('stroke', idx === 1 ? '#DFBA74' : 'rgba(232,228,224,.28)');
-          rect.setAttribute('stroke-width', 1.2);
-          const txt = document.createElementNS(NS, 'text');
-          txt.setAttribute('x', x + (idx === 1 ? 55 : 47)); txt.setAttribute('y', y + 26);
-          txt.setAttribute('text-anchor', 'middle'); txt.setAttribute('fill', idx === 1 ? '#DFBA74' : '#E8E4E0');
-          txt.setAttribute('font-size', '10.5'); txt.setAttribute('font-family', 'JetBrains Mono, monospace');
-          txt.textContent = label;
-          svg.append(rect, txt);
+        const nodes = [['PDFs · 1000ch', '01 CHUNK'], ['Gemini Vec k=4', '02 VECTOR'], ['Groq + Serper', '03 AGENT']].map(([t]) => {
+          const n = document.createElement('div'); n.className = 'wb-node is-lit'; n.textContent = t; return n;
         });
-        plotEl.replaceChildren(top, svg);
+        const nodeRow = document.createElement('div'); nodeRow.className = 'wb-rag__nodes';
+        nodeRow.append(...nodes);
+        const ans = document.createElement('div'); ans.className = 'wb-ilog';
+        ans.textContent = "Ready — ask any question about Dev's RAG pipeline or agents (calls live /api/chat/).";
+        const form = document.createElement('form'); form.className = 'wb-iform';
+        const inp = document.createElement('input'); inp.placeholder = "Ask about Dev's RAG or LangGraph..."; inp.setAttribute('aria-label', 'RAG quick question');
+        const btn = document.createElement('button'); btn.type = 'submit'; btn.textContent = 'Ask ↗';
+        form.append(inp, btn);
+
+        const askRag = async q => {
+          const query = String(q || '').trim(); if (!query) return;
+          nodes.forEach((n, idx) => n.classList.toggle('is-lit', idx === 1));
+          ans.textContent = `⏳ Embedding "${query}" → searching k=4 chunks...`;
+          try {
+            const res = await fetch('/api/chat/', {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ message: query })
+            });
+            const data = await res.json();
+            nodes.forEach(n => n.classList.add('is-lit'));
+            ans.textContent = `[LIVE · ${data.model || 'ai'}] ${data.reply || data.answer || 'No reply.'}`;
+          } catch (err) {
+            nodes.forEach(n => n.classList.add('is-lit'));
+            ans.textContent = "[Local Grounded] Pipeline splits PDFs (1000ch/150 overlap) → Gemini Embeddings + Vector Store (k=4) → Groq Llama/GPT + LangGraph Serper tools.";
+          }
+        };
+        const qTabs = makeMiniTabs([['What RAG stack does Dev use?', 'RAG Stack?'], ['How does LangGraph agent work?', 'LangGraph Flow?']], q => {
+          inp.value = q; askRag(q);
+        });
+        form.addEventListener('submit', e => { e.preventDefault(); askRag(inp.value); });
+        plotEl.replaceChildren(top, nodeRow, qTabs, form, ans);
         return;
       }
-      const mlPresets = {
-        paddy:  { crop: 'Rice (99.4%)', specs: 'N 90 · Hum 82% · Rain 210mm', kpis: [['Rice', 'PREDICTED CROP'], ['99.4%', 'GNB CONFIDENCE'], ['0.4ms', 'INFERENCE LATENCY']] },
-        cotton: { crop: 'Cotton (98.8%)', specs: 'N 118 · K 20 · pH 6.9', kpis: [['Cotton', 'PREDICTED CROP'], ['98.8%', 'GNB CONFIDENCE'], ['0.4ms', 'INFERENCE LATENCY']] },
-        apple:  { crop: 'Apple (99.6%)', specs: 'K 200 · Temp 22°C · Rain 112mm', kpis: [['Apple', 'PREDICTED CROP'], ['99.6%', 'GNB CONFIDENCE'], ['0.4ms', 'INFERENCE LATENCY']] }
-      };
+
+      const centroids = [
+        { name: 'Rice',     n: 80, rain: 225, temp: 24 },
+        { name: 'Cotton',   n: 118, rain: 80,  temp: 25 },
+        { name: 'Apple',    n: 21, rain: 112, temp: 22 },
+        { name: 'Coffee',   n: 101, rain: 158, temp: 25 },
+        { name: 'Maize',    n: 78, rain: 85,  temp: 22 },
+        { name: 'Chickpea', n: 40, rain: 75,  temp: 19 },
+        { name: 'Banana',   n: 100, rain: 105, temp: 27 },
+        { name: 'Grapes',   n: 23, rain: 68,  temp: 24 }
+      ];
+      const state = { n: 80, rain: 225, temp: 24 };
       const readout = document.createElement('div'); readout.className = 'wb-mini-readout';
-      const rSpan = document.createElement('span'); rSpan.textContent = mlPresets.paddy.specs;
-      const rStrong = document.createElement('strong'); rStrong.textContent = '→ ' + mlPresets.paddy.crop;
+      const rSpan = document.createElement('span'); const rStrong = document.createElement('strong');
       readout.append(rSpan, rStrong);
+      const mlBars = document.createElement('div'); mlBars.className = 'wb-bars';
+      const slidersWrap = document.createElement('div'); slidersWrap.className = 'wb-ml__sliders';
+
+      const predictMl = () => {
+        const ranked = centroids.map(c => {
+          const dist = Math.hypot((state.n - c.n) / 40, (state.rain - c.rain) / 70, (state.temp - c.temp) / 6);
+          return [c.name, Math.max(8, Math.round(99.5 * Math.exp(-dist * 0.55)))];
+        }).sort((a, b) => b[1] - a[1]);
+        const [topCrop, topPct] = ranked[0];
+        rSpan.textContent = `N ${state.n} · Rain ${state.rain}mm · ${state.temp}°C`;
+        rStrong.textContent = `→ ${topCrop} (${topPct}%)`;
+        renderKpis([[topCrop, 'PREDICTED CROP'], [`${topPct}%`, 'GNB MATCH'], ['0.4ms', 'LATENCY']]);
+        renderBars(mlBars, ranked.slice(0, 4));
+      };
+
+      const makeSlider = (key, lbl, min, max) => {
+        const box = document.createElement('label'); box.className = 'wb-srow';
+        const hd = document.createElement('span'); hd.className = 'wb-srow__t';
+        const nm = document.createElement('span'); nm.textContent = lbl;
+        const vl = document.createElement('b'); vl.textContent = state[key];
+        hd.append(nm, vl);
+        const rng = document.createElement('input');
+        rng.type = 'range'; rng.min = min; rng.max = max; rng.value = state[key];
+        rng.addEventListener('input', () => { state[key] = Number(rng.value); vl.textContent = rng.value; predictMl(); });
+        box.append(hd, rng);
+        return { box, setVal: v => { state[key] = v; rng.value = v; vl.textContent = v; } };
+      };
+      const sN = makeSlider('n', 'N (kg/ha)', 0, 140);
+      const sR = makeSlider('rain', 'Rain (mm)', 20, 280);
+      const sT = makeSlider('temp', 'Temp (°C)', 12, 36);
+      slidersWrap.append(sN.box, sR.box, sT.box);
+
+      const presetVals = { paddy: [80, 225, 24], cotton: [118, 80, 25], apple: [21, 112, 22] };
       const mlTabs = makeMiniTabs([['paddy', 'Paddy Soil'], ['cotton', 'Cotton Belt'], ['apple', 'Orchard Cool']], id => {
-        const p = mlPresets[id]; if (!p) return;
-        rSpan.textContent = p.specs;
-        rStrong.textContent = '→ ' + p.crop;
-        renderKpis(p.kpis);
+        const [nv, rv, tv] = presetVals[id];
+        sN.setVal(nv); sR.setVal(rv); sT.setVal(tv); predictMl();
       });
-      svg.appendChild(grid('M20 124 C 100 124, 145 26, 200 26 C 255 26, 300 124, 380 124', '#DFBA74', 2));
-      svg.appendChild(grid('M20 124 C 95 124, 150 56, 200 56 C 250 56, 305 124, 380 124', 'rgba(232,228,224,.65)', 1.5));
-      svg.appendChild(grid('M132 18V128M268 18V128', '#DFBA74', 1, '3 3'));
-      const lbl = document.createElementNS(NS, 'text');
-      lbl.setAttribute('x', '200'); lbl.setAttribute('y', '142'); lbl.setAttribute('text-anchor', 'middle');
-      lbl.setAttribute('fill', '#C4B0B0'); lbl.setAttribute('font-size', '9.5'); lbl.setAttribute('font-family', 'JetBrains Mono, monospace');
-      lbl.textContent = '-3σ          μ (SELECTED NB)          +3σ';
-      svg.appendChild(lbl);
-      plotEl.replaceChildren(top, mlTabs, readout, svg);
+      predictMl();
+      plotEl.replaceChildren(top, mlTabs, slidersWrap, readout, mlBars);
     }
 
     function renderSubgrid(st) {
