@@ -1391,8 +1391,8 @@
       }
 
       if (st.kind === 'rag') {
-        const nodes = [['PDFs · 1000ch', '01 CHUNK'], ['Gemini Vec k=4', '02 VECTOR'], ['Groq + Serper', '03 AGENT']].map(([t]) => {
-          const n = document.createElement('div'); n.className = 'wb-node is-lit'; n.textContent = t; return n;
+        const nodes = [['PDFs · 1000ch', '01 CHUNK'], ['Gemini Vec k=4', '02 VECTOR'], ['Groq + Serper', '03 AGENT']].map(([t], idx) => {
+          const n = document.createElement('div'); n.className = 'wb-node' + (idx === 0 ? ' is-lit' : ''); n.textContent = t; return n;
         });
         const nodeRow = document.createElement('div'); nodeRow.className = 'wb-rag__nodes';
         nodeRow.append(...nodes);
@@ -1405,16 +1405,19 @@
 
         const askRag = async q => {
           const query = String(q || '').trim(); if (!query) return;
-          nodes.forEach((n, idx) => n.classList.toggle('is-lit', idx === 1));
+          nodes.forEach((n, idx) => n.classList.toggle('is-lit', idx <= 1));
           ans.textContent = `⏳ Embedding "${query}" → searching k=4 chunks...`;
           try {
             const res = await fetch('/api/chat/', {
               method: 'POST', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ message: query })
+              body: JSON.stringify({ question: query, lens: 'aiml' })
             });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
             const data = await res.json();
+            const out = data?.answer || data?.reply;
+            if (!out) throw new Error('Empty answer');
             nodes.forEach(n => n.classList.add('is-lit'));
-            ans.textContent = `[LIVE · ${data.model || 'ai'}] ${data.reply || data.answer || 'No reply.'}`;
+            ans.textContent = `[LIVE · ${data.model || 'groq'}] ${out}`;
           } catch (err) {
             nodes.forEach(n => n.classList.add('is-lit'));
             ans.textContent = "[Local Grounded] Pipeline splits PDFs (1000ch/150 overlap) → Gemini Embeddings + Vector Store (k=4) → Groq Llama/GPT + LangGraph Serper tools.";
