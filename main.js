@@ -1066,17 +1066,24 @@
     }, { passive: true });
   })();
 
-  /* ---------- Live AI & Data Pipeline Graph (Interactive DAG + Smooth Room Portal) ---------- */
+  /* ---------- Live AI & Data Pipeline Studio (6-Edge Branching DAG + Traveling Light Orbs) ---------- */
   (function pipelineGraph() {
     const ROUTES = ['power-bi/', 'sql-analytics/', 'machine-learning/', 'genai-agents/', 'system-terminal/'];
     const SLUGS = ['power-bi', 'sql-analytics', 'machine-learning', 'genai-agents', 'system-terminal'];
     const TITLES = ['Power BI & BI', 'SQL & 500K EDA', 'Machine Learning', 'GenAI & Agents', 'Open Source & CLI'];
     const NODE_STATUS = [
-      '[01/05] POWER BI · CURATING 10,420+ STAR SCHEMA KPIs',
-      '[02/05] SQL SYSTEMS · CLEANING 500K+ PRODIGY ROWS',
-      '[03/05] ML MODELS · SCORING 22-CLASS CROP CLASSIFIER',
-      '[04/05] GENAI & RAG · GROUNDING MULTI-PDF + GROQ AGENTS',
-      '[05/05] LAB & CLI · COMPILING 35+ REPOS & 3 RESUMES'
+      'NODE 01 ACTIVE · 10,420+ STAR SCHEMA ROWS',
+      'NODE 02 ACTIVE · 500K+ PRODIGY AUDIT READY',
+      'NODE 03 ACTIVE · 22-CLASS CROP MODEL (0.4MS)',
+      'NODE 04 ACTIVE · LANGGRAPH + GROQ AGENT',
+      'NODE 05 ACTIVE · 35+ REPOS & 3 RESUMES'
+    ];
+    const LOG_LINES = [
+      '[node:01] Power BI star schema -> FactSales 10,420+ rows curated (+18.4% YoY DAX)',
+      '[node:02] MySQL 3NF & Prodigy -> 500,000+ rows standardized across 5 notebooks',
+      '[node:03] Scikit-learn NB -> 22 crop classes scored (0.4ms, fold-isolated scaler)',
+      '[node:04] LangGraph RAG -> Gemini embeddings + Groq llama/gpt-oss agent grounded',
+      '[node:05] Serving Hub -> 35+ GitHub repos, 8 certificates & 3 PDF resumes online ✓'
     ];
     const INFO = [
       ['Power BI & BI', 'Star Schema · 10,000+ Sales Rows', ['10,000+ sample sales rows', 'Star-schema tables & DAX', 'Fixed YoY SAMEPERIODLASTYEAR', 'Retention & margin metrics', 'Interactive region slicer']],
@@ -1085,14 +1092,14 @@
       ['GenAI & Agents', 'Multi-PDF RAG · LangGraph', ['Multi-PDF Vector RAG chatbot', 'Gemini API + InMemoryVectorStore', 'AI Travel Planner (Groq + Serper)', 'Smart Study Buddy generator', 'thingQbator enterprise chatbot']],
       ['Open Source & CLI', '35+ Repos · DP-Systems Shell', ['Interactive DP-Systems CLI (~$)', '35 public GitHub repositories', 'TATA, Deloitte & TechWar 2026', 'Timeline & project proofs', '3 role-tailored PDF resumes']]
     ];
-    const NODE_ACCENTS = ['#eab308', '#38bdf8', '#34d399', '#c084fc', '#4ade80'];
-    const NODE_ACCENTS_LIGHT = ['#a16207', '#0369a1', '#047857', '#7e22ce', '#15803d'];
+    const NODE_ACCENTS = ['#fbbf24', '#38bdf8', '#34d399', '#c084fc', '#4ade80'];
 
     const sec = $('#works');
     if (!sec) return;
     const board = $('#pipeBoard', sec);
     const wiresSvg = $('#pipeWires', sec);
     const statusEl = $('#pipeStatus', sec);
+    const logEl = $('#pipeLog', sec);
     const runBtn = $('#pipeRunBtn', sec);
     const dinfo = $('#dinfo', sec);
     const openActiveBtn = $('#pipeOpenActive', sec);
@@ -1100,7 +1107,8 @@
     const cards = nodes.map(n => $('.pnode__card', n));
     const veil = $('#veil'), wallv = $('#wallv');
     const MOB = matchMedia('(max-width: 639.98px)');
-    let activeIdx = 0, busy = false;
+    const TAB = matchMedia('(min-width: 640px) and (max-width: 1023.98px)');
+    let activeIdx = 0, busy = false, hoverFocus = false;
 
     const SAME_ORIGIN = location.origin === 'null' ? '*' : location.origin;
     const frames = [], ready = [], warmed = new Set();
@@ -1124,77 +1132,181 @@
     const warm = i => { if (!warmed.has(i)) { warmed.add(i); loadRoom(i); } };
     const pick = i => { cur = i; frame = frames[i]; frameReady = !!ready[i]; frames.forEach((f, k) => f && f.classList.toggle('cur', k === i)); };
 
+    let studioVisible = false, orbRaf = 0;
+    const wireItems = [];
+
+    function tickOrbs(now) {
+      orbRaf = 0;
+      if (!studioVisible || reduced || !wireItems.length) return;
+      const t = now * 0.001;
+      for (const w of wireItems) {
+        if (!w.len) continue;
+        const p = ((t * w.speed + w.offset) % 1) * w.len;
+        const pt = w.path.getPointAtLength(p);
+        w.orb.setAttribute('cx', pt.x.toFixed(1));
+        w.orb.setAttribute('cy', pt.y.toFixed(1));
+        w.halo.setAttribute('cx', pt.x.toFixed(1));
+        w.halo.setAttribute('cy', pt.y.toFixed(1));
+      }
+      orbRaf = requestAnimationFrame(tickOrbs);
+    }
+    function startOrbs() { if (studioVisible && !reduced && !orbRaf && wireItems.length) orbRaf = requestAnimationFrame(tickOrbs); }
+
     if ('IntersectionObserver' in window) {
-      const near = new IntersectionObserver(es => {
-        if (es.some(e => e.isIntersecting)) {
-          near.disconnect();
-          if (!MOB.matches) setTimeout(() => [0, 1, 2, 3].forEach(warm), 600);
+      const obs = new IntersectionObserver(es => {
+        const hit = es.some(e => e.isIntersecting);
+        studioVisible = hit;
+        if (hit) {
+          startOrbs();
+          if (!MOB.matches && warmed.size < 4) setTimeout(() => [0, 1, 2, 3].forEach(warm), 450);
+        } else if (orbRaf) {
+          cancelAnimationFrame(orbRaf);
+          orbRaf = 0;
         }
-      }, { rootMargin: '240px' });
-      near.observe(sec);
+      }, { rootMargin: '180px' });
+      obs.observe(sec);
     }
 
-    const beams = [];
+    function edgeSpec() {
+      if (MOB.matches) {
+        return [
+          { from: 0, to: 1, mode: 'v' },
+          { from: 1, to: 2, mode: 'v' },
+          { from: 2, to: 3, mode: 'v' },
+          { from: 3, to: 4, mode: 'v' }
+        ];
+      }
+      if (TAB.matches) {
+        return [
+          { from: 0, to: 2, mode: 'v', fx: .5, tx: .35 },
+          { from: 1, to: 2, mode: 'v', fx: .35, tx: .68 },
+          { from: 1, to: 3, mode: 'v', fx: .5, tx: .5 },
+          { from: 2, to: 3, mode: 'h', fy: .5, ty: .5 },
+          { from: 2, to: 4, mode: 'v', fx: .5, tx: .35 },
+          { from: 3, to: 4, mode: 'v', fx: .5, tx: .65 }
+        ];
+      }
+      return [
+        { from: 0, to: 2, mode: 'h', fy: .5,  ty: .34 },
+        { from: 1, to: 2, mode: 'h', fy: .32, ty: .68 },
+        { from: 1, to: 3, mode: 'h', fy: .66, ty: .5 },
+        { from: 2, to: 3, mode: 'v', fx: .5,  tx: .5 },
+        { from: 2, to: 4, mode: 'h', fy: .5,  ty: .34 },
+        { from: 3, to: 4, mode: 'h', fy: .5,  ty: .66 }
+      ];
+    }
+
     function drawWires() {
-      if (!board || !wiresSvg || cards.length < 2) return;
+      if (!board || !wiresSvg || cards.length < 5) return;
       const br = board.getBoundingClientRect();
       if (!br.width) return;
       const NS = 'http://www.w3.org/2000/svg';
-      const dark = getMode() === 'dark';
       const frag = document.createDocumentFragment();
-      beams.length = 0;
+      const defs = document.createElementNS(NS, 'defs');
+      frag.appendChild(defs);
+      wireItems.length = 0;
 
-      for (let i = 0; i < cards.length - 1; i++) {
-        const rA = cards[i].getBoundingClientRect();
-        const rB = cards[i + 1].getBoundingClientRect();
-        const cyA = rA.top + rA.height / 2 - br.top;
-        const cyB = rB.top + rB.height / 2 - br.top;
-        const sameRow = Math.abs(cyB - cyA) < rA.height * 0.55 && rB.left > rA.right - 8;
-
+      edgeSpec().forEach((edge, idx) => {
+        const rA = cards[edge.from].getBoundingClientRect();
+        const rB = cards[edge.to].getBoundingClientRect();
         let x1, y1, x2, y2, d;
-        if (sameRow) {
-          x1 = rA.right - br.left; y1 = cyA;
-          x2 = rB.left - br.left;  y2 = cyB;
-          const dx = Math.max(24, (x2 - x1) * 0.48);
+
+        if (edge.mode === 'h') {
+          x1 = rA.right - br.left;
+          y1 = rA.top + rA.height * (edge.fy ?? .5) - br.top;
+          x2 = rB.left - br.left;
+          y2 = rB.top + rB.height * (edge.ty ?? .5) - br.top;
+          const dx = Math.max(26, (x2 - x1) * 0.5);
           d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + dx).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - dx).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
         } else {
-          x1 = rA.left + rA.width / 2 - br.left; y1 = rA.bottom - br.top;
-          x2 = rB.left + rB.width / 2 - br.left; y2 = rB.top - br.top;
-          const gapY = (y1 + y2) / 2;
-          d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${gapY.toFixed(1)}, ${x2.toFixed(1)} ${gapY.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+          x1 = rA.left + rA.width * (edge.fx ?? .5) - br.left;
+          y1 = rA.bottom - br.top;
+          x2 = rB.left + rB.width * (edge.tx ?? .5) - br.left;
+          y2 = rB.top - br.top;
+          const gy = (y1 + y2) / 2;
+          d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${gy.toFixed(1)}, ${x2.toFixed(1)} ${gy.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
         }
 
-        const wireColor = dark ? NODE_ACCENTS[i] : NODE_ACCENTS_LIGHT[i];
+        const c1 = NODE_ACCENTS[edge.from], c2 = NODE_ACCENTS[edge.to];
+        const gid = `pwg-${idx}`;
+        const grad = document.createElementNS(NS, 'linearGradient');
+        grad.setAttribute('id', gid);
+        grad.setAttribute('gradientUnits', 'userSpaceOnUse');
+        grad.setAttribute('x1', x1.toFixed(1)); grad.setAttribute('y1', y1.toFixed(1));
+        grad.setAttribute('x2', x2.toFixed(1)); grad.setAttribute('y2', y2.toFixed(1));
+        [[0, c1], [1, c2]].forEach(([off, col]) => {
+          const st = document.createElementNS(NS, 'stop');
+          st.setAttribute('offset', String(off));
+          st.setAttribute('stop-color', col);
+          grad.appendChild(st);
+        });
+        defs.appendChild(grad);
+
         const base = document.createElementNS(NS, 'path');
         base.setAttribute('d', d);
         base.setAttribute('class', 'wire__base');
 
         const beam = document.createElementNS(NS, 'path');
         beam.setAttribute('d', d);
-        beam.setAttribute('class', 'wire__beam' + (i === activeIdx || i + 1 === activeIdx ? ' is-hot' : ''));
-        beam.style.setProperty('--wire-c', wireColor);
-        beams.push({ beam, from: i, to: i + 1 });
+        beam.setAttribute('stroke', `url(#${gid})`);
+        beam.style.setProperty('--wire-c', c2);
+        beam.setAttribute('class', 'wire__beam');
 
-        frag.append(base, beam);
-        [[x1, y1], [x2, y2]].forEach(([px, py], endIdx) => {
+        const halo = document.createElementNS(NS, 'circle');
+        halo.setAttribute('r', '6.5');
+        halo.setAttribute('fill', c2);
+        halo.setAttribute('class', 'wire__halo');
+
+        const orb = document.createElementNS(NS, 'circle');
+        orb.setAttribute('r', '2.6');
+        orb.setAttribute('fill', '#ffffff');
+        orb.setAttribute('class', 'wire__orb');
+
+        frag.append(base, beam, halo, orb);
+        [[x1, y1, c1], [x2, y2, c2]].forEach(([px, py, col]) => {
           const dot = document.createElementNS(NS, 'circle');
           dot.setAttribute('cx', px.toFixed(1));
           dot.setAttribute('cy', py.toFixed(1));
-          dot.setAttribute('r', '4.2');
-          dot.setAttribute('fill', dark ? '#1A181B' : '#FAF7F5');
-          dot.setAttribute('stroke', dark ? NODE_ACCENTS[endIdx ? i + 1 : i] : NODE_ACCENTS_LIGHT[endIdx ? i + 1 : i]);
+          dot.setAttribute('r', '3.8');
+          dot.setAttribute('fill', '#0C0C10');
+          dot.setAttribute('stroke', col);
           dot.setAttribute('stroke-width', '2');
           frag.appendChild(dot);
         });
-      }
+
+        wireItems.push({
+          path: beam, beam, halo, orb,
+          from: edge.from, to: edge.to,
+          speed: 0.42 + (idx % 3) * 0.08,
+          offset: (idx * 0.23) % 1,
+          len: 0
+        });
+      });
+
       wiresSvg.setAttribute('viewBox', `0 0 ${br.width.toFixed(1)} ${br.height.toFixed(1)}`);
       wiresSvg.replaceChildren(frag);
+      for (const w of wireItems) {
+        try { w.len = w.path.getTotalLength(); } catch (e) { w.len = 0; }
+      }
+      applyWireFocus();
+      startOrbs();
     }
 
-    function setActive(i, statusOverride) {
+    function applyWireFocus() {
+      for (const w of wireItems) {
+        const connected = w.from === activeIdx || w.to === activeIdx;
+        w.beam.classList.toggle('is-hot', connected);
+        w.beam.classList.toggle('is-dim', hoverFocus && !connected);
+        w.halo.classList.toggle('is-hot', connected);
+        w.halo.classList.toggle('is-dim', hoverFocus && !connected);
+        w.orb.classList.toggle('is-dim', hoverFocus && !connected);
+      }
+    }
+
+    function setActive(i, statusOverride, logOverride) {
       activeIdx = Math.max(0, Math.min(INFO.length - 1, i));
       nodes.forEach((n, k) => n.classList.toggle('is-active', k === activeIdx));
-      beams.forEach(b => b.beam.classList.toggle('is-hot', b.from === activeIdx || b.to === activeIdx));
+      applyWireFocus();
       if (dinfo) {
         const [title, tag, bullets] = INFO[activeIdx];
         dinfo.querySelector('.dinfo__h').textContent = title;
@@ -1207,29 +1319,29 @@
             return li;
           }));
         }
-        const col = getMode() === 'dark' ? NODE_ACCENTS[activeIdx] : NODE_ACCENTS_LIGHT[activeIdx];
-        if (col) dinfo.style.setProperty('--dinfo-accent', col);
+        dinfo.style.setProperty('--dinfo-accent', NODE_ACCENTS[activeIdx]);
       }
       if (openActiveBtn) openActiveBtn.textContent = `Launch ${TITLES[activeIdx]} Room ↗`;
       if (statusEl) statusEl.textContent = statusOverride || NODE_STATUS[activeIdx];
+      if (logEl) logEl.textContent = logOverride || `[dag] pipeline inspected -> node:${String(activeIdx + 1).padStart(2, '0')}\n${LOG_LINES[activeIdx]}`;
     }
 
-    setActive(0, 'DAG READY · CLICK ANY NODE TO OPEN ROOM');
+    setActive(0, 'DAG READY · 5 NODES · 6 EDGES', `[dag] initialized 5-node AI/ML workflow\n${LOG_LINES[0]}`);
     requestAnimationFrame(drawWires);
     document.fonts?.ready.then(drawWires);
     if ('ResizeObserver' in window && board) new ResizeObserver(drawWires).observe(board);
     addEventListener('resize', drawWires, { passive: true });
     new MutationObserver(() => {
-      setActive(activeIdx, statusEl?.textContent);
-      drawWires();
       frames.forEach(f => { try { f?.contentWindow?.postMessage({ wall: 'mode', mode: getMode(), theme: getMode() }, SAME_ORIGIN); } catch (e) {} });
     }).observe(root, { attributes: true, attributeFilter: ['data-mode'] });
 
     nodes.forEach((n, i) => {
       const btn = cards[i];
       if (!btn) return;
-      btn.addEventListener('pointerenter', () => { warm(i); setActive(i); });
-      btn.addEventListener('focus', () => { warm(i); setActive(i); });
+      btn.addEventListener('pointerenter', () => { hoverFocus = true; warm(i); setActive(i); });
+      btn.addEventListener('pointerleave', () => { hoverFocus = false; applyWireFocus(); });
+      btn.addEventListener('focus', () => { hoverFocus = true; warm(i); setActive(i); });
+      btn.addEventListener('blur', () => { hoverFocus = false; applyWireFocus(); });
       btn.addEventListener('click', () => enter(i));
     });
     openActiveBtn?.addEventListener('click', () => enter(activeIdx));
@@ -1237,19 +1349,25 @@
     let runTimer = 0;
     runBtn?.addEventListener('click', () => {
       clearTimeout(runTimer);
+      hoverFocus = false;
       nodes.forEach(n => n.classList.remove('is-done'));
       runBtn.classList.add('running');
       runBtn.textContent = 'Running DAG...';
+      const trace = ['[dag] starting orchestrated pipeline pass...'];
       let stepIdx = 0;
       const tick = () => {
         if (stepIdx > 0) nodes[stepIdx - 1]?.classList.add('is-done');
         if (stepIdx < nodes.length) {
-          setActive(stepIdx, NODE_STATUS[stepIdx]);
+          trace.push(LOG_LINES[stepIdx]);
+          setActive(stepIdx, NODE_STATUS[stepIdx], trace.join('\n'));
           warm(stepIdx);
+          if (logEl) logEl.scrollTop = logEl.scrollHeight;
           stepIdx += 1;
-          runTimer = setTimeout(tick, reduced ? 40 : 440);
+          runTimer = setTimeout(tick, reduced ? 40 : 480);
         } else {
-          if (statusEl) statusEl.textContent = 'PIPELINE COMPLETE · ALL 5 NODES VERIFIED ✓';
+          trace.push('[dag] ✓ 5/5 stages · 6/6 connections verified');
+          if (logEl) { logEl.textContent = trace.join('\n'); logEl.scrollTop = logEl.scrollHeight; }
+          if (statusEl) statusEl.textContent = 'EXECUTION COMPLETE · ALL 5 NODES VERIFIED ✓';
           runBtn.classList.remove('running');
           runBtn.textContent = '▶ Run Again';
         }
