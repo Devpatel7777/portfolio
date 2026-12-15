@@ -1066,49 +1066,102 @@
     }, { passive: true });
   })();
 
-  /* ---------- Live AI & Data Pipeline Studio (6-Edge Branching DAG + Traveling Light Orbs) ---------- */
-  (function pipelineGraph() {
+  /* ---------- Systems Workbench (Option 2: 5-Stage Pipeline + Telemetry + Room Portal) ---------- */
+  (function workbench() {
     const ROUTES = ['power-bi/', 'sql-analytics/', 'machine-learning/', 'genai-agents/', 'system-terminal/'];
     const SLUGS = ['power-bi', 'sql-analytics', 'machine-learning', 'genai-agents', 'system-terminal'];
     const TITLES = ['Power BI & BI', 'SQL & 500K EDA', 'Machine Learning', 'GenAI & Agents', 'Open Source & CLI'];
-    const NODE_STATUS = [
-      'NODE 01 ACTIVE · 10,420+ STAR SCHEMA ROWS',
-      'NODE 02 ACTIVE · 500K+ PRODIGY AUDIT READY',
-      'NODE 03 ACTIVE · 22-CLASS CROP MODEL (0.4MS)',
-      'NODE 04 ACTIVE · LANGGRAPH + GROQ AGENT',
-      'NODE 05 ACTIVE · 35+ REPOS & 3 RESUMES'
+
+    const STAGES = [
+      {
+        title: 'Power BI & Executive BI',
+        sub: 'Star Schema · Fixed YoY DAX Telemetry',
+        ladder: ['Ingest 10,420+ Sales Rows', 'Clean Schemas in Power Query', 'Model FactSales + Dim Tables', 'Evaluate YoY Time-Intelligence'],
+        kpis: [['10,420+', 'SALES ROWS'], ['₹48.6L', 'MODELED REVENUE'], ['31.4%', 'AVG MARGIN']],
+        plotTop: ['EXECUTIVE BI // PBIX SNAPSHOT', 'YOY FIXED: SAMEPERIODLASTYEAR'],
+        kind: 'bi',
+        tiles: [
+          { lbl: 'REGION SPLIT // Q1–Q4', type: 'eq', vals: [35, 58, 42, 75, 68, 92, 60, 84, 52, 88, 95, 72] },
+          { lbl: 'TOP SIGNAL // DAX ENGINE', type: 'hb', vals: [92, 78, 64] },
+          { lbl: 'MARGIN TREND', type: 'spark', pts: '2,22 24,17 46,19 68,11 90,13 114,5' }
+        ]
+      },
+      {
+        title: 'MySQL 3NF & 500K EDA',
+        sub: 'Prodigy InfoTech · Normalized Relational Store',
+        ladder: ['Audit 5 Public Datasets', 'Normalize Headers & Medians', 'Design 6-Table 3NF InnoDB', 'Run CTEs & Window Rankings'],
+        kpis: [['500K+', 'ROWS AUDITED'], ['5 Sets', 'PRODIGY REPO'], ['InnoDB', 'FOREIGN KEYS']],
+        plotTop: ['SCHEMA TOPOLOGY // ECOMMERCE_3NF', 'PRODIGY RATING: OUTSTANDING'],
+        kind: 'sql',
+        schema: [
+          ['Orders ↔ Order_Items', 'Composite FK · Window SUM() OVER()'],
+          ['Customers → Loyalty', 'CASE Gold / Silver / Bronze Tiers'],
+          ['Prodigy-InfoTech (5 NB)', '500,000+ rows · 1.5× IQR validated']
+        ],
+        tiles: [
+          { lbl: 'DATASET VOLUME // 5 REPOS', type: 'eq', vals: [48, 86, 64, 94, 72, 58, 90, 62, 78, 84, 68, 76] },
+          { lbl: 'QUERY LATENCY SHARE', type: 'hb', vals: [88, 66, 48] },
+          { lbl: 'NULL REDUCTION', type: 'spark', pts: '2,6 24,8 46,14 68,18 90,22 114,25' }
+        ]
+      },
+      {
+        title: 'Machine Learning',
+        sub: '22-Class Crop Classifier · Holdout Validated',
+        ladder: ['Ingest 7 Soil & Weather Inputs', 'Fit MinMaxScaler (Train Fold)', 'Compare NB · KNN · LogReg', 'Serve Low-Latency Pickle UI'],
+        kpis: [['2,200', 'BALANCED ROWS'], ['22 Crops', 'TARGET ENTITIES'], ['0.4ms', 'INFERENCE LATENCY']],
+        plotTop: ['GAUSSIAN DECISION BOUNDARY // 22 CROPS', 'CONFIDENCE: 99.1% · LEAK-FREE SPLIT'],
+        kind: 'gaussian',
+        tiles: [
+          { lbl: 'VALIDATION // 5-FOLD CV', type: 'eq', vals: [32, 46, 58, 84, 92, 62, 48, 76, 95, 70, 54, 42] },
+          { lbl: 'SIGNAL WEIGHT // RAIN · K · PH', type: 'hb', vals: [94, 80, 62] },
+          { lbl: 'CONVERGENCE', type: 'spark', pts: '2,24 24,18 46,15 68,10 90,7 114,4' }
+        ]
+      },
+      {
+        title: 'GenAI, RAG & Agents',
+        sub: 'LangGraph · Gemini Embeddings · Groq LPU',
+        ladder: ['Chunk Multi-PDFs (1000 / 150)', 'Embed via Gemini Vector Index', 'Retrieve Top-k = 4 Passages', 'Orchestrate Groq + Serper Tools'],
+        kpis: [['k = 4', 'VECTOR CHUNKS'], ['LangGraph', 'STATEFUL AGENT'], ['Live LLM', 'GROQ + GEMINI']],
+        plotTop: ['RETRIEVAL TRACE // VECTOR SIMILARITY', 'GROUNDED CITATIONS · NO HALLUCINATION'],
+        kind: 'rag',
+        tiles: [
+          { lbl: 'COSINE SIMILARITY // TOP-K', type: 'eq', vals: [40, 52, 68, 91, 88, 79, 64, 86, 74, 58, 82, 66] },
+          { lbl: 'RETRIEVAL PRECISION', type: 'hb', vals: [91, 84, 72] },
+          { lbl: 'TOKEN THROUGHPUT', type: 'spark', pts: '2,23 24,15 46,16 68,8 90,6 114,3' }
+        ]
+      },
+      {
+        title: 'Open Source & CLI Hub',
+        sub: 'DP-Systems Shell · Credentials & Resumes',
+        ladder: ['Index 35+ Public Repositories', 'Verify 8 Self-Hosted Credentials', 'Mount Interactive DP-CLI (~$)', 'Tailor 3 Role-Specific Resumes'],
+        kpis: [['35+', 'PUBLIC REPOS'], ['8 Certs', 'SELF-HOSTED'], ['0-Day', 'IMMEDIATE JOINER']],
+        plotTop: ['SYSTEM_TERMINAL // PORTFOLIO SHELL', 'PRODIGY · TATA · DELOITTE · NASSCOM'],
+        kind: 'cli',
+        tiles: [
+          { lbl: 'COMMIT VELOCITY // 2026', type: 'eq', vals: [44, 62, 54, 78, 88, 72, 95, 82, 68, 90, 86, 94] },
+          { lbl: 'TRACK READINESS', type: 'hb', vals: [95, 92, 90] },
+          { lbl: 'UPTIME HEALTH', type: 'spark', pts: '2,14 24,12 46,10 68,7 90,6 114,4' }
+        ]
+      }
     ];
-    const LOG_LINES = [
-      '[node:01] Power BI star schema -> FactSales 10,420+ rows curated (+18.4% YoY DAX)',
-      '[node:02] MySQL 3NF & Prodigy -> 500,000+ rows standardized across 5 notebooks',
-      '[node:03] Scikit-learn NB -> 22 crop classes scored (0.4ms, fold-isolated scaler)',
-      '[node:04] LangGraph RAG -> Gemini embeddings + Groq llama/gpt-oss agent grounded',
-      '[node:05] Serving Hub -> 35+ GitHub repos, 8 certificates & 3 PDF resumes online ✓'
-    ];
-    const INFO = [
-      ['Power BI & BI', 'Star Schema · 10,000+ Sales Rows', ['10,000+ sample sales rows', 'Star-schema tables & DAX', 'Fixed YoY SAMEPERIODLASTYEAR', 'Retention & margin metrics', 'Interactive region slicer']],
-      ['SQL & 500K EDA', 'Normalized MySQL & Prodigy EDA', ['Normalized MySQL InnoDB schema', 'JOINs, CTEs, CASE & RANK()', '500K+ rows across 5 datasets', 'Pandas & NumPy validation', 'Prodigy-InfoTech 5 notebooks']],
-      ['Machine Learning', '22-Class Crop Classification', ['Scikit-learn MinMaxScaler pipeline', '22-class Crop Recommendation', 'NB, KNN & LogReg comparison', 'Fold-isolated validation split', 'Sample Soil N-P-K estimator']],
-      ['GenAI & Agents', 'Multi-PDF RAG · LangGraph', ['Multi-PDF Vector RAG chatbot', 'Gemini API + InMemoryVectorStore', 'AI Travel Planner (Groq + Serper)', 'Smart Study Buddy generator', 'thingQbator enterprise chatbot']],
-      ['Open Source & CLI', '35+ Repos · DP-Systems Shell', ['Interactive DP-Systems CLI (~$)', '35 public GitHub repositories', 'TATA, Deloitte & TechWar 2026', 'Timeline & project proofs', '3 role-tailored PDF resumes']]
-    ];
-    const NODE_ACCENTS = ['#fbbf24', '#38bdf8', '#34d399', '#c084fc', '#4ade80'];
 
     const sec = $('#works');
     if (!sec) return;
-    const board = $('#pipeBoard', sec);
-    const wiresSvg = $('#pipeWires', sec);
-    const statusEl = $('#pipeStatus', sec);
-    const logEl = $('#pipeLog', sec);
-    const runBtn = $('#pipeRunBtn', sec);
+    const steps = [...sec.querySelectorAll('.wb-step')];
+    const arrows = [...sec.querySelectorAll('.wb-arrow')];
+    const ladderEl = $('#wbLadder', sec);
+    const kpisEl = $('#wbKpis', sec);
+    const plotEl = $('#wbPlot', sec);
+    const subgridEl = $('#wbSubgrid', sec);
     const dinfo = $('#dinfo', sec);
+    const runBtn = $('#pipeRunBtn', sec);
     const openActiveBtn = $('#pipeOpenActive', sec);
-    const nodes = [...sec.querySelectorAll('.pnode')];
-    const cards = nodes.map(n => $('.pnode__card', n));
     const veil = $('#veil'), wallv = $('#wallv');
     const MOB = matchMedia('(max-width: 639.98px)');
-    const TAB = matchMedia('(min-width: 640px) and (max-width: 1023.98px)');
-    let activeIdx = 0, busy = false, hoverFocus = false;
+
+    const urlRole = new URLSearchParams(location.search).get('role');
+    let activeIdx = urlRole === 'analyst' ? 0 : urlRole === 'aiml' ? 3 : 2;
+    let busy = false;
 
     const SAME_ORIGIN = location.origin === 'null' ? '*' : location.origin;
     const frames = [], ready = [], warmed = new Set();
@@ -1132,244 +1185,219 @@
     const warm = i => { if (!warmed.has(i)) { warmed.add(i); loadRoom(i); } };
     const pick = i => { cur = i; frame = frames[i]; frameReady = !!ready[i]; frames.forEach((f, k) => f && f.classList.toggle('cur', k === i)); };
 
-    let studioVisible = false, orbRaf = 0;
-    const wireItems = [];
-
-    function tickOrbs(now) {
-      orbRaf = 0;
-      if (!studioVisible || reduced || !wireItems.length) return;
-      const t = now * 0.001;
-      for (const w of wireItems) {
-        if (!w.len) continue;
-        const p = ((t * w.speed + w.offset) % 1) * w.len;
-        const pt = w.path.getPointAtLength(p);
-        w.orb.setAttribute('cx', pt.x.toFixed(1));
-        w.orb.setAttribute('cy', pt.y.toFixed(1));
-        w.halo.setAttribute('cx', pt.x.toFixed(1));
-        w.halo.setAttribute('cy', pt.y.toFixed(1));
-      }
-      orbRaf = requestAnimationFrame(tickOrbs);
-    }
-    function startOrbs() { if (studioVisible && !reduced && !orbRaf && wireItems.length) orbRaf = requestAnimationFrame(tickOrbs); }
-
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver(es => {
-        const hit = es.some(e => e.isIntersecting);
-        studioVisible = hit;
-        if (hit) {
-          startOrbs();
-          if (!MOB.matches && warmed.size < 4) setTimeout(() => [0, 1, 2, 3].forEach(warm), 450);
-        } else if (orbRaf) {
-          cancelAnimationFrame(orbRaf);
-          orbRaf = 0;
+        if (es.some(e => e.isIntersecting)) {
+          obs.disconnect();
+          if (!MOB.matches) setTimeout(() => [0, 1, 2, 3].forEach(warm), 450);
         }
-      }, { rootMargin: '180px' });
+      }, { rootMargin: '200px' });
       obs.observe(sec);
     }
 
-    function edgeSpec() {
-      if (MOB.matches) {
-        return [
-          { from: 0, to: 1, mode: 'v' },
-          { from: 1, to: 2, mode: 'v' },
-          { from: 2, to: 3, mode: 'v' },
-          { from: 3, to: 4, mode: 'v' }
-        ];
-      }
-      if (TAB.matches) {
-        return [
-          { from: 0, to: 2, mode: 'v', fx: .5, tx: .35 },
-          { from: 1, to: 2, mode: 'v', fx: .35, tx: .68 },
-          { from: 1, to: 3, mode: 'v', fx: .5, tx: .5 },
-          { from: 2, to: 3, mode: 'h', fy: .5, ty: .5 },
-          { from: 2, to: 4, mode: 'v', fx: .5, tx: .35 },
-          { from: 3, to: 4, mode: 'v', fx: .5, tx: .65 }
-        ];
-      }
-      return [
-        { from: 0, to: 2, mode: 'h', fy: .5,  ty: .34 },
-        { from: 1, to: 2, mode: 'h', fy: .32, ty: .68 },
-        { from: 1, to: 3, mode: 'h', fy: .66, ty: .5 },
-        { from: 2, to: 3, mode: 'v', fx: .5,  tx: .5 },
-        { from: 2, to: 4, mode: 'h', fy: .5,  ty: .34 },
-        { from: 3, to: 4, mode: 'h', fy: .5,  ty: .66 }
-      ];
-    }
+    function renderPlot(st) {
+      if (!plotEl) return;
+      const top = document.createElement('div'); top.className = 'wb-plot__top';
+      const l = document.createElement('span'); l.textContent = st.plotTop[0];
+      const r = document.createElement('b'); r.textContent = st.plotTop[1];
+      top.append(l, r);
 
-    function drawWires() {
-      if (!board || !wiresSvg || cards.length < 5) return;
-      const br = board.getBoundingClientRect();
-      if (!br.width) return;
       const NS = 'http://www.w3.org/2000/svg';
-      const frag = document.createDocumentFragment();
-      const defs = document.createElementNS(NS, 'defs');
-      frag.appendChild(defs);
-      wireItems.length = 0;
+      if (st.kind === 'bi') {
+        const img = document.createElement('img');
+        img.src = 'assets/powerbi-dashboard.webp';
+        img.alt = 'Power BI executive sales star-schema dashboard preview';
+        img.className = 'wb__shot';
+        img.loading = 'lazy';
+        plotEl.replaceChildren(top, img);
+        return;
+      }
 
-      edgeSpec().forEach((edge, idx) => {
-        const rA = cards[edge.from].getBoundingClientRect();
-        const rB = cards[edge.to].getBoundingClientRect();
-        let x1, y1, x2, y2, d;
+      if (st.kind === 'sql') {
+        const box = document.createElement('div'); box.className = 'wb-schema';
+        st.schema.forEach(([k, v]) => {
+          const row = document.createElement('div'); row.className = 'wb-schema__row';
+          const b = document.createElement('b'); b.textContent = k;
+          const sp = document.createElement('span'); sp.textContent = v;
+          row.append(b, sp);
+          box.appendChild(row);
+        });
+        plotEl.replaceChildren(top, box);
+        return;
+      }
 
-        if (edge.mode === 'h') {
-          x1 = rA.right - br.left;
-          y1 = rA.top + rA.height * (edge.fy ?? .5) - br.top;
-          x2 = rB.left - br.left;
-          y2 = rB.top + rB.height * (edge.ty ?? .5) - br.top;
-          const dx = Math.max(26, (x2 - x1) * 0.5);
-          d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + dx).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - dx).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      if (st.kind === 'cli') {
+        const box = document.createElement('div'); box.className = 'wb-schema';
+        [
+          ['$ dp-cli --status', '35 repos · 8 self-hosted certs · 0-day joiner'],
+          ['$ ls ./resumes/', 'AI_ML.pdf · Data_Scientist.pdf · Analyst.pdf'],
+          ['$ api /contact/', 'Resend + Telegram live webhook ready ✓']
+        ].forEach(([cmd, out]) => {
+          const row = document.createElement('div'); row.className = 'wb-schema__row';
+          const b = document.createElement('b'); b.textContent = cmd;
+          const sp = document.createElement('span'); sp.textContent = out;
+          row.append(b, sp);
+          box.appendChild(row);
+        });
+        plotEl.replaceChildren(top, box);
+        return;
+      }
+
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 400 150');
+      svg.setAttribute('fill', 'none');
+      const grid = (d, col, sw, dash) => {
+        const p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', d); p.setAttribute('stroke', col);
+        if (sw) p.setAttribute('stroke-width', String(sw));
+        if (dash) p.setAttribute('stroke-dasharray', dash);
+        return p;
+      };
+      [35, 75, 115].forEach(y => svg.appendChild(grid(`M20 ${y}H380`, 'rgba(232,228,224,.08)', 1)));
+      [90, 200, 310].forEach(x => svg.appendChild(grid(`M${x} 16V132`, 'rgba(232,228,224,.08)', 1)));
+
+      if (st.kind === 'rag') {
+        const boxes = [[26, 52, 'PDFs · 1000ch'], [152, 52, 'Gemini Vec k=4'], [280, 52, 'Groq + Serper']];
+        svg.appendChild(grid('M118 74H152M262 74H280', '#DFBA74', 1.6));
+        boxes.forEach(([x, y, label], idx) => {
+          const rect = document.createElementNS(NS, 'rect');
+          rect.setAttribute('x', x); rect.setAttribute('y', y); rect.setAttribute('width', idx === 1 ? 110 : 94);
+          rect.setAttribute('height', 44); rect.setAttribute('rx', 6);
+          rect.setAttribute('fill', idx === 1 ? 'rgba(223,186,116,.12)' : 'rgba(232,228,224,.04)');
+          rect.setAttribute('stroke', idx === 1 ? '#DFBA74' : 'rgba(232,228,224,.28)');
+          rect.setAttribute('stroke-width', 1.2);
+          const txt = document.createElementNS(NS, 'text');
+          txt.setAttribute('x', x + (idx === 1 ? 55 : 47)); txt.setAttribute('y', y + 26);
+          txt.setAttribute('text-anchor', 'middle'); txt.setAttribute('fill', idx === 1 ? '#DFBA74' : '#E8E4E0');
+          txt.setAttribute('font-size', '10.5'); txt.setAttribute('font-family', 'JetBrains Mono, monospace');
+          txt.textContent = label;
+          svg.append(rect, txt);
+        });
+      } else {
+        svg.appendChild(grid('M20 124 C 100 124, 145 26, 200 26 C 255 26, 300 124, 380 124', '#DFBA74', 2));
+        svg.appendChild(grid('M20 124 C 95 124, 150 56, 200 56 C 250 56, 305 124, 380 124', 'rgba(232,228,224,.65)', 1.5));
+        svg.appendChild(grid('M132 18V128M268 18V128', '#DFBA74', 1, '3 3'));
+        const lbl = document.createElementNS(NS, 'text');
+        lbl.setAttribute('x', '200'); lbl.setAttribute('y', '142'); lbl.setAttribute('text-anchor', 'middle');
+        lbl.setAttribute('fill', '#C4B0B0'); lbl.setAttribute('font-size', '9.5'); lbl.setAttribute('font-family', 'JetBrains Mono, monospace');
+        lbl.textContent = '-3σ          μ (SELECTED NB)          +3σ';
+        svg.appendChild(lbl);
+      }
+      plotEl.replaceChildren(top, svg);
+    }
+
+    function renderSubgrid(st) {
+      if (!subgridEl) return;
+      const NS = 'http://www.w3.org/2000/svg';
+      const cards = st.tiles.map(t => {
+        const box = document.createElement('div'); box.className = 'wb-tile';
+        const lbl = document.createElement('span'); lbl.className = 'wb-tile__lbl'; lbl.textContent = t.lbl;
+        box.appendChild(lbl);
+        if (t.type === 'eq') {
+          const eq = document.createElement('div'); eq.className = 'wb-eq';
+          t.vals.forEach((v, idx) => {
+            const bar = document.createElement('i');
+            if (idx === 3 || idx === 4 || idx === 8) bar.className = 'is-g';
+            bar.style.height = `${v}%`;
+            eq.appendChild(bar);
+          });
+          box.appendChild(eq);
+        } else if (t.type === 'hb') {
+          const hb = document.createElement('div'); hb.className = 'wb-hbar';
+          t.vals.forEach((v, idx) => {
+            const bar = document.createElement('i');
+            if (idx === 0) bar.className = 'is-g';
+            bar.style.width = `${v}%`;
+            hb.appendChild(bar);
+          });
+          box.appendChild(hb);
         } else {
-          x1 = rA.left + rA.width * (edge.fx ?? .5) - br.left;
-          y1 = rA.bottom - br.top;
-          x2 = rB.left + rB.width * (edge.tx ?? .5) - br.left;
-          y2 = rB.top - br.top;
-          const gy = (y1 + y2) / 2;
-          d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${gy.toFixed(1)}, ${x2.toFixed(1)} ${gy.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+          const svg = document.createElementNS(NS, 'svg');
+          svg.setAttribute('viewBox', '0 0 116 28'); svg.setAttribute('fill', 'none');
+          const p = document.createElementNS(NS, 'polyline');
+          p.setAttribute('points', t.pts); p.setAttribute('stroke', '#DFBA74'); p.setAttribute('stroke-width', '1.6');
+          svg.appendChild(p);
+          box.appendChild(svg);
         }
-
-        const c1 = NODE_ACCENTS[edge.from], c2 = NODE_ACCENTS[edge.to];
-        const gid = `pwg-${idx}`;
-        const grad = document.createElementNS(NS, 'linearGradient');
-        grad.setAttribute('id', gid);
-        grad.setAttribute('gradientUnits', 'userSpaceOnUse');
-        grad.setAttribute('x1', x1.toFixed(1)); grad.setAttribute('y1', y1.toFixed(1));
-        grad.setAttribute('x2', x2.toFixed(1)); grad.setAttribute('y2', y2.toFixed(1));
-        [[0, c1], [1, c2]].forEach(([off, col]) => {
-          const st = document.createElementNS(NS, 'stop');
-          st.setAttribute('offset', String(off));
-          st.setAttribute('stop-color', col);
-          grad.appendChild(st);
-        });
-        defs.appendChild(grad);
-
-        const base = document.createElementNS(NS, 'path');
-        base.setAttribute('d', d);
-        base.setAttribute('class', 'wire__base');
-
-        const beam = document.createElementNS(NS, 'path');
-        beam.setAttribute('d', d);
-        beam.setAttribute('stroke', `url(#${gid})`);
-        beam.style.setProperty('--wire-c', c2);
-        beam.setAttribute('class', 'wire__beam');
-
-        const halo = document.createElementNS(NS, 'circle');
-        halo.setAttribute('r', '6.5');
-        halo.setAttribute('fill', c2);
-        halo.setAttribute('class', 'wire__halo');
-
-        const orb = document.createElementNS(NS, 'circle');
-        orb.setAttribute('r', '2.6');
-        orb.setAttribute('fill', '#ffffff');
-        orb.setAttribute('class', 'wire__orb');
-
-        frag.append(base, beam, halo, orb);
-        [[x1, y1, c1], [x2, y2, c2]].forEach(([px, py, col]) => {
-          const dot = document.createElementNS(NS, 'circle');
-          dot.setAttribute('cx', px.toFixed(1));
-          dot.setAttribute('cy', py.toFixed(1));
-          dot.setAttribute('r', '3.8');
-          dot.setAttribute('fill', '#0C0C10');
-          dot.setAttribute('stroke', col);
-          dot.setAttribute('stroke-width', '2');
-          frag.appendChild(dot);
-        });
-
-        wireItems.push({
-          path: beam, beam, halo, orb,
-          from: edge.from, to: edge.to,
-          speed: 0.42 + (idx % 3) * 0.08,
-          offset: (idx * 0.23) % 1,
-          len: 0
-        });
+        return box;
       });
-
-      wiresSvg.setAttribute('viewBox', `0 0 ${br.width.toFixed(1)} ${br.height.toFixed(1)}`);
-      wiresSvg.replaceChildren(frag);
-      for (const w of wireItems) {
-        try { w.len = w.path.getTotalLength(); } catch (e) { w.len = 0; }
-      }
-      applyWireFocus();
-      startOrbs();
+      subgridEl.replaceChildren(...cards);
     }
 
-    function applyWireFocus() {
-      for (const w of wireItems) {
-        const connected = w.from === activeIdx || w.to === activeIdx;
-        w.beam.classList.toggle('is-hot', connected);
-        w.beam.classList.toggle('is-dim', hoverFocus && !connected);
-        w.halo.classList.toggle('is-hot', connected);
-        w.halo.classList.toggle('is-dim', hoverFocus && !connected);
-        w.orb.classList.toggle('is-dim', hoverFocus && !connected);
-      }
-    }
+    function setActive(i) {
+      activeIdx = Math.max(0, Math.min(STAGES.length - 1, i));
+      const st = STAGES[activeIdx];
+      steps.forEach((b, k) => {
+        b.classList.toggle('is-active', k === activeIdx);
+        b.setAttribute('aria-pressed', String(k === activeIdx));
+      });
+      arrows.forEach((a, k) => a.classList.toggle('is-lit', k < activeIdx));
 
-    function setActive(i, statusOverride, logOverride) {
-      activeIdx = Math.max(0, Math.min(INFO.length - 1, i));
-      nodes.forEach((n, k) => n.classList.toggle('is-active', k === activeIdx));
-      applyWireFocus();
       if (dinfo) {
-        const [title, tag, bullets] = INFO[activeIdx];
-        dinfo.querySelector('.dinfo__h').textContent = title;
-        dinfo.querySelector('.dinfo__t').textContent = tag;
-        const listEl = dinfo.querySelector('.dinfo__p');
-        if (listEl) {
-          listEl.replaceChildren(...bullets.map(text => {
-            const li = document.createElement('li');
-            li.textContent = text;
-            return li;
-          }));
-        }
-        dinfo.style.setProperty('--dinfo-accent', NODE_ACCENTS[activeIdx]);
+        dinfo.querySelector('.dinfo__h').textContent = st.title;
+        dinfo.querySelector('.dinfo__t').textContent = st.sub;
       }
-      if (openActiveBtn) openActiveBtn.textContent = `Launch ${TITLES[activeIdx]} Room ↗`;
-      if (statusEl) statusEl.textContent = statusOverride || NODE_STATUS[activeIdx];
-      if (logEl) logEl.textContent = logOverride || `[dag] pipeline inspected -> node:${String(activeIdx + 1).padStart(2, '0')}\n${LOG_LINES[activeIdx]}`;
+      if (ladderEl) {
+        ladderEl.replaceChildren(...st.ladder.map((stepText, k) => {
+          const li = document.createElement('li');
+          const num = document.createElement('span'); num.textContent = String(k + 1).padStart(2, '0');
+          const txt = document.createElement('strong'); txt.textContent = stepText;
+          li.append(num, txt);
+          return li;
+        }));
+      }
+      if (kpisEl) {
+        kpisEl.replaceChildren(...st.kpis.map(([val, lbl], k) => {
+          const cell = document.createElement('div'); cell.className = 'wb__kpi' + (k === 0 ? ' is-hi' : '');
+          const s = document.createElement('strong'); s.className = 'wb__kv'; s.textContent = val;
+          const sp = document.createElement('span'); sp.className = 'wb__kl'; sp.textContent = lbl;
+          cell.append(s, sp);
+          return cell;
+        }));
+      }
+      if (openActiveBtn) openActiveBtn.textContent = `Open Interactive Room →`;
+      renderPlot(st);
+      renderSubgrid(st);
     }
 
-    setActive(0, 'DAG READY · 5 NODES · 6 EDGES', `[dag] initialized 5-node AI/ML workflow\n${LOG_LINES[0]}`);
-    requestAnimationFrame(drawWires);
-    document.fonts?.ready.then(drawWires);
-    if ('ResizeObserver' in window && board) new ResizeObserver(drawWires).observe(board);
-    addEventListener('resize', drawWires, { passive: true });
+    setActive(activeIdx);
     new MutationObserver(() => {
       frames.forEach(f => { try { f?.contentWindow?.postMessage({ wall: 'mode', mode: getMode(), theme: getMode() }, SAME_ORIGIN); } catch (e) {} });
     }).observe(root, { attributes: true, attributeFilter: ['data-mode'] });
 
-    nodes.forEach((n, i) => {
-      const btn = cards[i];
-      if (!btn) return;
-      btn.addEventListener('pointerenter', () => { hoverFocus = true; warm(i); setActive(i); });
-      btn.addEventListener('pointerleave', () => { hoverFocus = false; applyWireFocus(); });
-      btn.addEventListener('focus', () => { hoverFocus = true; warm(i); setActive(i); });
-      btn.addEventListener('blur', () => { hoverFocus = false; applyWireFocus(); });
-      btn.addEventListener('click', () => enter(i));
+    steps.forEach((btn, i) => {
+      btn.addEventListener('pointerenter', () => warm(i));
+      btn.addEventListener('click', () => { warm(i); setActive(i); });
+      btn.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const next = (i + (e.key === 'ArrowRight' ? 1 : -1) + steps.length) % steps.length;
+          steps[next].focus();
+          warm(next);
+          setActive(next);
+        }
+      });
     });
     openActiveBtn?.addEventListener('click', () => enter(activeIdx));
 
     let runTimer = 0;
     runBtn?.addEventListener('click', () => {
       clearTimeout(runTimer);
-      hoverFocus = false;
-      nodes.forEach(n => n.classList.remove('is-done'));
+      steps.forEach(s => s.classList.remove('is-done'));
       runBtn.classList.add('running');
-      runBtn.textContent = 'Running DAG...';
-      const trace = ['[dag] starting orchestrated pipeline pass...'];
+      runBtn.textContent = 'Tracing 01 → 05...';
       let stepIdx = 0;
       const tick = () => {
-        if (stepIdx > 0) nodes[stepIdx - 1]?.classList.add('is-done');
-        if (stepIdx < nodes.length) {
-          trace.push(LOG_LINES[stepIdx]);
-          setActive(stepIdx, NODE_STATUS[stepIdx], trace.join('\n'));
+        if (stepIdx > 0) steps[stepIdx - 1]?.classList.add('is-done');
+        if (stepIdx < steps.length) {
+          setActive(stepIdx);
           warm(stepIdx);
-          if (logEl) logEl.scrollTop = logEl.scrollHeight;
           stepIdx += 1;
           runTimer = setTimeout(tick, reduced ? 40 : 480);
         } else {
-          trace.push('[dag] ✓ 5/5 stages · 6/6 connections verified');
-          if (logEl) { logEl.textContent = trace.join('\n'); logEl.scrollTop = logEl.scrollHeight; }
-          if (statusEl) statusEl.textContent = 'EXECUTION COMPLETE · ALL 5 NODES VERIFIED ✓';
+          steps[steps.length - 1]?.classList.add('is-done');
           runBtn.classList.remove('running');
-          runBtn.textContent = '▶ Run Again';
+          runBtn.textContent = '✓ Trace Complete · Replay';
         }
       };
       tick();
@@ -1380,13 +1408,11 @@
       busy = true;
       setActive(i);
       warm(i);
-      nodes[i]?.classList.add('is-launching');
       if (MOB.matches) {
-        setTimeout(() => { location.href = ROUTES[i]; }, 95);
+        setTimeout(() => { location.href = ROUTES[i]; }, 80);
         return;
       }
       setTimeout(() => {
-        nodes[i]?.classList.remove('is-launching');
         pick(i);
         if (frameReady) {
           wallv.classList.add('on');
@@ -1405,7 +1431,7 @@
           veil.hidden = false;
           requestAnimationFrame(() => { location.href = ROUTES[i]; });
         }
-      }, reduced ? 0 : 120);
+      }, reduced ? 0 : 100);
     }
 
     window.openDoor = i => {
@@ -1430,7 +1456,7 @@
         $('#cord')?.classList.remove('away');
         $('.hdr')?.classList.remove('away');
         busy = false;
-        cards[cur]?.focus({ preventScroll: true });
+        steps[cur]?.focus({ preventScroll: true });
         if (afterLeave) { const f = afterLeave; afterLeave = null; setTimeout(f, 40); }
       }, reduced ? 0 : 180);
     }
@@ -1458,9 +1484,7 @@
       wallv.classList.remove('on', 'live');
       veil.hidden = true;
       $('#cord')?.classList.remove('away'); $('.hdr')?.classList.remove('away');
-      nodes.forEach(n => n.classList.remove('is-launching'));
       document.title = DOC_TITLE;
-      drawWires();
     });
     addEventListener('keydown', e => { if (e.key === 'Escape' && inWall && modal.hidden && navm.hidden) { if (pushed) { pushed = false; history.back(); } else leaveWall(); } });
 

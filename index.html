@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="rooms/prepaint.js"></script>
-  <link rel="stylesheet" href="style.css?v=2.8">
+  <link rel="stylesheet" href="style.css?v=2.9">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -196,155 +196,71 @@
       </div>
     </section>
 
-    <!-- ============ Live AI & Data Pipeline Studio (LangGraph / n8n Architecture) ============ -->
-    <section aria-labelledby="pipeTitle" class="pipe" id="works">
-      <div aria-hidden="true" class="pipe__grid"></div>
-      <div class="shell pipe__wrap">
-        <header class="pipe__head">
+    <!-- ============ Systems Workbench (Option 2: Monochrome & Brass AI/ML Architecture) ============ -->
+    <section aria-labelledby="wbTitle" class="wb" id="works">
+      <div class="shell wb__wrap">
+        <header class="wb__head">
           <div>
-            <p class="pipe__eyebrow"><i class="pipe__dot" aria-hidden="true"></i><span>LANGGRAPH / N8N ORCHESTRATION · SYSTEM ARCHITECTURE</span></p>
-            <h2 class="pipe__h" id="pipeTitle">End-to-End AI &amp; Data Pipeline</h2>
+            <p class="wb__eyebrow"><i class="wb__sq" aria-hidden="true"></i><span>END-TO-END STACK · LIVE TELEMETRY</span></p>
+            <h2 class="wb__h" id="wbTitle">Systems Workbench</h2>
+            <span class="wb__rule" aria-hidden="true"></span>
           </div>
-          <p class="pipe__lede">Every discipline runs as a live connected stage — execute the DAG or click any node to inspect its full interactive room.</p>
+          <button type="button" class="wb__trace" id="pipeRunBtn">▶ Run Pipeline Trace</button>
         </header>
 
-        <div class="pipe__studio">
-          <div class="pipe__chrome">
-            <div class="pipe__chrome-l">
-              <span class="pipe__leds" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="pipe__uri">devpatel://ai-ml-dag/prod</span>
-            </div>
-            <div class="pipe__controls">
-              <span class="pipe__status" id="pipeStatus" aria-live="polite">DAG READY · 5 NODES · 6 EDGES</span>
-              <button type="button" class="pipe__run" id="pipeRunBtn">▶ Execute Pipeline</button>
-            </div>
-          </div>
+        <nav class="wb__stepper" id="wbStepper" aria-label="Pipeline stages">
+          <button type="button" class="wb-step" data-node="0" aria-pressed="false">
+            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[01 BI]</span>
+            <span class="wb-step__tag">STAR SCHEMA</span>
+          </button>
+          <span class="wb-arrow" aria-hidden="true"></span>
+          <button type="button" class="wb-step" data-node="1" aria-pressed="false">
+            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[02 SQL]</span>
+            <span class="wb-step__tag">3NF &amp; 500K EDA</span>
+          </button>
+          <span class="wb-arrow" aria-hidden="true"></span>
+          <button type="button" class="wb-step is-active" data-node="2" aria-pressed="true">
+            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[03 ML]</span>
+            <span class="wb-step__tag">MODEL TRAINING</span>
+          </button>
+          <span class="wb-arrow" aria-hidden="true"></span>
+          <button type="button" class="wb-step" data-node="3" aria-pressed="false">
+            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[04 RAG]</span>
+            <span class="wb-step__tag">LANGGRAPH + GROQ</span>
+          </button>
+          <span class="wb-arrow" aria-hidden="true"></span>
+          <button type="button" class="wb-step" data-node="4" aria-pressed="false">
+            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[05 CLI]</span>
+            <span class="wb-step__tag">LAB &amp; RESUMES</span>
+          </button>
+        </nav>
 
-          <div class="pipe__stages" aria-hidden="true">
-            <span>Stage 01 · Ingest &amp; Warehouse</span>
-            <span>Stage 02 · ML &amp; GenAI Core</span>
-            <span>Stage 03 · Deployment Hub</span>
-          </div>
+        <div class="wb__panel" id="dinfo" aria-live="polite">
+          <div class="wb__left">
+            <p class="wb__kicker">ARCHITECTURE PIPELINE</p>
+            <h3 class="dinfo__h wb__stage-title">Machine Learning</h3>
+            <p class="dinfo__t wb__stage-sub">22-Class Crop Classification</p>
 
-          <div class="pipe__board" id="pipeBoard">
-            <svg class="pipe__wires" id="pipeWires" aria-hidden="true"></svg>
-
-            <ol class="pipe__nodes" id="pipeNodes">
-              <li class="pnode is-active" data-node="0" style="--glow:245,158,11;--node-accent:#fbbf24">
-                <button type="button" aria-label="Open Node 01 Power BI room" class="pnode__card">
-                  <span class="pnode__top">
-                    <span class="pnode__id">NODE 01 · BI INGEST</span>
-                    <span class="pnode__lat">12ms</span>
-                  </span>
-                  <strong class="pnode__title">Power BI</strong>
-                  <span class="pnode__sub">Star Schema · Fixed YoY DAX</span>
-                  <span class="pnode__viz pnode__viz--bi" aria-hidden="true">
-                    <svg viewBox="0 0 180 42" fill="none">
-                      <rect x="6" y="24" width="16" height="14" rx="2" fill="#f59e0b" fill-opacity=".32" stroke="#fbbf24" stroke-width="1"/>
-                      <rect x="30" y="18" width="16" height="20" rx="2" fill="#f59e0b" fill-opacity=".45" stroke="#fbbf24" stroke-width="1"/>
-                      <rect x="54" y="12" width="16" height="26" rx="2" fill="#f59e0b" fill-opacity=".6" stroke="#fbbf24" stroke-width="1"/>
-                      <rect x="78" y="6" width="16" height="32" rx="2" fill="#f59e0b" fill-opacity=".85" stroke="#fde68a" stroke-width="1"/>
-                      <path d="M14 21 38 15 62 10 86 4" stroke="#fde68a" stroke-width="1.6" stroke-linecap="round"/>
-                      <text x="106" y="18" fill="#fde68a" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700">10,420+</text>
-                      <text x="106" y="31" fill="#a1a1aa" font-size="8.5" font-family="JetBrains Mono, monospace">SALES ROWS</text>
-                    </svg>
-                  </span>
-                  <span class="pnode__foot"><span class="pnode__io">out → curated_kpis</span><span class="pnode__go">Room ↗</span></span>
-                </button>
-              </li>
-
-              <li class="pnode" data-node="1" style="--glow:56,189,248;--node-accent:#38bdf8">
-                <button type="button" aria-label="Open Node 02 SQL Systems room" class="pnode__card">
-                  <span class="pnode__top">
-                    <span class="pnode__id">NODE 02 · STORE &amp; EDA</span>
-                    <span class="pnode__lat">28ms</span>
-                  </span>
-                  <strong class="pnode__title">SQL Systems</strong>
-                  <span class="pnode__sub">MySQL 3NF · 500K+ Prodigy Audit</span>
-                  <span class="pnode__viz pnode__viz--sql" aria-hidden="true">
-                    <span class="viz-row"><b>Orders 3NF</b><i>PK/FK · CTEs</i></span>
-                    <span class="viz-row"><b>Prodigy EDA</b><i>500,000+ clean</i></span>
-                  </span>
-                  <span class="pnode__foot"><span class="pnode__io">out → clean_features</span><span class="pnode__go">Room ↗</span></span>
-                </button>
-              </li>
-
-              <li class="pnode" data-node="2" style="--glow:52,211,153;--node-accent:#34d399">
-                <button type="button" aria-label="Open Node 03 ML Models room" class="pnode__card">
-                  <span class="pnode__top">
-                    <span class="pnode__id">NODE 03 · INFERENCE</span>
-                    <span class="pnode__lat">0.4ms</span>
-                  </span>
-                  <strong class="pnode__title">ML Models</strong>
-                  <span class="pnode__sub">22-Class Crop Classifier · Scaler</span>
-                  <span class="pnode__viz pnode__viz--ml" aria-hidden="true">
-                    <svg viewBox="0 0 180 42" fill="none">
-                      <path d="M6 36 C 34 36, 46 8, 66 8 C 86 8, 98 36, 126 36" stroke="#34d399" stroke-width="2" fill="#34d399" fill-opacity=".14"/>
-                      <line x1="66" y1="8" x2="66" y2="36" stroke="#6ee7b7" stroke-dasharray="3 2" stroke-width="1.2"/>
-                      <circle cx="66" cy="8" r="3" fill="#a7f3d0"/>
-                      <text x="132" y="18" fill="#6ee7b7" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700">Gaussian</text>
-                      <text x="132" y="31" fill="#a1a1aa" font-size="8.5" font-family="JetBrains Mono, monospace">22 CROPS</text>
-                    </svg>
-                  </span>
-                  <span class="pnode__foot"><span class="pnode__io">out → crop_probs</span><span class="pnode__go">Room ↗</span></span>
-                </button>
-              </li>
-
-              <li class="pnode" data-node="3" style="--glow:192,132,252;--node-accent:#c084fc">
-                <button type="button" aria-label="Open Node 04 GenAI &amp; RAG room" class="pnode__card">
-                  <span class="pnode__top">
-                    <span class="pnode__id">NODE 04 · AGENT GRAPH</span>
-                    <span class="pnode__lat">410ms</span>
-                  </span>
-                  <strong class="pnode__title">GenAI &amp; RAG</strong>
-                  <span class="pnode__sub">Multi-PDF Vector · Groq + Serper</span>
-                  <span class="pnode__viz pnode__viz--rag" aria-hidden="true">
-                    <span class="viz-chain"><i>PDF</i><b>→</b><i>Vec k=4</i><b>→</b><i>Groq LLM</i></span>
-                  </span>
-                  <span class="pnode__foot"><span class="pnode__io">out → cited_answer</span><span class="pnode__go">Room ↗</span></span>
-                </button>
-              </li>
-
-              <li class="pnode pnode--hub" data-node="4" style="--glow:74,222,128;--node-accent:#4ade80">
-                <button type="button" aria-label="Open Node 05 Lab &amp; CLI room" class="pnode__card">
-                  <span class="pnode__top">
-                    <span class="pnode__id">NODE 05 · SERVING HUB</span>
-                    <span class="pnode__lat">READY</span>
-                  </span>
-                  <strong class="pnode__title">Lab &amp; CLI</strong>
-                  <span class="pnode__sub">35+ GitHub Repos · Certs · 3 Resumes</span>
-                  <span class="pnode__viz pnode__viz--cli" aria-hidden="true">
-                    <code>$ dp-cli --audit-stack</code>
-                    <code>✓ 35 repos · 8 certs verified</code>
-                    <code>✓ AI/ML · DS · Analyst PDFs <em class="blink">_</em></code>
-                  </span>
-                  <span class="pnode__foot"><span class="pnode__io">state → hire_ready</span><span class="pnode__go">Launch CLI ↗</span></span>
-                </button>
-              </li>
+            <ol class="wb__ladder" id="wbLadder">
+              <li><span>01</span><strong>Soil &amp; Climate Inputs</strong></li>
+              <li><span>02</span><strong>Fold-Isolated MinMaxScaler</strong></li>
+              <li><span>03</span><strong>Gaussian NB · KNN · LogReg</strong></li>
+              <li><span>04</span><strong>Streamlit Pickle Serving</strong></li>
             </ol>
+
+            <div class="wb__kpis" id="wbKpis">
+              <div class="wb__kpi is-hi"><strong class="wb__kv">2,200</strong><span class="wb__kl">BALANCED ROWS</span></div>
+              <div class="wb__kpi"><strong class="wb__kv">22 Classes</strong><span class="wb__kl">TARGET ENTITIES</span></div>
+              <div class="wb__kpi"><strong class="wb__kv">0.4ms</strong><span class="wb__kl">INFERENCE LATENCY</span></div>
+            </div>
+
+            <button type="button" class="wb__cta" id="pipeOpenActive">Open Interactive Room →</button>
           </div>
 
-          <div aria-live="polite" class="dinfo pipe__dock" id="dinfo">
-            <div class="pipe__dock-main">
-              <div class="pipe__dock-head">
-                <div>
-                  <h3 class="dinfo__h">Power BI &amp; BI</h3>
-                  <p class="dinfo__t">Star Schema · 10,000+ Sales Rows</p>
-                </div>
-                <button type="button" class="pnode-dock__cta" id="pipeOpenActive">Launch Power BI Room ↗</button>
-              </div>
-              <ul class="dinfo__p">
-                <li>10,000+ sample sales rows</li>
-                <li>Star-schema tables &amp; DAX</li>
-                <li>Fixed YoY SAMEPERIODLASTYEAR</li>
-                <li>Retention &amp; margin metrics</li>
-                <li>Interactive region slicer</li>
-              </ul>
-            </div>
-            <div class="pipe__console" aria-hidden="true">
-              <div class="pipe__console-bar">EXECUTION TRACE LOG</div>
-              <pre class="pipe__console-out" id="pipeLog">[dag] initialized 5-node AI/ML workflow
-[node:01] Power BI star schema active · 10,420+ rows</pre>
+          <div class="wb__right">
+            <div class="wb__screen">
+              <div class="wb__plot" id="wbPlot"></div>
+              <div class="wb__subgrid" id="wbSubgrid"></div>
             </div>
           </div>
         </div>
@@ -915,7 +831,7 @@
     </div>
   </div>
 
-  <script src="main.js?v=2.8"></script>
+  <script src="main.js?v=2.9"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
