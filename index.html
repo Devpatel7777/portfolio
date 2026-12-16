@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#1A1818">
-  <meta name="description" content="Dev Patel — AI/ML & Data Engineer. Power BI dashboards, MySQL 3NF & 500K-sample Python EDA, Scikit-learn 22-class classification (99.5% holdout), and Multi-PDF RAG systems.">
+  <meta name="description" content="Dev Patel — AI/ML & Data Engineer. Credit Card Fraud Detection FastAPI service (PR-AUC 0.9581, pytest CI, Docker), Power BI dashboards, MySQL 3NF & 500K-sample EDA, and Multi-PDF RAG systems.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://dev-7-patel-portfolio.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dev-7-patel-portfolio.vercel.app/">
   <meta property="og:title" content="Dev Patel — Data Analyst, Data Scientist &amp; AI/ML Engineer">
-  <meta property="og:description" content="Interactive portfolio &amp; live AI/ML systems by Dev Patel. Power BI Star Schemas, MySQL/Pandas pipelines (500K sample + 4 datasets), 22-class Crop ML, and Multi-PDF RAG.">
+  <meta property="og:description" content="Interactive portfolio &amp; live AI/ML systems by Dev Patel. Credit Card Fraud FastAPI MLOps, Power BI Star Schemas, MySQL/Pandas pipelines, and Multi-PDF RAG.">
   <meta property="og:image" content="https://dev-7-patel-portfolio.vercel.app/assets/og-banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -31,7 +31,7 @@
       "https://github.com/Devpatel7777",
       "https://linkedin.com/in/dev-patel-0a1291216"
     ],
-    "knowsAbout": ["Generative AI", "RAG", "LangGraph", "Machine Learning", "Scikit-learn", "Power BI", "DAX", "MySQL", "Python"]
+    "knowsAbout": ["Generative AI", "RAG", "LangGraph", "FastAPI", "MLOps", "Machine Learning", "Scikit-learn", "Power BI", "DAX", "MySQL", "Python"]
   }
   </script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -114,7 +114,7 @@
         <div class="hero__left">
           <p class="eyebrow rv" id="heroEye" style="--d:180ms">Open to Full-Time Data &amp; ML Roles</p>
           <h1 class="h1">
-            <span class="sr-only">Hi, I'm Dev. I am an AI / ML and Data Engineer building Power BI dashboards, MySQL analytical systems, Scikit-learn models, and Multi-PDF RAG pipelines.</span>
+            <span class="sr-only">Hi, I'm Dev. I am an AI / ML and Data Engineer building Fraud Detection FastAPI MLOps services, Multi-PDF RAG pipelines, Power BI dashboards, and MySQL analytical systems.</span>
             <span aria-hidden="true">
               <span class="line"><span style="--d:240ms">Hi, I'm Dev.</span></span>
               <span class="line"><span class="soft" id="calPrefix" style="--d:350ms">I am an</span></span>
@@ -164,9 +164,9 @@
           </div>
           <div class="hero__top3 rv" style="--d:740ms" aria-label="Featured projects">
             <span class="hero__top3-lbl">Top Work:</span>
+            <button type="button" class="hero__proj" data-door="2">Fraud Detection API</button>
             <button type="button" class="hero__proj" data-door="3">Multi-PDF RAG Agent</button>
             <button type="button" class="hero__proj" data-door="0">Power BI Star Schema</button>
-            <button type="button" class="hero__proj" data-door="1">Prodigy 5-Set EDA</button>
           </div>
         </div>
       </div>
@@ -225,20 +225,20 @@
         <div class="wb__panel" id="dinfo" aria-live="polite">
           <div class="wb__left">
             <p class="wb__kicker">ARCHITECTURE PIPELINE</p>
-            <h3 class="dinfo__h wb__stage-title">Machine Learning</h3>
-            <p class="dinfo__t wb__stage-sub">22-Class Crop Classification</p>
+            <h3 class="dinfo__h wb__stage-title">Machine Learning &amp; MLOps</h3>
+            <p class="dinfo__t wb__stage-sub">Fraud Detection FastAPI · 22-Class Crop ML</p>
 
             <ol class="wb__ladder" id="wbLadder">
-              <li><span>01</span><strong>Soil &amp; Climate Inputs</strong></li>
-              <li><span>02</span><strong>Fold-Isolated MinMaxScaler</strong></li>
-              <li><span>03</span><strong>Gaussian NB · KNN · LogReg</strong></li>
-              <li><span>04</span><strong>Streamlit Pickle Serving</strong></li>
+              <li><span>01</span><strong>6 Plain Transaction Features</strong></li>
+              <li><span>02</span><strong>Leak-Free 60/20/20 Split</strong></li>
+              <li><span>03</span><strong>HistGB (0.9581 PR-AUC) · RF · LR</strong></li>
+              <li><span>04</span><strong>FastAPI · 5 pytest · Docker · CI</strong></li>
             </ol>
 
             <div class="wb__kpis" id="wbKpis">
-              <div class="wb__kpi is-hi"><strong class="wb__kv">2,200</strong><span class="wb__kl">BALANCED ROWS</span></div>
-              <div class="wb__kpi"><strong class="wb__kv">22 Classes</strong><span class="wb__kl">TARGET ENTITIES</span></div>
-              <div class="wb__kpi"><strong class="wb__kv">0.4ms</strong><span class="wb__kl">INFERENCE LATENCY</span></div>
+              <div class="wb__kpi is-hi"><strong class="wb__kv">0.9581</strong><span class="wb__kl">TEST PR-AUC</span></div>
+              <div class="wb__kpi"><strong class="wb__kv">0.0%</strong><span class="wb__kl">FRAUD RISK</span></div>
+              <div class="wb__kpi"><strong class="wb__kv">7.5ms</strong><span class="wb__kl">FASTAPI API</span></div>
             </div>
 
             <button type="button" class="wb__cta" id="pipeOpenActive">Open Interactive Room →</button>
@@ -319,8 +319,8 @@
               <h3 class="ch__t">B.Tech in Computer Science &amp; Engineering</h3>
               <p class="ch__org">Parul University · Vadodara, Gujarat</p>
               <ul class="ch__b">
-                <li>Built capstone ML predictors (22-class Crop Recommendation, Boston Housing regression) and normalized MySQL e-commerce analytics schemas.</li>
-                <li>Focused deeply on DBMS internals, fold-isolated feature scaling, and reproducible Python notebooks.</li>
+                <li>Built end-to-end ML &amp; MLOps pipelines: a Credit Card Fraud Detection FastAPI service (HistGradientBoosting, PR-AUC 0.9581, pytest CI, Docker) and a 22-class Crop Recommendation classifier, plus normalized MySQL schemas.</li>
+                <li>Focused deeply on leakage-free 60/20/20 validation, DBMS internals, and reproducible Python notebooks.</li>
               </ul>
             </li>
             <li class="ch" data-when="2019 — 2022" data-y="2019">
@@ -600,8 +600,8 @@
                 <span class="hc__proof">3NF · 5-Set EDA</span>
               </span>
               <span class="hc__row hc__row--proof">
-                <span class="hc__name">Scikit-learn</span>
-                <span class="hc__proof">22-Class Crop ML</span>
+                <span class="hc__name">Scikit-learn &amp; FastAPI</span>
+                <span class="hc__proof">Fraud API · Crop ML</span>
               </span>
               <span class="hc__row hc__row--proof">
                 <span class="hc__name">LangGraph &amp; RAG</span>
@@ -753,9 +753,9 @@
           <span class="rvault__size">1-Page Resume</span>
         </div>
         <h3 class="rvault__title" id="rvTitle">AI / ML &amp; GenAI Engineer</h3>
-        <p class="rvault__desc" id="rvDesc">Multi-PDF RAG (Gemini + LangGraph Memory, overlap=200), Groq + Serper AI Travel Planner, and 22-class Crop ML pipelines (99.5% holdout).</p>
+        <p class="rvault__desc" id="rvDesc">Credit Card Fraud Detection FastAPI MLOps service (PR-AUC 0.9581, pytest CI, Docker), Multi-PDF RAG (Gemini + LangGraph, overlap=200), Groq + Serper AI Travel Planner, and 22-class Crop ML.</p>
         <div class="rvault__tags" id="rvTags">
-          <span>LangGraph</span><span>Gemini RAG</span><span>Groq</span><span>Scikit-learn</span><span>Python &amp; SQL</span>
+          <span>FastAPI MLOps</span><span>HistGradientBoosting</span><span>LangGraph RAG</span><span>Docker · CI</span><span>Python &amp; SQL</span>
         </div>
         <div class="rvault__acts">
           <a class="rvault__prim" id="rvPreview" href="assets/resumes/Dev_Patel_AI_ML_Resume.pdf" target="_blank" rel="noopener noreferrer">Preview PDF ↗</a>
@@ -801,7 +801,7 @@
           <button type="button" class="cp-chip cp-chip--ats" data-cp-q="ats">🎯 ATS Matcher</button>
           <button type="button" class="cp-chip" data-cp-q="summary"><i>01</i> 30s Brief</button>
           <button type="button" class="cp-chip" data-cp-q="rag"><i>02</i> Multi-PDF RAG</button>
-          <button type="button" class="cp-chip" data-cp-q="ml"><i>03</i> 99.5% Crop ML</button>
+          <button type="button" class="cp-chip" data-cp-q="ml"><i>03</i> Fraud MLOps API</button>
           <button type="button" class="cp-chip" data-cp-q="eda"><i>04</i> Prodigy EDA</button>
           <button type="button" class="cp-chip" data-cp-q="hiring"><i>05</i> Notice &amp; Hire</button>
           <button type="button" class="cp-chip cp-chip--qna" data-cp-q="qna"><i>06</i> Interview Q&amp;A</button>
@@ -817,7 +817,7 @@
     </div>
   </div>
 
-  <script src="main.js?v=3.5"></script>
+  <script src="main.js?v=3.6"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

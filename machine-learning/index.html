@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dev Patel — Predictive Machine Learning</title>
-  <meta name="description" content="22-class Crop Recommendation classifier using MinMaxScaler, Gaussian Naive Bayes, KNN & Logistic Regression with stratified validation by Dev Patel." />
+  <title>Dev Patel — Predictive Machine Learning &amp; Fraud MLOps</title>
+  <meta name="description" content="Credit Card Fraud Detection FastAPI service (HistGradientBoosting, 0.9581 PR-AUC, pytest CI, Docker) and 22-class Crop Recommendation classifier by Dev Patel." />
   <link rel="canonical" href="https://dev-7-patel-portfolio.vercel.app/machine-learning/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dev-7-patel-portfolio.vercel.app/machine-learning/" />
-  <meta property="og:title" content="Dev Patel — Predictive Machine Learning" />
-  <meta property="og:description" content="22-class Crop Recommendation ML pipeline using MinMaxScaler and Scikit-learn deployed in Streamlit by Dev Patel." />
+  <meta property="og:title" content="Dev Patel — Predictive Machine Learning &amp; Fraud MLOps" />
+  <meta property="og:description" content="Credit Card Fraud Detection FastAPI API (0.9581 PR-AUC, pytest CI, Docker) and 22-class Crop Recommendation ML pipeline by Dev Patel." />
   <meta property="og:image" content="https://dev-7-patel-portfolio.vercel.app/assets/og-banner.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Dev Patel — Predictive Machine Learning" />
@@ -34,15 +34,15 @@
       <a class="rn__pill on" href="../machine-learning/" data-door="2">ML Models</a>
       <a class="rn__pill" href="../genai-agents/" data-door="3">GenAI &amp; RAG</a>
     </nav>
-    <a class="rbtn" href="https://github.com/Devpatel7777/ML-Crop-Recommendation" target="_blank" rel="noopener noreferrer">Crop ML Repo ↗</a>
+    <a class="rbtn" href="https://github.com/Devpatel7777/fraud-detection-mlops" target="_blank" rel="noopener noreferrer">Fraud MLOps Repo ↗</a>
   </header>
 
   <main class="wrap">
     <section class="intro">
-      <p class="eyebrow">Door 03 · Supervised ML &amp; Feature Engineering</p>
-      <h1>Benchmarking classifiers on soil chemistry and climate features.</h1>
+      <p class="eyebrow">Door 03 · Production ML &amp; MLOps</p>
+      <h1>Real-time fraud risk scoring &amp; supervised ML pipelines.</h1>
       <p>
-        Evaluated Logistic Regression, Gaussian Naive Bayes, and K-Nearest Neighbors with MinMaxScaler inside leakage-safe Scikit-learn validation splits.
+        Built an end-to-end Credit Card Fraud Detection FastAPI service (HistGradientBoosting, leak-free 60/20/20 split, pytest CI, Docker) alongside a 22-class Crop Recommendation pipeline.
       </p>
       <div class="intro__acts">
         <button type="button" class="rbtn" data-arch="ml">Architecture &amp; Metrics ↗</button>
@@ -52,7 +52,57 @@
     <section class="stack">
       <article class="card on">
         <div class="card__body">
-          <span class="card__kicker">01 / Interactive Sample Simulator · 22 Crop Classes</span>
+          <span class="card__kicker">01 / Flagship MLOps Service · FastAPI + Docker</span>
+          <h2>Credit Card Fraud Detection API</h2>
+          <p class="card__desc">
+            <strong>Problem → Approach → Result:</strong> Score card payments in milliseconds using 6 readable inputs (<code>amount</code>, <code>category</code>, <code>hour</code>, <code>distance_km</code>, <code>city_pop</code>, <code>gender</code>) instead of opaque PCA vectors. Trained on a 15K Kaggle/Sparkov benchmark sample (60/20/20 split): selected <code>HistGradientBoosting</code> (0.9581 Test PR-AUC, 0.9930 ROC-AUC, 89.5% recall) behind FastAPI, strict Pydantic schemas, 5 pytest checks, GitHub Actions CI, and Docker.
+          </p>
+          <div class="tags">
+            <span class="tag">HistGradientBoosting</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">60/20/20 Split</span>
+            <span class="tag">pytest · CI</span>
+            <span class="tag">Docker</span>
+          </div>
+          <div class="card__actions">
+            <a class="rbtn" href="https://github.com/Devpatel7777/fraud-detection-mlops" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+            <a class="rbtn rbtn--ghost" href="../assets/resumes/Dev_Patel_AI_ML_Resume.pdf" target="_blank" rel="noopener noreferrer">AI / ML Resume</a>
+          </div>
+        </div>
+
+        <div class="mon">
+          <div class="mon__bezel">
+            <div class="mon__bar">
+              <div class="mon__dots"><i></i><i></i><i></i></div>
+              <span class="mon__path">api://fraud-detection-mlops · POST /predict</span>
+            </div>
+            <div class="mon__screen">
+              <div class="w-tabs" id="fraudPresets" aria-label="Sample card transactions">
+                <button type="button" class="w-tab on" data-fp="normal">Afternoon Entertainment</button>
+                <button type="button" class="w-tab" data-fp="review">Late-Night Dining</button>
+                <button type="button" class="w-tab" data-fp="attack">Late-Night Shopping</button>
+              </div>
+              <div class="w-kpis">
+                <div class="w-kpi"><span>Decision Tier</span><strong id="frDecision">APPROVE</strong></div>
+                <div class="w-kpi"><span>Fraud Risk</span><strong id="frRisk">0.0%</strong></div>
+                <div class="w-kpi"><span>Test PR-AUC</span><strong>0.9581</strong></div>
+              </div>
+              <pre class="w-pre w-pre--wrap" id="frSummary">$39.20 · entertainment · 14:00 · 21.7 km from home
+Signals: Routine amount, daytime hour, and distance pattern</pre>
+              <div class="w-tabs" id="fraudModelTabs" aria-label="Compare fraud classifiers" style="margin-top:10px;">
+                <button type="button" class="w-tab on" data-fm="hgb">HistGB (Selected)</button>
+                <button type="button" class="w-tab" data-fm="rf">RandomForest</button>
+                <button type="button" class="w-tab" data-fm="lr">LogisticRegression</button>
+              </div>
+              <pre class="w-pre w-pre--wrap" id="frModelOut">Val PR-AUC: 0.9569 (Selected) · Test PR-AUC: 0.9581 · ROC-AUC: 0.9930 · Recall: 89.5% (179/200 frauds, 18 FP)</pre>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card on">
+        <div class="card__body">
+          <span class="card__kicker">02 / Supervised ML Simulator · 22 Crop Classes</span>
           <h2>Crop Recommendation System</h2>
           <p class="card__desc">
             <strong>Problem → Approach → Result:</strong> Help agronomists match 7 soil/climate features (N, P, K, Temperature, Humidity, pH, Rainfall) to 22 crops. Built a Scikit-learn pipeline (<code>MinMaxScaler</code> + selected Pickle classifier) deployed in Streamlit. Note: this browser widget runs a lightweight sample estimator; full notebook &amp; Pickle model live on GitHub.
@@ -125,10 +175,10 @@
 
       <article class="card flip">
         <div class="card__body">
-          <span class="card__kicker">02 / Validation &amp; Feature Signals</span>
-          <h2>Model Selection &amp; Holdout Verification</h2>
+          <span class="card__kicker">03 / Crop Validation &amp; Feature Signals</span>
+          <h2>Model Selection &amp; 5-Fold Cross-Validation</h2>
           <p class="card__desc">
-            On the balanced 2,200-row Crop Recommendation dataset (7 numerical features, 80/20 train-test split, MinMaxScaler fit strictly on training fold), Gaussian Naive Bayes achieved 99.5% holdout accuracy (vs KNN 97.0% and Logistic Regression 91.8%) with sub-millisecond inference.
+            On the balanced 2,200-row Crop Recommendation dataset (7 numerical features, 80/20 train-test split, MinMaxScaler fit inside a Scikit-learn Pipeline), Gaussian Naive Bayes achieved 99.5% holdout accuracy and 99.5% 5-Fold Stratified CV (vs KNN 97.8% CV and Logistic Regression 94.1% CV).
           </p>
           <div class="tags">
             <span class="tag">Gaussian NB</span>
@@ -167,7 +217,7 @@
     </section>
   </main>
 
-  <script src="../rooms/room.js?v=3.2"></script>
+  <script src="../rooms/room.js?v=3.3"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

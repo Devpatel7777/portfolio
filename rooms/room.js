@@ -97,19 +97,19 @@
       ]
     },
     ml: {
-      eyebrow: 'DOOR 03 · SUPERVISED ML PIPELINE',
-      title: '22-Class Crop Classifier & Holdout Eval',
+      eyebrow: 'DOOR 03 · FRAUD MLOPS & SUPERVISED ML',
+      title: 'Credit Card Fraud Detection API & Crop ML',
       steps: [
-        ['01 / Soil Inputs', 'N, P, K, Temp, Humidity, pH, Rain'],
-        ['02 / Preprocess', 'MinMaxScaler (Train Fold Only)'],
-        ['03 / 80/20 Split', 'NB 99.5% · KNN 97.0% · LR 91.8%'],
-        ['04 / Serving', 'Streamlit 22-Class Pickle UI']
+        ['01 / Plain Inputs', '6 Fields (Amount, Category, Hour, Dist, Pop, Gender)'],
+        ['02 / 60/20/20 Split', 'ColumnTransformer Fit on Train Split Only'],
+        ['03 / Model Selection', 'HistGB Val PR-AUC 0.9569 (Test 0.9581, Recall 89.5%)'],
+        ['04 / Production Serve', 'FastAPI (/predict, /batch-score), 5 pytest, CI & Docker']
       ],
       metrics: [
-        ['2,200 Rows', 'Balanced Agronomy Data'],
-        ['99.5% NB', '80/20 Holdout Score'],
-        ['KNN 97.0%', 'LogReg 91.8%'],
-        ['0.4 ms', 'Inference Latency']
+        ['0.9581 PR-AUC', '0.9930 ROC-AUC (Test)'],
+        ['179 / 200', 'Frauds Caught (18 FP)'],
+        ['7.5 ms', 'Warm FastAPI Latency'],
+        ['5 / 5 pytest', 'Green GitHub Actions CI']
       ]
     },
     rag: {
@@ -403,7 +403,44 @@
     });
   }
 
-  /* ---------- Room 3: Full 22-Class Crop ML Engine & Benchmark Tabs ---------- */
+  /* ---------- Room 3: Flagship Fraud Detection Preview & Full 22-Class Crop ML ---------- */
+  const fraudPresets = document.getElementById('fraudPresets');
+  if (fraudPresets) {
+    const scenarios = {
+      normal: { decision: 'APPROVE', risk: '0.0%', summary: '$39.20 · entertainment · 14:00 · 21.7 km from home\nSignals: Routine amount, daytime hour, and distance pattern' },
+      review: { decision: 'REVIEW',  risk: '70.0%', summary: '$110.89 · food_dining · 23:00 · 90.6 km from home\nSignals: Late-night hour (23:00), 91 km from home address' },
+      attack: { decision: 'BLOCK',   risk: '92.2%', summary: '$746.76 · shopping_pos · 02:00 · 96.0 km from home\nSignals: High spend ($746.76), 02:00 AM, 96 km, shopping_pos' }
+    };
+    const modelNotes = {
+      hgb: 'Val PR-AUC: 0.9569 (Selected) · Test PR-AUC: 0.9581 · ROC-AUC: 0.9930 · Recall: 89.5% (179/200 frauds, 18 FP)',
+      rf:  'Val PR-AUC: 0.9534 · Test PR-AUC: 0.9620 · ROC-AUC: 0.9951 · Precision: 94.6% · Recall: 88.0% (176/200, 10 FP)',
+      lr:  'Val PR-AUC: 0.6281 · Test PR-AUC: 0.6047 · ROC-AUC: 0.9238 · Cutoff: 0.71 · Recall: 74.5% (Linear Baseline)'
+    };
+    fraudPresets.addEventListener('click', e => {
+      const b = e.target.closest('[data-fp]');
+      const s = b && scenarios[b.dataset.fp];
+      if (!s) return;
+      fraudPresets.querySelectorAll('.w-tab').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      const dec = document.getElementById('frDecision');
+      const rsk = document.getElementById('frRisk');
+      const sum = document.getElementById('frSummary');
+      if (dec) dec.textContent = s.decision;
+      if (rsk) rsk.textContent = s.risk;
+      if (sum) sum.textContent = s.summary;
+    });
+    const fModels = document.getElementById('fraudModelTabs');
+    fModels?.addEventListener('click', e => {
+      const b = e.target.closest('[data-fm]');
+      const txt = b && modelNotes[b.dataset.fm];
+      if (!txt) return;
+      fModels.querySelectorAll('.w-tab').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      const out = document.getElementById('frModelOut');
+      if (out) out.textContent = txt;
+    });
+  }
+
   if (document.getElementById('sN')) {
     const crops = [
       { name: 'Rice',        n: 80,  p: 48,  k: 40,  t: 23.7, h: 82, ph: 6.4, r: 236 },

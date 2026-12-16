@@ -149,16 +149,16 @@
     aiml: {
       idx: 'TRACK 01 · 1-PAGE PDF',
       title: 'AI / ML & GenAI Engineer',
-      desc: 'Multi-PDF RAG (Gemini + LangGraph Memory, overlap=200), Groq + Serper AI Travel Planner, and 22-class Crop ML pipelines (99.5% holdout).',
-      tags: ['LangGraph RAG', 'Gemini + Groq', 'Serper Agent', 'Scikit-learn', 'Python & SQL'],
+      desc: 'Credit Card Fraud Detection FastAPI MLOps (PR-AUC 0.9581, pytest CI, Docker), Multi-PDF RAG (Gemini + LangGraph, overlap=200), Groq + Serper AI Travel Planner, and 22-class Crop ML.',
+      tags: ['FastAPI MLOps', 'HistGradientBoosting', 'LangGraph RAG', 'Docker · CI', 'Python & SQL'],
       url: 'assets/resumes/Dev_Patel_AI_ML_Resume.pdf',
       file: 'Dev_Patel_AI_ML_Resume.pdf'
     },
     ds: {
       idx: 'TRACK 02 · 1-PAGE PDF',
       title: 'Data Scientist',
-      desc: '500K-row US Accidents sample + 4 Kaggle datasets EDA (~121K rows) at Prodigy InfoTech, plus Scikit-learn Crop ML (99.5% GNB holdout).',
-      tags: ['Scikit-learn', 'Pandas & NumPy', '5-Set EDA', 'Gaussian NB', 'MySQL'],
+      desc: 'Credit Card Fraud Detection (60/20/20 leak-free split, 0.9581 PR-AUC, 89.5% recall), 500K-row US Accidents + 4 Kaggle datasets EDA (~121K rows) at Prodigy InfoTech, plus 22-class Crop ML.',
+      tags: ['Scikit-learn', 'Pandas & NumPy', '60/20/20 Split', '5-Set EDA', 'MySQL'],
       url: 'assets/resumes/Dev_Patel_Data_Scientist_Resume.pdf',
       file: 'Dev_Patel_Data_Scientist_Resume.pdf'
     },
@@ -604,15 +604,18 @@
 
     const brush = { last: null };
     addEventListener('pointermove', e => {
-      if (activeDrag || e.pointerType !== 'mouse') return;
+      if (activeDrag || !W || !H || e.pointerType !== 'mouse') return;
       const p = local(e);
       if (p.x < -20 || p.y < -20 || p.x > W + 20 || p.y > H + 20) { brush.last = null; return; }
       if (brush.last) {
         wake();
         const vx = p.x - brush.last.x, vy = p.y - brush.last.y;
         for (const cr of cords) {
+          if (!cr.pts.length) continue;
           for (let i = 2; i <= cr.N; i++) {
-            const q = cr.pts[i], d = Math.hypot(q.x - p.x, q.y - p.y);
+            const q = cr.pts[i];
+            if (!q) continue;
+            const d = Math.hypot(q.x - p.x, q.y - p.y);
             if (d < 20) { const f = (1 - d / 20) * .42; q.x += vx * f; q.y += vy * f * .55; }
           }
         }
@@ -1046,16 +1049,16 @@
         ]
       },
       {
-        title: 'Machine Learning',
-        sub: '22-Class Crop Classifier · 80/20 Holdout Split',
-        ladder: ['Ingest 7 Soil & Weather Inputs', 'Fit MinMaxScaler (Train Fold)', 'Compare NB · KNN · LogReg', 'Serve Low-Latency Pickle UI'],
-        kpis: [['2,200', 'BALANCED ROWS'], ['99.5% NB', '80/20 HOLDOUT'], ['0.4ms', 'INFERENCE LATENCY']],
-        plotTop: ['GAUSSIAN DECISION BOUNDARY // 22 CROPS', 'HOLDOUT: 99.5% NB · LEAK-FREE SPLIT'],
+        title: 'Machine Learning & MLOps',
+        sub: 'Fraud Detection FastAPI · 22-Class Crop ML',
+        ladder: ['6 Plain Transaction Features', 'Leak-Free 60/20/20 Split', 'HistGB (0.9581 PR-AUC) · RF · LR', 'FastAPI · 5 pytest · Docker · CI'],
+        kpis: [['0.9581', 'TEST PR-AUC'], ['89.5%', 'FRAUD RECALL'], ['7.5ms', 'FASTAPI API']],
+        plotTop: ['FRAUD RISK SCORING // HISTGRADIENTBOOSTING', '60/20/20 SPLIT · 0.9930 ROC-AUC'],
         kind: 'gaussian',
         tiles: [
-          { lbl: '80/20 HOLDOUT', type: 'eq', vals: [32, 46, 58, 84, 92, 62, 48, 76, 95, 70, 54, 42] },
-          { lbl: 'TOP WEIGHTS', type: 'hb', vals: [94, 80, 62] },
-          { lbl: 'CONVERGENCE', type: 'spark', pts: '2,24 24,18 46,15 68,10 90,7 114,4' }
+          { lbl: 'MODEL PR-AUC', type: 'eq', vals: [96, 95, 60, 99, 91, 90, 88, 74, 96, 95, 73, 90] },
+          { lbl: 'FEATURE DRIVERS', type: 'hb', vals: [86, 40, 10] },
+          { lbl: 'THRESHOLD F1', type: 'spark', pts: '2,24 24,19 46,12 68,6 90,8 114,5' }
         ]
       },
       {
@@ -1330,59 +1333,25 @@
         return;
       }
 
-      const centroids = [
-        { name: 'Rice',     n: 80, rain: 225, temp: 24 },
-        { name: 'Cotton',   n: 118, rain: 80,  temp: 25 },
-        { name: 'Apple',    n: 21, rain: 112, temp: 22 },
-        { name: 'Coffee',   n: 101, rain: 158, temp: 25 },
-        { name: 'Maize',    n: 78, rain: 85,  temp: 22 },
-        { name: 'Chickpea', n: 40, rain: 75,  temp: 19 },
-        { name: 'Banana',   n: 100, rain: 105, temp: 27 },
-        { name: 'Grapes',   n: 23, rain: 68,  temp: 24 }
-      ];
-      const state = { n: 80, rain: 225, temp: 24 };
+      const fraudCases = {
+        normal: { summary: '$39.20 · entertainment · 14:00 · 22 km', out: '→ APPROVE (0.0%)', kpi: ['0.0%', 'FRAUD RISK'], bars: [['Amount ($39.20)', 6], ['Daytime (14:00)', 5], ['Distance (22 km)', 15], ['HistGB Safety', 99]] },
+        review: { summary: '$110.89 · food_dining · 23:00 · 91 km', out: '→ HOLD OTP (70.0%)', kpi: ['70.0%', 'FRAUD RISK'], bars: [['Late Night (23:00)', 78], ['Distance (91 km)', 68], ['Amount ($110.89)', 42], ['Review Band', 70]] },
+        attack: { summary: '$746.76 · shopping_pos · 02:00 · 96 km', out: '→ BLOCK (92.2%)', kpi: ['92.2%', 'FRAUD RISK'], bars: [['High Amount ($747)', 94], ['02:00 AM Window', 82], ['Shopping POS', 74], ['Distance (96 km)', 71]] }
+      };
       const readout = document.createElement('div'); readout.className = 'wb-mini-readout';
       const rSpan = document.createElement('span'); const rStrong = document.createElement('strong');
       readout.append(rSpan, rStrong);
       const mlBars = document.createElement('div'); mlBars.className = 'wb-bars';
-      const slidersWrap = document.createElement('div'); slidersWrap.className = 'wb-ml__sliders';
-
-      const predictMl = () => {
-        const ranked = centroids.map(c => {
-          const dist = Math.hypot((state.n - c.n) / 40, (state.rain - c.rain) / 70, (state.temp - c.temp) / 6);
-          return [c.name, Math.max(8, Math.round(99.5 * Math.exp(-dist * 0.55)))];
-        }).sort((a, b) => b[1] - a[1]);
-        const [topCrop, topPct] = ranked[0];
-        rSpan.textContent = `N ${state.n} · Rain ${state.rain}mm · ${state.temp}°C`;
-        rStrong.textContent = `→ ${topCrop} (${topPct}%)`;
-        renderKpis([[topCrop, 'PREDICTED CROP'], [`${topPct}%`, 'GNB MATCH'], ['0.4ms', 'LATENCY']]);
-        renderBars(mlBars, ranked.slice(0, 4));
+      const showFraud = id => {
+        const fc = fraudCases[id] || fraudCases.normal;
+        rSpan.textContent = fc.summary;
+        rStrong.textContent = fc.out;
+        renderKpis([['0.9581', 'TEST PR-AUC'], fc.kpi, ['7.5ms', 'FASTAPI API']]);
+        renderBars(mlBars, fc.bars);
       };
-
-      const makeSlider = (key, lbl, min, max) => {
-        const box = document.createElement('label'); box.className = 'wb-srow';
-        const hd = document.createElement('span'); hd.className = 'wb-srow__t';
-        const nm = document.createElement('span'); nm.textContent = lbl;
-        const vl = document.createElement('b'); vl.textContent = state[key];
-        hd.append(nm, vl);
-        const rng = document.createElement('input');
-        rng.type = 'range'; rng.min = min; rng.max = max; rng.value = state[key];
-        rng.addEventListener('input', () => { state[key] = Number(rng.value); vl.textContent = rng.value; predictMl(); });
-        box.append(hd, rng);
-        return { box, setVal: v => { state[key] = v; rng.value = v; vl.textContent = v; } };
-      };
-      const sN = makeSlider('n', 'N (kg/ha)', 0, 140);
-      const sR = makeSlider('rain', 'Rain (mm)', 20, 280);
-      const sT = makeSlider('temp', 'Temp (°C)', 12, 36);
-      slidersWrap.append(sN.box, sR.box, sT.box);
-
-      const presetVals = { paddy: [80, 225, 24], cotton: [118, 80, 25], apple: [21, 112, 22] };
-      const mlTabs = makeMiniTabs([['paddy', 'Paddy Soil'], ['cotton', 'Cotton Belt'], ['apple', 'Orchard Cool']], id => {
-        const [nv, rv, tv] = presetVals[id];
-        sN.setVal(nv); sR.setVal(rv); sT.setVal(tv); predictMl();
-      });
-      predictMl();
-      plotEl.replaceChildren(top, mlTabs, slidersWrap, readout, mlBars);
+      const mlTabs = makeMiniTabs([['normal', 'Normal · 0%'], ['review', 'OTP · 70%'], ['attack', 'Block · 92%']], showFraud);
+      showFraud('normal');
+      plotEl.replaceChildren(top, mlTabs, readout, mlBars);
     }
 
     function renderSubgrid(st) {
@@ -1975,8 +1944,7 @@
       { id: 0, label: 'Door 01 · Power BI' },
       { id: 1, label: 'Door 02 · SQL Systems' },
       { id: 2, label: 'Door 03 · ML Models' },
-      { id: 3, label: 'Door 04 · GenAI & RAG' },
-      { id: 4, label: 'Door 05 · CLI Lab' }
+      { id: 3, label: 'Door 04 · GenAI & RAG' }
     ];
     const MODAL_ROLES = {
       analyst: 'Data Analyst / BI Role',
@@ -1995,13 +1963,13 @@
         bullets: ['**Grounded RAG (`chunk=1000, overlap=200`):** Retrieves top-4 context chunks from uploaded PDFs via Gemini embeddings', '**Live Tool-Calling:** ChatGroq + GoogleSerperAPIWrapper pairs live search with fast inference']
       },
       {
-        id: 'ml-crop', title: 'Supervised ML · 22-Class Crop Recommendation', door: 2, resume: 'ds',
-        tags: ['ml', 'scikit', 'sklearn', 'gaussian', 'knn', 'classification', 'regression', 'crop', 'boston', 'housing', 'minmax', 'scaler', 'validation', 'holdout', 'feature', 'scientist', 'ds', 'model', 'python'],
-        kpis: [['99.5% GNB', '80/20 Holdout'], ['MinMaxScaler', 'Train Fold Only'], ['KNN 97.0%', 'LogReg 91.8%']],
-        skills: ['Scikit-learn', 'Gaussian NB', 'KNN & LogReg', 'MinMaxScaler'],
+        id: 'ml-crop', title: 'Flagship MLOps · Fraud Detection API & Crop ML', door: 2, resume: 'ds',
+        tags: ['fraud', 'detection', 'mlops', 'fastapi', 'docker', 'ci', 'pytest', 'ml', 'scikit', 'sklearn', 'histgradientboosting', 'gaussian', 'knn', 'classification', 'crop', 'minmax', 'scaler', 'validation', 'pr-auc', 'roc-auc', 'scientist', 'ds', 'model', 'python'],
+        kpis: [['0.9581 PR-AUC', 'Fraud Test Set'], ['89.5% Recall', '179 / 200 Caught'], ['5 pytest · CI', 'FastAPI + Docker']],
+        skills: ['FastAPI + Docker', 'HistGradientBoosting', '60/20/20 Split', 'Crop ML (99.5%)'],
         followups: [['rag', 'Inspect Multi-PDF RAG stack'], ['eda', 'View Prodigy internship EDA']],
-        text: 'Dev builds **leakage-safe Scikit-learn ML pipelines**. On the 2,200-row public Crop Recommendation benchmark (7 soil & climate features, 22 crops, 80/20 split), he isolated `MinMaxScaler` inside the training split and benchmarked Gaussian NB (**99.5%**), KNN (**97.0%**), and Logistic Regression (**91.8%**).',
-        bullets: ['**Fold-Isolated Scaling:** Scaler fits strictly on training split to prevent validation leakage', '**Interpretable Signals:** Rainfall, Humidity, and Soil N-P-K ratios drive classification separation']
+        text: 'Dev’s flagship ML project is a **Credit Card Fraud Detection FastAPI service** (`fraud-detection-mlops`) trained on 15,000 Kaggle/Sparkov benchmark rows using 6 readable inputs and a leak-free 60/20/20 split (`HistGradientBoosting` `0.9581` Test PR-AUC, `0.9930` ROC-AUC, `89.5%` recall, `7.5 ms` warm serving, 5 pytest checks, green CI, Docker) — alongside a **22-class Crop Recommendation** Scikit-learn pipeline (`99.5%` holdout & 5-fold CV).',
+        bullets: ['**Leakage-Free Selection:** Selected `HistGradientBoosting` by Validation PR-AUC (`0.9569`) and 5-Fold CV (`0.9560`), with 3 decision tiers (`APPROVE`, `REVIEW` OTP, `BLOCK`)', '**Crop Recommendation:** 2,200 rows, 7 soil/climate features, `MinMaxScaler` inside Scikit-learn `Pipeline`']
       },
       {
         id: 'eda-prodigy', title: 'Prodigy InfoTech Data Science Internship', door: 1, resume: 'ds',
@@ -2046,10 +2014,10 @@
         userLabel: 'Evaluate Dev for GenAI & AI/ML Engineer',
         intent: 'role_fit: genai_aiml',
         score: 97,
-        text: '🚀 **Strong Fit for GenAI & AI/ML Roles** — Combines Multi-PDF RAG (Gemini embeddings + LangGraph MemorySaver + Groq) and Serper tool-calling agents with 99.5% holdout Scikit-learn pipelines and multi-dataset Python auditing.',
-        bullets: [KB[0].text, '**ML Pipeline Rigor:** 22-class Crop classifier (99.5% GNB holdout) using `MinMaxScaler` fit strictly inside training split'],
-        kpis: KB[0].kpis,
-        skills: ['Gemini Embeddings', 'LangGraph Memory', 'Groq LLM', 'Scikit-learn', 'Python'],
+        text: '🚀 **Strong Fit for GenAI & AI/ML Roles** — Combines an end-to-end **Fraud Detection FastAPI MLOps service** (HistGradientBoosting `0.9581` Test PR-AUC, 5 pytest checks, green CI, Docker) with Multi-PDF RAG (Gemini + LangGraph Memory + Groq) and Serper tool-calling agents.',
+        bullets: [KB[0].text, '**Flagship MLOps:** `fraud-detection-mlops` (60/20/20 split, `0.9930` ROC-AUC, `7.5 ms` serving) + 22-class Crop ML (`99.5%`)'],
+        kpis: [['0.9581 PR-AUC', 'Fraud MLOps API'], ['LangGraph RAG', 'overlap=200'], ['5 pytest · CI', 'Docker Ready']],
+        skills: ['FastAPI & Docker', 'HistGradientBoosting', 'Gemini Embeddings', 'LangGraph Memory', 'Groq LLM'],
         followups: KB[0].followups,
         resumes: ['aiml'],
         door: 3,
@@ -2060,7 +2028,7 @@
         intent: 'role_fit: data_scientist',
         score: 96,
         text: '📊 **Strong Fit for Data Scientist Roles** — Proven at scale auditing a **500K-row US Accidents sample + 4 Kaggle datasets (~121K rows)** during his Prodigy InfoTech internship (*Outstanding Remarks*), paired with Scikit-learn modeling (99.5% holdout) and RAG workflows.',
-        bullets: ['**Supervised ML:** 22-class Crop classifier comparing Gaussian NB (99.5%), KNN (97.0%) & LogReg (91.8%) with `MinMaxScaler`', '**GenAI Edge:** Multi-PDF Vector RAG (`overlap=200`) & LangGraph MemorySaver orchestration'],
+        bullets: ['**Flagship ML & MLOps:** Credit Card Fraud Detection API (`0.9581` Test PR-AUC, `89.5%` recall, 60/20/20 leak-free split, `pytest` + Docker) + 22-class Crop ML (`99.5%`)', '**GenAI Edge:** Multi-PDF Vector RAG (`overlap=200`) & LangGraph MemorySaver orchestration'],
         kpis: KB[2].kpis,
         skills: ['5-Set Python EDA', 'Scikit-learn', 'Pandas & NumPy', 'MySQL', 'Python'],
         followups: KB[2].followups,
@@ -2085,8 +2053,8 @@
         userLabel: null,
         intent: 'executive_brief',
         score: 98,
-        text: '👋 **Dev Patel — Technical Overview:** B.Tech CSE (`Parul ’25`) & Prodigy InfoTech Data Science Intern (*Outstanding Remarks*, 500K-row Accidents sample + 4 datasets). Combines **Power BI + MySQL analytics**, **Scikit-learn pipelines (99.5% holdout)**, and **Multi-PDF RAG (`LangGraph`)** with 0-day immediate availability.',
-        bullets: ['**GenAI & Agents:** Multi-PDF Gemini Vector RAG (`AI Coach`, LangGraph), Smart Study Buddy & Groq + Serper Travel Agent', '**ML & EDA:** Prodigy-InfoTech 5-notebook audit + 22-class Crop classifier (99.5% GNB holdout)', '**BI & SQL:** Power BI Star Schema (4 report views) + normalized MySQL `ecommerce_management` analytics'],
+        text: '👋 **Dev Patel — Technical Overview:** B.Tech CSE (`Parul ’25`) & Prodigy InfoTech Data Science Intern (*Outstanding Remarks*, 500K-row Accidents sample + 4 datasets). Combines an end-to-end **Fraud Detection FastAPI MLOps service** (`0.9581` PR-AUC, pytest CI, Docker), **Multi-PDF RAG (`LangGraph`)**, and **Power BI + MySQL analytics** with 0-day availability.',
+        bullets: ['**Flagship MLOps & ML:** Credit Card Fraud Detection FastAPI API (`0.9581` PR-AUC, 60/20/20 split, Docker) + 22-class Crop ML (`99.5%`)', '**GenAI & Agents:** Multi-PDF Gemini Vector RAG (`AI Coach`, LangGraph), Smart Study Buddy & Groq + Serper Travel Agent', '**BI & SQL:** Power BI Star Schema (4 report views) + normalized MySQL `ecommerce_management` analytics'],
         kpis: [['Immediate', 'Notice Period'], ['5 NB · 500K+4', 'Prodigy Repo'], ['35 Repos', 'Public GitHub']],
         skills: ['GenAI & RAG', 'LangGraph Memory', 'Scikit-learn', 'Power BI / DAX', 'MySQL'],
         followups: [['whyhire', 'Why hire Dev?'], ['rag', 'How is Multi-PDF RAG built?'], ['hiring', 'Notice period & contact']],
@@ -2098,7 +2066,7 @@
         userLabel: 'Why should we hire Dev Patel?',
         intent: 'candidate_value_proposition',
         score: 99,
-        text: '🔥 **3 concrete proofs Dev Patel contributes fast from Day 1:**\n1. **Verified Multi-Dataset EDA:** During his Prodigy InfoTech internship, he cleaned and documented a **500K-row US Accidents sample + 4 datasets (~121K rows)** in 5 GitHub notebooks (*Outstanding Remarks*).\n2. **Sound ML & SQL Basics:** Avoids beginner traps (fitting `MinMaxScaler` on validation data, broken scalar `VAR` DAX expressions, `CASE` tier gaps) and writes clean `RANK()` / `SUM() OVER()` MySQL queries.\n3. **Hands-On GenAI Stack:** Ships Multi-PDF RAG (`chunk=1000, overlap=200`) with Gemini embeddings, LangGraph MemorySaver, Groq & Serper search.',
+        text: '🔥 **3 concrete proofs Dev Patel contributes fast from Day 1:**\n1. **End-to-End MLOps API:** Ships a Fraud Detection FastAPI service (`0.9581` Test PR-AUC, `0.9930` ROC-AUC, 60/20/20 leak-free split, 5 pytest checks, green GitHub Actions CI, Docker).\n2. **Verified Multi-Dataset EDA:** Cleaned and documented a **500K-row US Accidents sample + 4 datasets (~121K rows)** at Prodigy InfoTech (*Outstanding Remarks*).\n3. **Hands-On GenAI + SQL:** Ships Multi-PDF RAG (`chunk=1000, overlap=200`, LangGraph MemorySaver, Groq) and clean `CASE` + `RANK()`/`SUM() OVER()` MySQL analytics.',
         bullets: ['**Zero Notice:** Available immediately in Ahmedabad / remote / relocation across India', '**35 Public Repos:** Every headline project is inspectable directly on GitHub (`Devpatel7777`)'],
         kpis: [['Immediate', '0-Day Notice'], ['500k+ Rows', '5 Notebooks'], ['35 Repos', 'Public Code']],
         skills: ['Immediate Joiner', 'Clean SQL & DAX', 'Leakage-Safe ML', 'LangGraph RAG'],
@@ -2121,7 +2089,7 @@
         chunks: [{ id: 'genai-rag', score: .98 }, { id: 'ml-crop', score: .89 }, { id: 'profile-hiring', score: .84 }]
       },
       'ml': {
-        userLabel: '22-Class Crop Recommendation Pipeline',
+        userLabel: 'Flagship Fraud Detection API & Crop ML Pipelines',
         intent: 'ml_benchmarks',
         score: 96,
         text: KB[1].text,
@@ -2156,7 +2124,7 @@
         skills: KB[5].skills,
         followups: KB[5].followups,
         resumes: ['aiml', 'ds', 'analyst'],
-        door: 4,
+        door: 3,
         chunks: [{ id: 'profile-hiring', score: .97 }, { id: 'eda-prodigy', score: .88 }, { id: 'genai-rag', score: .84 }]
       },
       'qna': {
@@ -2564,7 +2532,7 @@
         return;
       }
       window.speechSynthesis.cancel();
-      const pitchText = "Dev Patel is an AI, ML, and Data Engineer based in Ahmedabad, graduating with B.Tech CSE from Parul University. During his Data Science Internship at Prodigy InfoTech, Dev audited a 500K-row US Accidents sample and four public Kaggle datasets with Outstanding Remarks. His work includes a Multi-PDF Vector RAG suite using Gemini embeddings, LangGraph MemorySaver, and Groq, a 22-class Crop Recommendation Scikit-learn classifier achieving 99.5% holdout accuracy, a Power BI star schema with DAX metrics, and normalized MySQL analytical queries. Dev is available immediately with zero notice period.";
+      const pitchText = "Dev Patel is an AI, ML, and Data Engineer based in Ahmedabad, graduating with B.Tech CSE from Parul University. His flagship project is an end-to-end Credit Card Fraud Detection FastAPI MLOps service trained on a leak-free 60/20/20 split, achieving 0.9581 Test PR-AUC with automated pytest CI and Docker. His work also includes a Multi-PDF Vector RAG suite using Gemini embeddings, LangGraph MemorySaver, and Groq, a 500K-row Data Science internship at Prodigy InfoTech with Outstanding Remarks, a 22-class Crop Recommendation model, Power BI star schemas, and MySQL analytics. Dev is available immediately with zero notice period.";
       const utter = new SpeechSynthesisUtterance(pitchText);
       utter.rate = 1.04;
       utter.pitch = 1.0;
@@ -2630,7 +2598,7 @@
         'DEV PATEL — Data Analyst | Data Scientist | AI/ML Engineer',
         'Education: B.Tech CSE (Parul University, 2022–2025) | Diploma CE (Growmore, 2019–2022)',
         'Experience: Data Science Intern @ Prodigy InfoTech (May–Jun 2026 · 500K US Accidents sample + 4 Kaggle datasets · Outstanding Remarks)',
-        'Highlights: Multi-PDF RAG (Gemini/LangGraph/Groq, chunk 1000/200), 22-Class Crop ML (99.5% GNB holdout), Power BI Star Schema, MySQL Analytics',
+        'Highlights: Credit Card Fraud FastAPI MLOps (HistGB 0.9581 PR-AUC, pytest CI, Docker), Multi-PDF RAG (Gemini/LangGraph/Groq, chunk 1000/200), Crop ML (99.5%), Power BI, MySQL',
         'Credentials: TATA GenAI & Data Vis | Deloitte Analytics | Nasscom thingQbator | TechWar 2026',
         'Availability: Immediate Joiner (Ahmedabad / Relocation Ready / Remote)',
         'Contact: devpatel846211@gmail.com | +91 93289 77322 | github.com/Devpatel7777',
