@@ -39,29 +39,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="rooms/prepaint.js"></script>
-  <link rel="stylesheet" href="style.css?v=3.5">
+  <link rel="stylesheet" href="style.css?v=4.3">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- ============ PageLoader ============ -->
+  <!-- ============ PageLoader (Custom 5-Pill Workbench Intro) ============ -->
   <div aria-hidden="true" class="loader" id="loader">
     <div class="ld__bg"></div>
     <div class="ld__stack">
-      <div class="ld__pill" style="--k:0;--c:#242121;--t:#E8E4E0;--dir:1"><span>Dev Patel</span></div>
-      <div class="ld__pill" style="--k:1;--c:#22354E;--t:#E8E4E0;--dir:-1"><span>Power BI &amp; BI</span></div>
-      <div class="ld__pill" style="--k:2;--c:#4A3142;--t:#E8E4E0;--dir:1"><span>SQL &amp; 5-Set EDA</span></div>
-      <div class="ld__pill" style="--k:3;--c:#65755B;--t:#F3EEEC;--dir:-1"><span>Machine Learning</span></div>
-      <div class="ld__pill" style="--k:4;--c:#9D5328;--t:#F3EEEC;--dir:1"><span>GenAI &amp; RAG</span></div>
+      <div class="ld__pill" style="--k:0;--c:#221F1F;--t:#E8E4E0;--dir:1"><span>Dev Patel</span><small>AI / ML &amp; Data Engineer</small></div>
+      <div class="ld__pill" style="--k:1;--c:#22354E;--t:#E8E4E0;--dir:-1"><span>Power BI &amp; DAX</span><small>4 Star-Schema Views</small></div>
+      <div class="ld__pill" style="--k:2;--c:#4A3142;--t:#E8E4E0;--dir:1"><span>MySQL 3NF &amp; EDA</span><small>500K-Row Benchmark</small></div>
+      <div class="ld__pill" style="--k:3;--c:#3D4A3A;--t:#F3EEEC;--dir:-1"><span>Fraud MLOps API</span><small>0.9581 PR-AUC · CI</small></div>
+      <div class="ld__pill" style="--k:4;--c:#8A4B24;--t:#F3EEEC;--dir:1"><span>GenAI &amp; LangGraph</span><small>Multi-PDF RAG</small></div>
     </div>
     <div class="ld__hud">
       <div class="ld__top">
-        <span><b>Dev Patel</b> · Portfolio</span>
-        <button type="button" class="ld__skip" id="ldSkip">Skip intro ↵</button>
+        <span><b>Dev Patel</b> · Ahmedabad, IN · Immediate Joiner</span>
+        <span class="ld__cue" id="ldCue"><i aria-hidden="true">↑</i> Swipe up</span>
       </div>
       <div class="ld__bot">
         <p class="ld__num">
-          <small>Opening the rooms</small>
+          <small>Loading Systems Workbench · 08 Builds</small>
           <span id="ldCount">000</span>
         </p>
         <div class="ld__bar"><i></i></div>
@@ -75,11 +75,10 @@
       <nav aria-label="Primary">
         <ul class="nav">
           <li><button type="button" aria-current="page" data-go="home"><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">Home</span></button></li>
-          <li><button type="button" data-door="0"><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">Power BI</span></button></li>
-          <li><button type="button" data-door="1"><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">SQL Systems</span></button></li>
-          <li><button type="button" data-door="2"><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">ML Models</span></button></li>
-          <li><button type="button" data-door="3"><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">GenAI &amp; RAG</span></button></li>
+          <li><button type="button" data-go="works"><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">Workbench</span></button></li>
+          <li><button type="button" data-go="projects"><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">Projects</span></button></li>
           <li><button type="button" data-go="about"><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">My story</span></button></li>
+          <li><button type="button" data-go="credentials"><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">Credentials</span></button></li>
           <li><button type="button" data-resume=""><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">Resume</span></button></li>
           <li><button type="button" data-contact=""><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">Contact</span></button></li>
         </ul>
@@ -202,22 +201,22 @@
 
         <nav class="wb__stepper" id="wbStepper" aria-label="Pipeline stages">
           <button type="button" class="wb-step" data-node="0" aria-pressed="false">
-            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[01 BI]<span class="wb-step__hint" aria-hidden="true">OPEN ↗</span></span>
+            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[01 BI]</span>
             <span class="wb-step__tag">STAR SCHEMA</span>
           </button>
           <span class="wb-arrow" aria-hidden="true"></span>
           <button type="button" class="wb-step" data-node="1" aria-pressed="false">
-            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[02 SQL]<span class="wb-step__hint" aria-hidden="true">OPEN ↗</span></span>
+            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[02 SQL]</span>
             <span class="wb-step__tag">3NF &amp; 5-SET EDA</span>
           </button>
           <span class="wb-arrow" aria-hidden="true"></span>
           <button type="button" class="wb-step is-active" data-node="2" aria-pressed="true">
-            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[03 ML]<span class="wb-step__hint" aria-hidden="true">OPEN ↗</span></span>
+            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[03 ML]</span>
             <span class="wb-step__tag">MODEL TRAINING</span>
           </button>
           <span class="wb-arrow" aria-hidden="true"></span>
           <button type="button" class="wb-step" data-node="3" aria-pressed="false">
-            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[04 RAG]<span class="wb-step__hint" aria-hidden="true">OPEN ↗</span></span>
+            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[04 RAG]</span>
             <span class="wb-step__tag">LANGGRAPH + GROQ</span>
           </button>
         </nav>
@@ -251,6 +250,28 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ Featured Projects Grid & Case Studies ============ -->
+    <section aria-labelledby="projTitle" class="projs" id="projects">
+      <div class="shell">
+        <div class="projs__head">
+          <div>
+            <p class="eyebrow">Shipped Repositories · 08 Public Builds</p>
+            <h2 class="projs__h" id="projTitle">Featured Projects &amp; Case Studies</h2>
+          </div>
+          <p class="projs__sub">Filter across MLOps, Generative AI &amp; RAG, and BI/SQL systems — every metric verified in public code.</p>
+        </div>
+
+        <div class="proj-filters" id="projFilters" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="proj-filter on" role="tab" aria-selected="true" data-proj-filter="all">All (8)</button>
+          <button type="button" class="proj-filter" role="tab" aria-selected="false" data-proj-filter="mlops">ML &amp; MLOps (2)</button>
+          <button type="button" class="proj-filter" role="tab" aria-selected="false" data-proj-filter="genai">GenAI &amp; Agents (3)</button>
+          <button type="button" class="proj-filter" role="tab" aria-selected="false" data-proj-filter="data">BI, SQL &amp; EDA (3)</button>
+        </div>
+
+        <div class="proj-grid" id="projGrid"></div>
       </div>
     </section>
 
@@ -478,8 +499,10 @@
             <h3>Navigate</h3>
             <ul>
               <li><a data-go="home" href="#home">Home</a></li>
+              <li><a data-go="works" href="#works">Workbench</a></li>
+              <li><a data-go="projects" href="#projects">Projects</a></li>
               <li><a data-go="about" href="#about">My story</a></li>
-              <li><a data-go="credentials" href="#credentials">Certificates</a></li>
+              <li><a data-go="credentials" href="#credentials">Credentials</a></li>
               <li><button type="button" data-resume="">Resume</button></li>
               <li><button type="button" data-contact="">Contact</button></li>
             </ul>
@@ -563,7 +586,7 @@
       Close
     </button>
     <div class="holo__lite" id="holoLite">
-      <button type="button" aria-label="Dev Patel's stack card: Power BI Star Schema, MySQL and 500K EDA, Scikit-learn Crop ML, LangGraph and Gemini RAG. Tap to flip." class="hc" id="hc">
+      <button type="button" aria-label="Dev Patel's stack card: Power BI Star Schema, MySQL and 500K EDA, Fraud Detection FastAPI MLOps and Crop ML, LangGraph and Gemini RAG. Tap to flip." class="hc" id="hc">
         <i class="hc__aura"></i>
         <span class="hc__in">
           <span class="hc__face hc__front">
@@ -817,7 +840,25 @@
     </div>
   </div>
 
-  <script src="main.js?v=3.6"></script>
+  <!-- ============ Project Inspect Case Modal ============ -->
+  <div aria-labelledby="pmTitle" aria-modal="true" class="modal pm-modal" hidden id="projModal" role="dialog">
+    <div class="modal__panel pm__panel" id="pmPanel">
+      <button type="button" aria-label="Close case study" class="x-btn" id="pmClose">×</button>
+      <p class="pm__eye" id="pmEye"></p>
+      <h2 class="pm__title" id="pmTitle"></h2>
+      <p class="pm__sub" id="pmSub"></p>
+      <div class="pm__kpis" id="pmKpis"></div>
+      <div class="pm__body" id="pmBody"></div>
+      <ol class="pm__flow" id="pmFlow"></ol>
+      <div class="pm__tags" id="pmTags"></div>
+      <div class="pm__acts">
+        <a class="rvault__prim" id="pmRepo" href="#" target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a>
+        <button type="button" class="rvault__sec" id="pmRoom" hidden>Open Interactive Room →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js?v=4.2"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

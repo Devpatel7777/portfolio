@@ -34,7 +34,7 @@
   document.getElementById('backDoors')?.addEventListener('click', e => {
     if (embedded) {
       e.preventDefault();
-      window.parent.postMessage({ wall: 'go' }, TARGET_ORIGIN);
+      window.parent.postMessage({ wall: 'close' }, TARGET_ORIGIN);
     }
   });
 

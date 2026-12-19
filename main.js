@@ -97,6 +97,7 @@
   function openLayer(el, onKey) {
     if (!el) return;
     el.hidden = false;
+    document.body.classList.add('has-overlay');
     stopScroll();
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('open')));
     el._key = e => {
@@ -116,7 +117,11 @@
     el.classList.remove('open');
     el.classList.add('closing');
     removeEventListener('keydown', el._key);
-    setTimeout(() => { el.hidden = true; el.classList.remove('closing'); startScroll(); after?.(); }, 400);
+    setTimeout(() => {
+      el.hidden = true; el.classList.remove('closing'); startScroll();
+      if (!document.querySelector('.modal:not([hidden]), #wallv.live')) document.body.classList.remove('has-overlay');
+      after?.();
+    }, 400);
   }
 
   /* ---------- Modals: Contact & Resumes ---------- */
@@ -342,12 +347,14 @@
   /* ---------- Mobile Nav Menu ---------- */
   const NAV = [
     ['Home', 'home'],
+    ['Workbench', 'works'],
+    ['Projects', 'projects'],
     ['Power BI & BI', 0],
     ['SQL & 5-Set EDA', 1],
     ['ML Models', 2],
     ['GenAI & RAG', 3],
     ['My story', 'about'],
-    ['Certificates', 'credentials'],
+    ['Credentials', 'credentials'],
     ['Contact', null]
   ];
   const navm = $('#navm');
@@ -1432,7 +1439,6 @@
       });
       btn.addEventListener('click', () => {
         warm(i);
-        if (canHover || activeIdx === i) { enter(i); return; }
         setActive(i);
       });
       btn.addEventListener('keydown', e => {
@@ -1483,6 +1489,7 @@
         pick(i);
         if (frameReady) {
           wallv.classList.add('on');
+          document.body.classList.add('has-overlay');
           $('#cord')?.classList.add('away');
           $('.hdr')?.classList.add('away');
           requestAnimationFrame(() => {
@@ -1522,6 +1529,7 @@
         wallv.classList.remove('on');
         $('#cord')?.classList.remove('away');
         $('.hdr')?.classList.remove('away');
+        if (!document.querySelector('.modal:not([hidden])')) document.body.classList.remove('has-overlay');
         busy = false;
         steps[cur]?.focus({ preventScroll: true });
         if (afterLeave) { const f = afterLeave; afterLeave = null; setTimeout(f, 40); }
@@ -1688,7 +1696,8 @@
           tt.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
           tt.dataset.on = getMode() === 'dark' ? 'dark' : 'light';
         }
-        if (fab) fab.classList.toggle('show', y > 180);
+        const sfTop = $('.sf')?.getBoundingClientRect().top ?? 9999;
+        if (fab) fab.classList.toggle('show', y > 220 && sfTop > innerHeight - 60);
       };
       const q = () => { if (!raf) raf = requestAnimationFrame(upd); };
       addEventListener('scroll', q, { passive: true });
@@ -2619,24 +2628,24 @@
     });
   })();
 
-  /* ---------- PageLoader (Fast Stacked Pill Reveal) ---------- */
+  /* ---------- Snappy First-Visit PageLoader (~0.65s, 0ms on repeat) ---------- */
   (function pageLoader() {
     const loader = $('#loader');
     const seen = (() => { try { return sessionStorage.getItem('dev-seen'); } catch (e) { return null; } })();
-    const hashJump = ['#works', '#about', '#credentials', '#contact'].includes(location.hash);
+    const hashJump = ['#works', '#projects', '#about', '#credentials', '#contact'].includes(location.hash);
     if (!loader || reduced || seen || hashJump) {
       loader?.remove();
       document.body.classList.add('ready');
       requestAnimationFrame(() => {
-        if (location.hash === '#contact') setTimeout(openModal, 350);
-        else if (['#works', '#about', '#credentials'].includes(location.hash)) scrollToId(location.hash.slice(1));
+        if (location.hash === '#contact') setTimeout(openModal, 200);
+        else if (['#works', '#projects', '#about', '#credentials'].includes(location.hash)) scrollToId(location.hash.slice(1));
         dispatchEvent(new Event('intro:ready'));
       });
       return;
     }
 
     stopScroll();
-    let done = false;
+    let done = false, leaving = false, dragY = null, lastDy = 0, wheelAcc = 0;
     const bailOut = () => {
       if (done) return; done = true;
       removeEventListener('keydown', skipOnKey);
@@ -2646,34 +2655,287 @@
       startScroll();
       dispatchEvent(new Event('intro:ready'));
     };
-    const skipOnKey = e => { if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') bailOut(); };
-    $('#ldSkip')?.addEventListener('click', bailOut);
-    loader.addEventListener('click', bailOut);
-    loader.addEventListener('touchstart', bailOut, { passive: true });
+    const swipeOut = () => {
+      if (done || leaving) return;
+      leaving = true;
+      loader.classList.remove('dragging');
+      void loader.offsetHeight;
+      loader.style.transform = '';
+      document.body.classList.add('ready');
+      loader.classList.add('out');
+      setTimeout(bailOut, 600);
+    };
+    const skipOnKey = e => { if (['Escape', 'ArrowUp'].includes(e.key)) swipeOut(); };
     addEventListener('keydown', skipOnKey);
-    setTimeout(bailOut, 950);
+
+    const startDrag = y => {
+      if (leaving) return;
+      dragY = y;
+      lastDy = 0;
+      loader.classList.add('dragging');
+    };
+    const moveDrag = y => {
+      if (dragY === null || leaving) return;
+      lastDy = Math.min(0, y - dragY);
+      loader.style.transform = `translate3d(0, ${lastDy}px, 0)`;
+    };
+    const endDrag = () => {
+      if (dragY === null || leaving) return;
+      dragY = null;
+      if (lastDy < -36) { swipeOut(); return; }
+      loader.classList.remove('dragging');
+      loader.style.transform = '';
+    };
+
+    loader.addEventListener('pointerdown', e => {
+      try { loader.setPointerCapture(e.pointerId); } catch (err) {}
+      startDrag(e.clientY);
+    });
+    loader.addEventListener('pointermove', e => moveDrag(e.clientY));
+    loader.addEventListener('pointerup', endDrag);
+    loader.addEventListener('pointercancel', endDrag);
+
+    loader.addEventListener('touchstart', e => {
+      if (e.touches[0]) startDrag(e.touches[0].clientY);
+    }, { passive: true });
+    loader.addEventListener('touchmove', e => {
+      if (dragY !== null && e.touches[0]) { e.preventDefault(); moveDrag(e.touches[0].clientY); }
+    }, { passive: false });
+    loader.addEventListener('touchend', endDrag);
+
+    loader.addEventListener('wheel', e => {
+      if (leaving) return;
+      e.preventDefault();
+      wheelAcc += Math.abs(e.deltaY);
+      const lift = Math.min(0, -Math.min(wheelAcc * 0.45, 72));
+      loader.style.transform = `translate3d(0, ${lift}px, 0)`;
+      if (wheelAcc > 40) swipeOut();
+    }, { passive: false });
+
+    setTimeout(swipeOut, 5400);
 
     const num = $('#ldCount'), pills = [...loader.querySelectorAll('.ld__pill')];
     const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    const FILL = 260;
+    const FILL = 1100;
     let t0 = null;
     function tick(now) {
-      if (done) return;
+      if (done || leaving) return;
       if (t0 === null) t0 = now;
       const p = ease(Math.min(1, (now - t0) / FILL));
       loader.style.setProperty('--p', p.toFixed(3));
       pills.forEach((el, k) => el.classList.toggle('on', p >= k / 5 + .01 || p >= .98));
       num.textContent = String(Math.round(p * 100)).padStart(3, '0');
       if (p < 1) requestAnimationFrame(tick);
-      else {
-        setTimeout(() => {
-          loader.classList.add('out');
-          document.body.classList.add('ready');
-          setTimeout(bailOut, 220);
-        }, 60);
-      }
+      else setTimeout(swipeOut, 3800);
     }
     requestAnimationFrame(tick);
+  })();
+
+  /* ---------- Featured Projects Grid & Case Modal (#projects) ---------- */
+  (function initProjectsGrid() {
+    const grid = $('#projGrid'), filtersEl = $('#projFilters');
+    const pm = $('#projModal'), pmPanel = $('#pmPanel');
+    if (!grid || !filtersEl) return;
+
+    const PROJECTS = [
+      {
+        id: 'fraud-mlops', cat: 'mlops', label: 'MLOPS · FASTAPI · DOCKER', door: 2,
+        title: 'Credit Card Fraud Detection API',
+        summary: 'Real-time payment risk tiering (APPROVE / REVIEW / BLOCK) from 6 plain inputs with leak-free 60/20/20 validation and Docker CI.',
+        metrics: [['0.9581', 'Test PR-AUC'], ['89.5%', 'Fraud Recall (179/200)']],
+        tags: ['HistGradientBoosting', 'FastAPI', '60/20/20 Split', 'pytest CI', 'Docker'],
+        repo: 'https://github.com/Devpatel7777/fraud-detection-mlops',
+        flow: [
+          'Problem: Opaque PCA features cannot power readable alerts; naively thresholded scores miss rare frauds.',
+          'Approach: Engineered 6 plain features across 15K Sparkov rows with stratified 60/20/20 split and Validation-selected HistGB.',
+          'Result: 0.9581 Test PR-AUC, 0.9930 ROC-AUC, ~7.5 ms FastAPI inference, 5 pytest checks, green CI & Dockerfile.'
+        ]
+      },
+      {
+        id: 'campus-rag', cat: 'genai', label: 'GENAI · CHROMADB · RAG', door: 3,
+        title: 'Campus Knowledge Multi-PDF RAG',
+        summary: 'Multi-PDF question answering over university docs using dense vector retrieval, page citations, and strict out-of-scope refusal.',
+        metrics: [['800 / 150', 'Chunk / Overlap'], ['Page Cite', 'Refusal Guardrail']],
+        tags: ['LangChain', 'ChromaDB', 'all-MiniLM-L6-v2', 'Groq LLM', 'Streamlit'],
+        repo: 'https://github.com/Devpatel7777/Campus_knowledge_Ai',
+        flow: [
+          'Problem: Students struggle to locate policies across dense multi-page academic PDFs without hallucinated answers.',
+          'Approach: Indexed 800-char PDF chunks in ChromaDB via MiniLM embeddings and enforced source-grounded prompting.',
+          'Result: Fast sub-second Groq answers citing exact source pages and cleanly refusing unsupported queries.'
+        ]
+      },
+      {
+        id: 'gen-ai-coach', cat: 'genai', label: 'GENAI · LANGGRAPH MEMORY', door: 3,
+        title: 'AI Learning Coach & Study Buddy',
+        summary: 'Stateful conversational PDF study tutor using LangGraph MemorySaver, Gemini embeddings, and InMemoryVectorStore.',
+        metrics: [['1000 / 200', 'Chunk / Overlap'], ['k = 4', 'Top-K Vectors']],
+        tags: ['LangGraph', 'MemorySaver', 'Gemini Embeddings', 'Groq', 'Python'],
+        repo: 'https://github.com/Devpatel7777/Gen_AI',
+        flow: [
+          'Problem: One-shot RAG bots lose conversation continuity across multi-turn revision questions.',
+          'Approach: Built stateful threads with LangGraph MemorySaver over Gemini vector retrieval (Rag_Chatbot.py).',
+          'Result: Paired AI Coach + Smart Study Buddy (summarizer & MCQ generator) inside one clean GenAI suite.'
+        ]
+      },
+      {
+        id: 'travel-agent', cat: 'genai', label: 'AI AGENTS · TOOL CALLING', door: 3,
+        title: 'AI Travel Planner Agent',
+        summary: 'Real-time itinerary generator combining Groq Llama-3.1-8B tool calling with live Google Serper search results.',
+        metrics: [['Llama-3.1-8B', 'Groq LPU Inference'], ['Serper API', 'Live Web Tool']],
+        tags: ['ChatGroq', 'Serper API', 'Tool Calling', 'Streamlit'],
+        repo: 'https://github.com/Devpatel7777/AI-Travel-Planner',
+        flow: [
+          'Problem: Static LLM itineraries quote stale prices, closed venues, and outdated transit routes.',
+          'Approach: Equipped ChatGroq (Llama-3.1-8B) with GoogleSerperAPIWrapper live search verification.',
+          'Result: Produces structured multi-day schedules backed by real-time venue and travel search.'
+        ]
+      },
+      {
+        id: 'crop-ml', cat: 'mlops', label: 'SUPERVISED ML · PIPELINE', door: 2,
+        title: '22-Class Crop Recommendation ML',
+        summary: 'Soil/climate crop classifier comparing GaussianNB, KNN, and Logistic Regression inside fold-isolated Scikit-learn Pipelines.',
+        metrics: [['99.5%', 'GaussianNB Holdout'], ['99.45%', '5-Fold Stratified CV']],
+        tags: ['Scikit-learn', 'MinMaxScaler Pipeline', '5-Fold CV', 'Streamlit', 'unittest'],
+        repo: 'https://github.com/Devpatel7777/ML-Crop-Recommendation',
+        flow: [
+          'Problem: Global scaler fitting leaks validation statistics and inflates agricultural model accuracy.',
+          'Approach: Wrapped MinMaxScaler inside Scikit-learn Pipeline on 2,200 rows (N, P, K, Temp, Humidity, pH, Rain).',
+          'Result: GaussianNB scored 99.5% holdout & 99.45% 5-Fold CV (vs KNN 97.82% CV, LogReg 94.09% CV) + tests.'
+        ]
+      },
+      {
+        id: 'powerbi-exec', cat: 'data', label: 'BI · POWER BI · DAX', door: 0,
+        title: 'Power BI Star Schema Dashboard',
+        summary: 'Four real .pbix report views (Main, Region, Sales, Customer) solving broken YoY DAX calculations with clean Star Schema.',
+        metrics: [['4 Report Views', 'Real .pbix Shots'], ['SAMEPERIOD', 'YoY DAX Fix']],
+        tags: ['Power BI', 'Star Schema', 'DAX', 'Power Query'],
+        repo: 'https://github.com/Devpatel7777/power-bi-final',
+        flow: [
+          'Problem: Disconnected date/fact tables caused broken Year-over-Year revenue comparisons across regions.',
+          'Approach: Modeled clean Star Schema linking FactSales with Customer, Product, Region, and Calendar dims.',
+          'Result: Fixed [Net Revenue] + SAMEPERIODLASTYEAR measures across 4 interactive executive report pages.'
+        ]
+      },
+      {
+        id: 'sql-ecom', cat: 'data', label: 'MYSQL 8.0 · 3NF SCHEMA', door: 1,
+        title: 'E-Commerce 3NF MySQL Analytics',
+        summary: '6-table normalized InnoDB schema with gap-free CASE loyalty tiers, CategoryRevenue & CustomerSpend CTEs, and window rankings.',
+        metrics: [['6 Tables', 'InnoDB 3NF'], ['CTEs + Windows', 'RANK() / SUM() OVER']],
+        tags: ['MySQL 8.0', '3NF Foreign Keys', 'CTEs', 'Window Functions'],
+        repo: 'https://github.com/Devpatel7777/ecommerce-sql-analysis',
+        flow: [
+          'Problem: Unnormalized tables and overlapping BETWEEN ranges misclassified ₹50K–₹250K Silver buyers.',
+          'Approach: Modeled 6 InnoDB tables with FK constraints and wrote 15+ queries including CTEs & window functions.',
+          'Result: Gap-free Gold/Silver/Bronze loyalty segmentation, cumulative revenue totals, and cohort queries.'
+        ]
+      },
+      {
+        id: 'prodigy-eda', cat: 'data', label: 'DATA SCIENCE · INTERNSHIP', door: 1,
+        title: 'Prodigy InfoTech EDA Suite',
+        summary: 'Awarded "Outstanding Remarks": audited 500K US Accidents rows + 4 Kaggle datasets (~121K rows) across 5 reproducible notebooks.',
+        metrics: [['500K + 121K', 'Rows Audited'], ['5 Notebooks', 'Outstanding Remarks']],
+        tags: ['Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Folium'],
+        repo: 'https://github.com/Devpatel7777/Prodigy-InfoTech',
+        flow: [
+          'Problem: Raw public transportation, demographic, and social datasets contain missing schema fields and outliers.',
+          'Approach: Standardized cleaning, missing-value audits, and IQR checks across 5 reproducible Jupyter notebooks.',
+          'Result: Earned Outstanding Remarks certificate with executive visual insights and geospatial hotspot maps.'
+        ]
+      }
+    ];
+
+    const renderGrid = cat => {
+      const list = cat === 'all' ? PROJECTS : PROJECTS.filter(p => p.cat === cat);
+      grid.replaceChildren(...list.map(p => {
+        const card = document.createElement('article'); card.className = 'proj';
+        const top = document.createElement('div'); top.className = 'proj__top';
+        const cEl = document.createElement('span'); cEl.className = 'proj__cat'; cEl.textContent = p.label;
+        top.appendChild(cEl);
+
+        const h = document.createElement('h3'); h.className = 'proj__title'; h.textContent = p.title;
+        const desc = document.createElement('p'); desc.className = 'proj__desc'; desc.textContent = p.summary;
+
+        const mWrap = document.createElement('div'); mWrap.className = 'proj__metrics';
+        p.metrics.forEach(([v, l]) => {
+          const box = document.createElement('div'); box.className = 'proj__metric';
+          const b = document.createElement('b'); b.textContent = v;
+          const sp = document.createElement('span'); sp.textContent = l;
+          box.append(b, sp);
+          mWrap.appendChild(box);
+        });
+
+        const tWrap = document.createElement('div'); tWrap.className = 'proj__tags';
+        p.tags.forEach(t => {
+          const sp = document.createElement('span'); sp.textContent = t;
+          tWrap.appendChild(sp);
+        });
+
+        const acts = document.createElement('div'); acts.className = 'proj__acts';
+        const caseBtn = document.createElement('button'); caseBtn.type = 'button'; caseBtn.className = 'proj__btn';
+        caseBtn.textContent = 'Inspect Case ↗';
+        caseBtn.addEventListener('click', () => openProjModal(p));
+
+        const gh = document.createElement('a'); gh.className = 'proj__gh';
+        gh.href = p.repo; gh.target = '_blank'; gh.rel = 'noopener noreferrer';
+        gh.textContent = 'GitHub ↗';
+
+        acts.append(caseBtn, gh);
+        card.append(top, h, desc, mWrap, tWrap, acts);
+        return card;
+      }));
+    };
+
+    let lastProjBtn = null;
+    function closeProjModal() {
+      closeLayer(pm, () => lastProjBtn?.focus?.({ preventScroll: true }));
+    }
+    function openProjModal(p) {
+      if (!pm) return;
+      lastProjBtn = document.activeElement;
+      $('#pmEye').textContent = p.label;
+      $('#pmTitle').textContent = p.title;
+      $('#pmSub').textContent = p.summary;
+      $('#pmKpis').replaceChildren(...p.metrics.map(([v, l]) => {
+        const d = document.createElement('div'); d.className = 'pm__kpi';
+        const b = document.createElement('b'); b.textContent = v;
+        const s = document.createElement('span'); s.textContent = l;
+        d.append(b, s); return d;
+      }));
+      $('#pmBody').replaceChildren();
+      $('#pmFlow').replaceChildren(...p.flow.map(line => {
+        const li = document.createElement('li');
+        const idx = line.indexOf(':');
+        const b = document.createElement('b'); b.textContent = (idx > 0 ? line.slice(0, idx) : 'STEP').toUpperCase();
+        const sp = document.createElement('span'); sp.textContent = idx > 0 ? line.slice(idx + 1).trim() : line;
+        li.append(b, sp); return li;
+      }));
+      $('#pmTags').replaceChildren(...p.tags.map(t => {
+        const s = document.createElement('span'); s.textContent = t; return s;
+      }));
+      $('#pmRepo').href = p.repo;
+      const roomBtn = $('#pmRoom');
+      if (roomBtn) {
+        roomBtn.hidden = typeof p.door !== 'number';
+        roomBtn.onclick = () => { closeProjModal(); setTimeout(() => window.openDoor?.(p.door), 360); };
+      }
+      openLayer(pm, closeProjModal);
+      setTimeout(() => $('#pmClose')?.focus(), 80);
+    }
+    pm?.addEventListener('click', closeProjModal);
+    pmPanel?.addEventListener('click', e => e.stopPropagation());
+    $('#pmClose')?.addEventListener('click', closeProjModal);
+
+    const btns = [...filtersEl.querySelectorAll('[data-proj-filter]')];
+    btns.forEach(b => b.addEventListener('click', () => {
+      const cat = b.dataset.projFilter || 'all';
+      btns.forEach(x => {
+        const on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-selected', String(on));
+      });
+      renderGrid(cat);
+    }));
+    renderGrid('all');
   })();
 
   /* ---------- Certificates Filter & Mobile Collapse Toggle ---------- */
