@@ -307,10 +307,10 @@ html[data-mode="dark"] .hdr.stuck {
 .menu-btn svg { width: 1.05rem; height: 1.05rem; }
 @media (min-width: 1200px) { .menu-btn { display: none; } }
 
-/* ---------- Pull Cord & Ambient Lamp Lighting (Desktop >=1200px Only) ---------- */
-@media (max-width: 1199.98px) {
-  .cord,
-  .lamp-ambient { display: none !important; }
+/* ---------- Pull Cord & Ambient Lamp Lighting (Mobile, Tablet & Desktop) ---------- */
+@media (max-width: 767.98px) {
+  .cord { left: 0; right: auto; }
+  .hero { padding-top: 7.4rem; }
 }
 .lamp-ambient {
   position: fixed;
@@ -334,12 +334,13 @@ html:not([data-mode="dark"]) .lamp-ambient.lit {
   opacity: .55;
   background: radial-gradient(circle, rgba(255, 224, 138, .34) 0%, rgba(251, 191, 36, .14) 40%, transparent 70%);
 }
-@media (max-width: 639.98px) {
+@media (max-width: 767.98px) {
   .lamp-ambient {
-    width: 380px;
-    height: 380px;
+    width: 340px;
+    height: 340px;
     top: -80px;
-    right: -60px;
+    left: -60px;
+    right: auto;
     filter: blur(36px);
   }
 }

@@ -430,20 +430,36 @@
     function layout() {
       const rem = parseFloat(getComputedStyle(root).fontSize) || 16;
       const vw = innerWidth, vh = innerHeight;
-      if (vw < 1200) { wrap.style.height = '0px'; return; }
-      const rL = Math.min(265, Math.max(195, vh * .29)), rExt = 72;
-      const bL = 110, bExt = 48, gap = 34;
-      thick = 3.7; knobS = 1.3; bulbSc = 1; dir = -1;
-      W = Math.min(vw, 440);
-      H = Math.round(rL + rExt + 165);
+      let rL, rExt, bL, bExt, gap, ropeAx, bulbAx;
+      if (vw < 768) {
+        rL = 54; rExt = 28; bL = 34; bExt = 22; gap = 28;
+        thick = 2.6; knobS = .92; bulbSc = .72; dir = 1;
+        W = 152;
+        H = Math.round(rL + rExt + 44);
+        ropeAx = Math.round(2.75 * rem);
+        bulbAx = ropeAx + gap;
+      } else if (vw < 1200) {
+        rL = Math.min(185, Math.max(145, vh * .2)); rExt = 52;
+        bL = 86; bExt = 38; gap = 30;
+        thick = 3.2; knobS = 1.15; bulbSc = .9; dir = -1;
+        W = Math.min(vw, 340);
+        H = Math.round(rL + rExt + 115);
+        ropeAx = Math.max(30, W - Math.round(9.4 * rem));
+        bulbAx = ropeAx - gap;
+      } else {
+        rL = Math.min(265, Math.max(195, vh * .29)); rExt = 72;
+        bL = 110; bExt = 48; gap = 34;
+        thick = 3.7; knobS = 1.3; bulbSc = 1; dir = -1;
+        W = Math.min(vw, 440);
+        H = Math.round(rL + rExt + 165);
+        ropeAx = Math.max(30, W - 2.35 * rem);
+        bulbAx = ropeAx + dir * gap;
+      }
       wrap.style.width = W + 'px';
       wrap.style.height = H + 'px';
       dpr = Math.min(devicePixelRatio || 1, 2);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
 
-      const offset = 2.35 * rem;
-      const ropeAx = Math.max(30, W - offset);
-      const bulbAx = ropeAx + dir * gap;
       initOrShift(ropeCord, ropeAx, rL, rExt);
       initOrShift(bulbCord, bulbAx, bL, bExt);
     }
