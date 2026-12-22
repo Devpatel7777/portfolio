@@ -38,7 +38,7 @@
     }
   });
 
-  document.querySelectorAll('.rn__pill[data-door]').forEach(pill => {
+  document.querySelectorAll('[data-door]').forEach(pill => {
     pill.addEventListener('click', e => {
       if (embedded) {
         e.preventDefault();
@@ -319,6 +319,217 @@
       const pEl = document.getElementById('pbiShotPath'), cEl = document.getElementById('pbiShotCap');
       if (pEl) pEl.textContent = s.path;
       if (cEl) cEl.textContent = s.cap;
+    });
+  }
+
+  /* ---------- Room 1 Card 03: Agronomic Crop Soil & Climate BI (2,200 Real Rows) ---------- */
+  const cropBiomeTabs = document.getElementById('cropBiomeTabs');
+  const cropScatterSvg = document.getElementById('cropScatterSvg');
+  if (cropBiomeTabs && cropScatterSvg) {
+    const CROPS = [
+      { id: 'rice', b: 'MONSOON', n: 100, N: 79.9, P: 47.6, K: 39.9, temp: 23.7, hum: 82.3, ph: 6.43, rain: 236.2 },
+      { id: 'coconut', b: 'MONSOON', n: 100, N: 22.0, P: 16.9, K: 30.6, temp: 27.4, hum: 94.8, ph: 5.98, rain: 175.7 },
+      { id: 'jute', b: 'MONSOON', n: 100, N: 78.4, P: 46.9, K: 40.0, temp: 25.0, hum: 79.6, ph: 6.73, rain: 174.8 },
+      { id: 'coffee', b: 'MONSOON', n: 100, N: 101.2, P: 28.7, K: 29.9, temp: 25.5, hum: 58.9, ph: 6.79, rain: 158.1 },
+      { id: 'pigeonpeas', b: 'PULSE', n: 100, N: 20.7, P: 67.7, K: 20.3, temp: 27.7, hum: 48.1, ph: 5.79, rain: 149.5 },
+      { id: 'papaya', b: 'ORCHARD', n: 100, N: 49.9, P: 59.0, K: 50.0, temp: 33.7, hum: 92.4, ph: 6.74, rain: 142.6 },
+      { id: 'apple', b: 'ORCHARD', n: 100, N: 20.8, P: 134.2, K: 199.9, temp: 22.6, hum: 92.3, ph: 5.93, rain: 112.7 },
+      { id: 'orange', b: 'ORCHARD', n: 100, N: 19.6, P: 16.6, K: 10.0, temp: 22.8, hum: 92.2, ph: 7.02, rain: 110.5 },
+      { id: 'pomegranate', b: 'ORCHARD', n: 100, N: 18.9, P: 18.8, K: 40.2, temp: 21.8, hum: 90.1, ph: 6.43, rain: 107.5 },
+      { id: 'kidneybeans', b: 'PULSE', n: 100, N: 20.8, P: 67.5, K: 20.1, temp: 20.1, hum: 21.6, ph: 5.75, rain: 105.9 },
+      { id: 'banana', b: 'ORCHARD', n: 100, N: 100.2, P: 82.0, K: 50.0, temp: 27.4, hum: 80.4, ph: 5.98, rain: 104.6 },
+      { id: 'mango', b: 'ORCHARD', n: 100, N: 20.1, P: 27.2, K: 29.9, temp: 31.2, hum: 50.2, ph: 5.77, rain: 94.7 },
+      { id: 'maize', b: 'MELON', n: 100, N: 77.8, P: 48.4, K: 19.8, temp: 22.4, hum: 65.1, ph: 6.25, rain: 84.8 },
+      { id: 'cotton', b: 'MELON', n: 100, N: 117.8, P: 46.2, K: 19.6, temp: 24.0, hum: 79.8, ph: 6.91, rain: 80.4 },
+      { id: 'chickpea', b: 'PULSE', n: 100, N: 40.1, P: 67.8, K: 79.9, temp: 18.9, hum: 16.9, ph: 7.34, rain: 80.1 },
+      { id: 'grapes', b: 'ORCHARD', n: 100, N: 23.2, P: 132.5, K: 200.1, temp: 23.8, hum: 81.9, ph: 6.03, rain: 69.6 },
+      { id: 'blackgram', b: 'PULSE', n: 100, N: 40.0, P: 67.5, K: 19.2, temp: 30.0, hum: 65.1, ph: 7.13, rain: 67.9 },
+      { id: 'mothbeans', b: 'PULSE', n: 100, N: 21.4, P: 48.0, K: 20.2, temp: 28.2, hum: 53.2, ph: 6.83, rain: 51.2 },
+      { id: 'watermelon', b: 'MELON', n: 100, N: 99.4, P: 17.0, K: 50.2, temp: 25.6, hum: 85.2, ph: 6.5, rain: 50.8 },
+      { id: 'mungbean', b: 'PULSE', n: 100, N: 21.0, P: 47.3, K: 19.9, temp: 28.5, hum: 85.5, ph: 6.72, rain: 48.4 },
+      { id: 'lentil', b: 'PULSE', n: 100, N: 18.8, P: 68.4, K: 19.4, temp: 24.5, hum: 64.8, ph: 6.93, rain: 45.7 },
+      { id: 'muskmelon', b: 'MELON', n: 100, N: 100.3, P: 17.7, K: 50.1, temp: 28.7, hum: 92.3, ph: 6.36, rain: 24.7 }
+    ];
+    const BIOME_COLOR = { MONSOON: '#38BDF8', ORCHARD: '#DFBA74', PULSE: '#A78BFA', MELON: '#52C484' };
+    const rainInp = document.getElementById('cropRainMin'), rainVal = document.getElementById('cropRainVal');
+    const phInp = document.getElementById('cropPhMax'), phVal = document.getElementById('cropPhVal');
+    const macroEl = document.getElementById('cropMacroBars'), pickEl = document.getElementById('cropPickRow');
+    const tblEl = document.getElementById('cropTable'), viewTabs = document.getElementById('cropViewTabs');
+    let biome = 'ALL', rainMin = 20, phMax = 7.5, focusId = null;
+
+    const avgOf = (list, key) => list.length ? list.reduce((s, c) => s + c[key], 0) / list.length : 0;
+
+    const renderCropBi = () => {
+      const list = CROPS.filter(c => (biome === 'ALL' || c.b === biome) && c.rain >= rainMin && c.ph <= phMax);
+      if (focusId && !list.some(c => c.id === focusId)) focusId = null;
+      const focusCrop = list.find(c => c.id === focusId) || null;
+      const activeSet = focusCrop ? [focusCrop] : list;
+
+      document.getElementById('ckSamples').textContent = activeSet.length ? activeSet.reduce((s, c) => s + c.n, 0).toLocaleString('en-IN') : '0';
+      const sampLbl = document.getElementById('ckSamplesLbl');
+      if (sampLbl) sampLbl.textContent = focusCrop ? focusCrop.id.toUpperCase() : `${list.length} Crops`;
+      document.getElementById('ckPh').textContent = activeSet.length ? avgOf(activeSet, 'ph').toFixed(2) : '—';
+      document.getElementById('ckTemp').textContent = activeSet.length ? `${avgOf(activeSet, 'temp').toFixed(1)}°C` : '—';
+      document.getElementById('ckRain').textContent = activeSet.length ? `${avgOf(activeSet, 'rain').toFixed(1)} mm` : '—';
+      document.getElementById('cropScatterLbl').textContent = `${list.length} CROPS`;
+      document.getElementById('cropProfileLbl').textContent = focusCrop ? `${focusCrop.id.toUpperCase()} PROFILE` : 'AVG SOIL & NPK PROFILE';
+      document.getElementById('cropProfileTag').textContent = focusCrop ? `n=${focusCrop.n} · CLICKED` : (list.length === 22 ? 'ALL 22 MEAN' : `${list.length}-CROP MEAN`);
+
+      // Scatter SVG (X: Rain 15..250mm, Y: Temp 17..35°C)
+      const NS = 'http://www.w3.org/2000/svg';
+      const svgNodes = [];
+      [20, 26, 32].forEach(t => {
+        const y = 122 - ((t - 17) / 18) * 106;
+        const ln = document.createElementNS(NS, 'line');
+        ln.setAttribute('x1', '26'); ln.setAttribute('x2', '252'); ln.setAttribute('y1', y); ln.setAttribute('y2', y);
+        ln.setAttribute('stroke', 'rgba(232,228,224,.10)'); ln.setAttribute('stroke-dasharray', '2 3');
+        const tx = document.createElementNS(NS, 'text');
+        tx.setAttribute('x', '2'); tx.setAttribute('y', y + 3); tx.setAttribute('fill', 'rgba(196,176,176,.7)');
+        tx.setAttribute('font-size', '7.5'); tx.setAttribute('font-family', 'JetBrains Mono, monospace'); tx.textContent = `${t}°`;
+        svgNodes.push(ln, tx);
+      });
+      [[50, 50], [150, 150], [230, 230]].forEach(([rv]) => {
+        const x = 28 + ((rv - 15) / 235) * 222;
+        const tx = document.createElementNS(NS, 'text');
+        tx.setAttribute('x', x); tx.setAttribute('y', '138'); tx.setAttribute('text-anchor', 'middle');
+        tx.setAttribute('fill', 'rgba(196,176,176,.7)'); tx.setAttribute('font-size', '7.5');
+        tx.setAttribute('font-family', 'JetBrains Mono, monospace'); tx.textContent = `${rv}mm`;
+        svgNodes.push(tx);
+      });
+
+      list.forEach(c => {
+        const cx = 28 + ((c.rain - 15) / 235) * 222;
+        const cy = 122 - ((c.temp - 17) / 18) * 106;
+        const isHit = c.id === focusId;
+        const col = BIOME_COLOR[c.b] || '#52C484';
+        if (isHit) {
+          const halo = document.createElementNS(NS, 'circle');
+          halo.setAttribute('cx', cx); halo.setAttribute('cy', cy); halo.setAttribute('r', '10.5');
+          halo.setAttribute('fill', 'none'); halo.setAttribute('stroke', col); halo.setAttribute('stroke-width', '1.5');
+          svgNodes.push(halo);
+        }
+        const dot = document.createElementNS(NS, 'circle');
+        dot.setAttribute('cx', cx); dot.setAttribute('cy', cy);
+        dot.setAttribute('r', isHit ? '6.2' : '4.5');
+        dot.setAttribute('fill', col);
+        dot.setAttribute('opacity', focusId && !isHit ? '0.32' : '0.9');
+        dot.setAttribute('class', 'crop-dot');
+        dot.setAttribute('tabindex', '0');
+        dot.setAttribute('aria-label', `${c.id}: ${c.temp}°C, ${c.rain}mm rain, pH ${c.ph}`);
+        const pickDot = () => { focusId = focusId === c.id ? null : c.id; renderCropBi(); };
+        dot.addEventListener('click', pickDot);
+        dot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickDot(); } });
+        svgNodes.push(dot);
+        if (isHit || list.length <= 5) {
+          const cap = document.createElementNS(NS, 'text');
+          cap.setAttribute('x', Math.min(242, cx + 8)); cap.setAttribute('y', Math.max(12, cy + 3));
+          cap.setAttribute('fill', '#E8E4E0'); cap.setAttribute('font-size', '8');
+          cap.setAttribute('font-family', 'JetBrains Mono, monospace'); cap.textContent = c.id;
+          svgNodes.push(cap);
+        }
+      });
+      cropScatterSvg.replaceChildren(...svgNodes);
+
+      // Right bar profile (exact macro averages scaled nicely across dataset range)
+      if (macroEl) {
+        const metrics = activeSet.length ? [
+          ['Nit. (N)', avgOf(activeSet, 'N'), 140, ''],
+          ['Phos. (P)', avgOf(activeSet, 'P'), 145, 'pbi-bar__fill--emerald'],
+          ['Potas. (K)', avgOf(activeSet, 'K'), 205, 'pbi-bar__fill--teal'],
+          ['Humidity', avgOf(activeSet, 'hum'), 100, 'pbi-bar__fill--emerald'],
+          ['Soil pH', avgOf(activeSet, 'ph'), 9, '']
+        ] : [];
+        macroEl.replaceChildren(...metrics.map(([lbl, val, cap, cls]) => {
+          const pct = Math.min(98, Math.max(6, Math.round((val / cap) * 100)));
+          const row = document.createElement('div'); row.className = 'pbi-bar';
+          const n = document.createElement('span'); n.textContent = lbl;
+          const tr = document.createElement('span'); tr.className = 'pbi-bar__track';
+          const fl = document.createElement('i'); fl.className = 'pbi-bar__fill' + (cls ? ' ' + cls : '');
+          fl.style.width = `${pct}%`;
+          tr.appendChild(fl);
+          const v = document.createElement('span'); v.textContent = val.toFixed(lbl.includes('pH') ? 2 : 1);
+          row.append(n, tr, v);
+          return row;
+        }));
+      }
+
+      // Interactive crop pills
+      if (pickEl) {
+        pickEl.replaceChildren(...list.map(c => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'crop-pick' + (c.id === focusId ? ' on' : '');
+          btn.textContent = c.id;
+          btn.addEventListener('click', () => { focusId = focusId === c.id ? null : c.id; renderCropBi(); });
+          return btn;
+        }));
+      }
+
+      // Clean AVERAGE()-based summary table (never broken SUM totals!)
+      if (tblEl) {
+        const thead = document.createElement('thead');
+        const htr = document.createElement('tr');
+        ['Crop', 'Avg Temp', 'Avg pH', 'Avg Rain', 'Avg N / P / K'].forEach(col => {
+          const th = document.createElement('th'); th.textContent = col; htr.appendChild(th);
+        });
+        thead.appendChild(htr);
+        const tbody = document.createElement('tbody');
+        list.forEach(c => {
+          const tr = document.createElement('tr');
+          [c.id, `${c.temp}°C`, c.ph.toFixed(2), `${c.rain} mm`, `${Math.round(c.N)} / ${Math.round(c.P)} / ${Math.round(c.K)}`].forEach((txt, idx) => {
+            const td = document.createElement('td');
+            if (idx === 0) td.style.textTransform = 'capitalize';
+            td.textContent = txt;
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        if (list.length) {
+          const foot = document.createElement('tr');
+          [
+            `Mean (${list.length})`,
+            `${avgOf(list, 'temp').toFixed(1)}°C`,
+            avgOf(list, 'ph').toFixed(2),
+            `${avgOf(list, 'rain').toFixed(1)} mm`,
+            `${Math.round(avgOf(list, 'N'))} / ${Math.round(avgOf(list, 'P'))} / ${Math.round(avgOf(list, 'K'))}`
+          ].forEach(txt => {
+            const td = document.createElement('td'); td.style.color = '#DFBA74'; td.style.fontWeight = '700'; td.textContent = txt; foot.appendChild(td);
+          });
+          tbody.appendChild(foot);
+        }
+        tblEl.replaceChildren(thead, tbody);
+      }
+    };
+
+    renderCropBi();
+    cropBiomeTabs.addEventListener('click', e => {
+      const b = e.target.closest('[data-biome]');
+      if (!b) return;
+      biome = b.dataset.biome;
+      focusId = null;
+      cropBiomeTabs.querySelectorAll('.w-tab').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      renderCropBi();
+    });
+    rainInp?.addEventListener('input', () => {
+      rainMin = Number(rainInp.value);
+      if (rainVal) rainVal.textContent = `${rainMin} mm`;
+      renderCropBi();
+    });
+    phInp?.addEventListener('input', () => {
+      phMax = Number(phInp.value);
+      if (phVal) phVal.textContent = `${phMax.toFixed(1)} pH`;
+      renderCropBi();
+    });
+    viewTabs?.addEventListener('click', e => {
+      const b = e.target.closest('[data-cv]');
+      if (!b) return;
+      viewTabs.querySelectorAll('.w-tab').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      const mode = b.dataset.cv;
+      document.getElementById('cropChartsPane').hidden = mode !== 'charts';
+      document.getElementById('cropTblPane').hidden = mode !== 'table';
+      document.getElementById('cropDax').hidden = mode !== 'dax';
     });
   }
 

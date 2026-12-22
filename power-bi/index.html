@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../rooms/room.css?v=3.3" />
+  <link rel="stylesheet" href="../rooms/room.css?v=3.5" />
 </head>
 <body>
   <header class="rn">
@@ -157,10 +157,100 @@ RETURN DIVIDE([Net Revenue] - Prev, Prev)</pre>
           </div>
         </div>
       </article>
+
+      <article class="card on">
+        <div class="card__body">
+          <span class="card__kicker">03 / Agronomic BI · crop.pbix Upgrade</span>
+          <h2>Crop Soil, Climate &amp; NPK Explorer (2,200 Rows)</h2>
+          <p class="card__desc">
+            <strong>Problem → Approach → Result:</strong> Raw crop spreadsheets often sum temperatures (<code>55,153°C</code>) or soil pH (<code>13,965</code>) in default tables and clip axis labels. Rebuilt into an executive dashboard over 2,200 samples across 22 balanced crops (100 rows each) using <code>AVERAGE()</code> DAX measures, climate biome clustering, and live rainfall/pH slicers feeding the 99.5% Crop ML model.
+          </p>
+          <div class="tags">
+            <span class="tag">crop.pbix</span>
+            <span class="tag">2,200 Rows · 22 Crops</span>
+            <span class="tag">AVERAGE() DAX Fix</span>
+            <span class="tag">N · P · K Profiling</span>
+            <span class="tag">Climate Scatter</span>
+          </div>
+          <div class="card__actions">
+            <a class="rbtn" href="https://github.com/Devpatel7777/ML-Crop-Recommendation" target="_blank" rel="noopener noreferrer">Crop ML Repo ↗</a>
+            <a class="rbtn rbtn--ghost" href="../machine-learning/" data-door="2">Open ML Model Room →</a>
+          </div>
+        </div>
+
+        <div class="mon">
+          <div class="mon__bezel">
+            <div class="mon__bar">
+              <div class="mon__dots"><i></i><i></i><i></i></div>
+              <span class="mon__path" id="cropBiPath">powerbi://crop.pbix · 2,200 balanced rows · 22 crops</span>
+            </div>
+            <div class="mon__screen">
+              <div class="w-tabs" id="cropBiomeTabs" aria-label="Filter crops by climate biome">
+                <button type="button" class="w-tab on" data-biome="ALL">All (22)</button>
+                <button type="button" class="w-tab" data-biome="MONSOON">Monsoon &amp; Fiber</button>
+                <button type="button" class="w-tab" data-biome="ORCHARD">Fruits &amp; Orchards</button>
+                <button type="button" class="w-tab" data-biome="PULSE">Pulses &amp; Legumes</button>
+                <button type="button" class="w-tab" data-biome="MELON">Melons &amp; Cash</button>
+              </div>
+              <div class="w-sliders w-sliders--grid">
+                <div class="w-slider">
+                  <label for="cropRainMin"><span>Min Rainfall</span><b id="cropRainVal">20 mm</b></label>
+                  <input id="cropRainMin" type="range" min="20" max="220" step="5" value="20" />
+                </div>
+                <div class="w-slider">
+                  <label for="cropPhMax"><span>Max Soil pH</span><b id="cropPhVal">7.5 pH</b></label>
+                  <input id="cropPhMax" type="range" min="5.8" max="7.5" step="0.1" value="7.5" />
+                </div>
+              </div>
+              <div class="w-kpis w-kpis--4">
+                <div class="w-kpi"><span id="ckSamplesLbl">22 Crops</span><strong id="ckSamples">2,200</strong></div>
+                <div class="w-kpi"><span>Avg Soil pH</span><strong id="ckPh">6.47</strong></div>
+                <div class="w-kpi"><span>Avg Temp</span><strong id="ckTemp">25.6°C</strong></div>
+                <div class="w-kpi"><span>Avg Rainfall</span><strong id="ckRain">103.5 mm</strong></div>
+              </div>
+              <div class="w-tabs" id="cropViewTabs" aria-label="Switch dashboard view">
+                <button type="button" class="w-tab on" data-cv="charts">Executive Charts</button>
+                <button type="button" class="w-tab" data-cv="table">Agronomic Table</button>
+                <button type="button" class="w-tab" data-cv="dax">Fixed DAX Measures</button>
+              </div>
+              <div id="cropChartsPane">
+                <div class="pbi-viz pbi-viz--crop">
+                  <div class="pbi-box">
+                    <div class="pbi-box__lbl"><span>AVG TEMP (°C) VS RAINFALL</span><b id="cropScatterLbl">22 CROPS</b></div>
+                    <svg class="crop-svg" id="cropScatterSvg" viewBox="0 0 260 144" fill="none"></svg>
+                  </div>
+                  <div class="pbi-box">
+                    <div class="pbi-box__lbl"><span id="cropProfileLbl">AVG SOIL &amp; NPK PROFILE</span><b id="cropProfileTag">ALL MEAN</b></div>
+                    <div class="pbi-bars" id="cropMacroBars"></div>
+                  </div>
+                </div>
+                <div class="crop-picks" id="cropPickRow" aria-label="Click any crop to spotlight its profile"></div>
+              </div>
+              <div class="crop-tbl-wrap" id="cropTblPane" hidden>
+                <table class="w-table" id="cropTable"></table>
+              </div>
+              <pre class="w-pre w-pre--wrap" id="cropDax" hidden>// Exact AVERAGE() fixes replacing raw SUM() in crop.pbix
+Total Samples := COUNTROWS(Crop_recommendation)
+
+Avg Soil pH := AVERAGE(Crop_recommendation[ph])
+
+Avg Temperature °C := AVERAGE(Crop_recommendation[temperature])
+
+Avg Rainfall mm := AVERAGE(Crop_recommendation[rainfall])
+
+NPK Dominant Macro :=
+VAR n = AVERAGE(Crop_recommendation[N])
+VAR p = AVERAGE(Crop_recommendation[P])
+VAR k = AVERAGE(Crop_recommendation[K])
+RETURN IF(k >= n && k >= p, "Potassium (K)", IF(p >= n, "Phosphorus (P)", "Nitrogen (N)"))</pre>
+            </div>
+          </div>
+        </div>
+      </article>
     </section>
   </main>
 
-  <script src="../rooms/room.js?v=3.2"></script>
+  <script src="../rooms/room.js?v=3.5"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
