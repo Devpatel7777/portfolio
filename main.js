@@ -82,12 +82,33 @@
   }
   bindHovers();
 
-  /* ---------- Sticky Header & Live Local Clock ---------- */
+  /* ---------- Sticky Header, Nav Scroll-Spy & Live Local Clock ---------- */
+  const setNavActive = id => {
+    document.querySelectorAll('.nav button[data-go]').forEach(b => {
+      if (b.dataset.go === id) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+  };
   {
     const hdr = $('.hdr');
-    const upd = () => hdr && hdr.classList.toggle('stuck', scrollY > 24);
-    addEventListener('scroll', upd, { passive: true });
-    upd();
+    const navIds = ['credentials', 'about', 'projects', 'works', 'home'];
+    let spyRaf = 0;
+    const updSpy = () => {
+      spyRaf = 0;
+      if (hdr) hdr.classList.toggle('stuck', scrollY > 24);
+      if (scrollY < 140) { setNavActive('home'); return; }
+      const cutoff = innerHeight * 0.38;
+      for (const id of navIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= cutoff) { setNavActive(id); return; }
+      }
+      setNavActive('home');
+    };
+    const qSpy = () => { if (!spyRaf) spyRaf = requestAnimationFrame(updSpy); };
+    addEventListener('scroll', qSpy, { passive: true });
+    addEventListener('resize', qSpy);
+    updSpy();
   }
 
   document.querySelectorAll('[data-fyear]').forEach(e => e.textContent = new Date().getFullYear());
@@ -381,6 +402,7 @@
     const goBtn = e.target.closest('[data-go]');
     if (goBtn) {
       e.preventDefault();
+      setNavActive(goBtn.dataset.go);
       scrollToId(goBtn.dataset.go);
       return;
     }
@@ -1193,6 +1215,20 @@
 
     function renderPlot(st) {
       if (!plotEl) return;
+      const winRoutes = {
+        bi: 'pbix://executive-bi/yoy-dax',
+        sql: 'mysql://ecommerce_3nf/prodigy-eda',
+        gaussian: 'fastapi://fraud-scoring/predict',
+        rag: 'langgraph://multi-pdf-rag/retrieve'
+      };
+      const win = document.createElement('div'); win.className = 'wb-winbar';
+      const winL = document.createElement('span'); winL.className = 'wb-winbar__l';
+      const dot = document.createElement('i'); dot.className = 'wb-winbar__dot';
+      const uri = document.createElement('span'); uri.textContent = winRoutes[st.kind] || 'console://workbench';
+      winL.append(dot, uri);
+      const winR = document.createElement('span'); winR.className = 'wb-winbar__r'; winR.textContent = 'LIVE SANDBOX';
+      win.append(winL, winR);
+
       const top = document.createElement('div'); top.className = 'wb-plot__top';
       const l = document.createElement('span'); l.textContent = st.plotTop[0];
       const r = document.createElement('b'); r.textContent = st.plotTop[1];
@@ -1265,7 +1301,7 @@
         const rTabs = makeMiniTabs([['ALL', 'All Regions'], ['WEST', 'West'], ['SOUTH', 'South'], ['EAST', 'East']], id => { curReg = id; syncBi(); });
         const cTabs = makeMiniTabs([['ALL', 'All Categories'], ['TECH', 'Tech'], ['FURN', 'Furniture'], ['OFFICE', 'Office']], id => { curCat = id; syncBi(); });
         syncBi();
-        plotEl.replaceChildren(top, rTabs, cTabs, grid);
+        plotEl.replaceChildren(win, top, rTabs, cTabs, grid);
         return;
       }
 
@@ -1311,7 +1347,7 @@
         };
         const sTabs = makeMiniTabs([['ltv', 'Loyalty CASE'], ['win', 'Window SUM()'], ['eda', 'Prodigy EDA']], renderSqlTab);
         renderSqlTab('ltv');
-        plotEl.replaceChildren(top, sTabs, box);
+        plotEl.replaceChildren(win, top, sTabs, box);
         return;
       }
 
@@ -1352,29 +1388,103 @@
           inp.value = q; askRag(q);
         });
         form.addEventListener('submit', e => { e.preventDefault(); askRag(inp.value); });
-        plotEl.replaceChildren(top, nodeRow, qTabs, form, ans);
+        plotEl.replaceChildren(win, top, nodeRow, qTabs, form, ans);
         return;
       }
 
-      const fraudCases = {
-        normal: { summary: '$39.20 · entertainment · 14:00 · 22 km', out: '→ APPROVE (0.0%)', kpi: ['0.0%', 'FRAUD RISK'], bars: [['Amount ($39.20)', 6], ['Daytime (14:00)', 5], ['Distance (22 km)', 15], ['HistGB Safety', 99]] },
-        review: { summary: '$110.89 · food_dining · 23:00 · 91 km', out: '→ HOLD OTP (70.0%)', kpi: ['70.0%', 'FRAUD RISK'], bars: [['Late Night (23:00)', 78], ['Distance (91 km)', 68], ['Amount ($110.89)', 42], ['Review Band', 70]] },
-        attack: { summary: '$746.76 · shopping_pos · 02:00 · 96 km', out: '→ BLOCK (92.2%)', kpi: ['92.2%', 'FRAUD RISK'], bars: [['High Amount ($747)', 94], ['02:00 AM Window', 82], ['Shopping POS', 74], ['Distance (96 km)', 71]] }
+      const fraudPresets = {
+        normal: { amt: 39, hr: 14, dist: 22, risk: 0.0, cat: 'entertainment', label: 'Normal · $39' },
+        review: { amt: 111, hr: 23, dist: 91, risk: 70.0, cat: 'food_dining', label: 'OTP · $111' },
+        attack: { amt: 747, hr: 2, dist: 96, risk: 92.2, cat: 'shopping_pos', label: 'Block · $747' }
       };
+      let mlPreset = 'normal', mlState = { amt: 39, hr: 14, dist: 22 };
       const readout = document.createElement('div'); readout.className = 'wb-mini-readout';
       const rSpan = document.createElement('span'); const rStrong = document.createElement('strong');
+      rStrong.className = 'wb-verdict';
       readout.append(rSpan, rStrong);
+
+      const mlSliders = document.createElement('div'); mlSliders.className = 'wb-ml__sliders';
       const mlBars = document.createElement('div'); mlBars.className = 'wb-bars';
-      const showFraud = id => {
-        const fc = fraudCases[id] || fraudCases.normal;
-        rSpan.textContent = fc.summary;
-        rStrong.textContent = fc.out;
-        renderKpis([['0.9581', 'TEST PR-AUC'], fc.kpi, ['7.5ms', 'FASTAPI API']]);
-        renderBars(mlBars, fc.bars);
+      const sliderInputs = {};
+
+      const scoreFraud = (amt, hr, dist, preset) => {
+        if (preset && fraudPresets[preset]) return fraudPresets[preset].risk;
+        const night = (hr <= 5 || hr >= 22) ? (hr <= 4 ? 1.0 : 0.72) : 0.06;
+        const aScore = Math.min(1, amt / 650);
+        const dScore = Math.min(1, dist / 110);
+        const z = -4.2 + 3.9 * aScore + 2.5 * night + 2.1 * dScore;
+        return Math.round((100 / (1 + Math.exp(-z))) * 10) / 10;
       };
-      const mlTabs = makeMiniTabs([['normal', 'Normal · 0%'], ['review', 'OTP · 70%'], ['attack', 'Block · 92%']], showFraud);
-      showFraud('normal');
-      plotEl.replaceChildren(top, mlTabs, readout, mlBars);
+
+      const syncFraudUI = (presetKey) => {
+        const { amt, hr, dist } = mlState;
+        const risk = scoreFraud(amt, hr, dist, presetKey);
+        const nightPct = Math.round(((hr <= 5 || hr >= 22) ? (hr <= 4 ? 88 : 74) : 12));
+        const amtPct = Math.min(98, Math.max(4, Math.round((amt / 780) * 95)));
+        const distPct = Math.min(96, Math.max(6, Math.round((dist / 130) * 92)));
+        const safetyPct = Math.max(2, Math.round(100 - risk));
+
+        const tier = risk >= 80 ? ['BLOCK', 'is-bad'] : risk >= 35 ? ['HOLD OTP', 'is-warn'] : ['APPROVE', 'is-ok'];
+        const cat = presetKey ? fraudPresets[presetKey].cat : (amt > 350 ? 'shopping_pos' : amt > 85 ? 'food_dining' : 'entertainment');
+        rSpan.textContent = `$${amt} · ${cat} · ${String(hr).padStart(2, '0')}:00 · ${dist} km`;
+        rStrong.textContent = `→ ${tier[0]} (${risk.toFixed(1)}%)`;
+        rStrong.className = 'wb-verdict ' + tier[1];
+        renderKpis([['0.9581', 'TEST PR-AUC'], [`${risk.toFixed(1)}%`, 'FRAUD RISK'], ['7.5ms', 'FASTAPI API']]);
+        renderBars(mlBars, [
+          ['Amount Signal', amtPct],
+          ['Hour Window', nightPct],
+          ['Home Distance', distPct],
+          ['HistGB Safety', safetyPct]
+        ]);
+      };
+
+      const mlTabsWrap = document.createElement('div'); mlTabsWrap.className = 'wb-mini-tabs';
+      const mlBtns = Object.entries(fraudPresets).map(([key, cfg], idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'wb-mini-tab' + (idx === 0 ? ' is-on' : '');
+        b.textContent = cfg.label;
+        b.addEventListener('click', () => {
+          mlPreset = key;
+          mlState = { amt: cfg.amt, hr: cfg.hr, dist: cfg.dist };
+          mlBtns.forEach(x => x.classList.remove('is-on'));
+          b.classList.add('is-on');
+          Object.entries(sliderInputs).forEach(([k, { inp, val }]) => {
+            inp.value = mlState[k];
+            val.textContent = k === 'amt' ? `$${mlState[k]}` : k === 'hr' ? `${String(mlState[k]).padStart(2, '0')}:00` : `${mlState[k]} km`;
+          });
+          syncFraudUI(key);
+        });
+        return b;
+      });
+      mlTabsWrap.append(...mlBtns);
+
+      [
+        ['amt', 'Amount', 15, 1200, 5, v => `$${v}`],
+        ['hr', 'Hour (0-23)', 0, 23, 1, v => `${String(v).padStart(2, '0')}:00`],
+        ['dist', 'Distance', 0, 150, 1, v => `${v} km`]
+      ].forEach(([key, label, min, max, step, fmt]) => {
+        const row = document.createElement('label'); row.className = 'wb-srow';
+        const topRow = document.createElement('span'); topRow.className = 'wb-srow__t';
+        const nameEl = document.createElement('span'); nameEl.textContent = label;
+        const valEl = document.createElement('b'); valEl.textContent = fmt(mlState[key]);
+        topRow.append(nameEl, valEl);
+        const inp = document.createElement('input');
+        inp.type = 'range'; inp.min = min; inp.max = max; inp.step = step; inp.value = mlState[key];
+        inp.addEventListener('input', () => {
+          mlPreset = null;
+          mlState[key] = Number(inp.value);
+          valEl.textContent = fmt(mlState[key]);
+          mlBtns.forEach(x => x.classList.remove('is-on'));
+          syncFraudUI(null);
+        });
+        sliderInputs[key] = { inp, val: valEl };
+        row.append(topRow, inp);
+        mlSliders.appendChild(row);
+      });
+
+      syncFraudUI('normal');
+      plotEl.replaceChildren(win, top, mlTabsWrap, mlSliders, readout, mlBars);
     }
 
     function renderSubgrid(st) {
@@ -1449,10 +1559,7 @@
     }).observe(root, { attributes: true, attributeFilter: ['data-mode'] });
 
     steps.forEach((btn, i) => {
-      btn.addEventListener('pointerenter', () => {
-        warm(i);
-        if (canHover) setActive(i);
-      });
+      btn.addEventListener('pointerenter', () => warm(i));
       btn.addEventListener('click', () => {
         warm(i);
         setActive(i);
@@ -1474,7 +1581,7 @@
       clearTimeout(runTimer);
       steps.forEach(s => s.classList.remove('is-done'));
       runBtn.classList.add('running');
-      runBtn.textContent = 'Tracing 01 → 05...';
+      runBtn.textContent = 'Tracing 01 → 04...';
       let stepIdx = 0;
       const tick = () => {
         if (stepIdx > 0) steps[stepIdx - 1]?.classList.add('is-done');
@@ -1709,6 +1816,7 @@
         const vis = y > innerHeight * .75 && !(bot && bot.getBoundingClientRect().top < innerHeight - 8);
         if (tt) {
           tt.classList.toggle('show', vis);
+          document.body.classList.toggle('has-totop', !!vis);
           tt.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
           tt.dataset.on = getMode() === 'dark' ? 'dark' : 'light';
         }
