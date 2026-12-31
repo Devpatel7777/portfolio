@@ -1104,7 +1104,7 @@
     }, { passive: true });
   })();
 
-  /* ---------- Systems Workbench (Option 2: 5-Stage Pipeline + Telemetry + Room Portal) ---------- */
+  /* ---------- Systems Workbench (3D Side-Swipe Live Interactive Sandboxes + Room Portal) ---------- */
   (function workbench() {
     const ROUTES = ['power-bi/', 'sql-analytics/', 'machine-learning/', 'genai-agents/'];
     const SLUGS = ['power-bi', 'sql-analytics', 'machine-learning', 'genai-agents'];
@@ -1112,12 +1112,13 @@
 
     const STAGES = [
       {
+        kind: 'bi', door: 0,
         title: 'Power BI & Executive BI',
         sub: 'Star Schema · Fixed YoY DAX Telemetry',
+        repo: 'https://github.com/Devpatel7777/power-bi-final',
         ladder: ['Ingest 10,420+ Sales Rows', 'Clean Schemas in Power Query', 'Model FactSales + Dim Tables', 'Evaluate YoY Time-Intelligence'],
         kpis: [['10,420+', 'SALES ROWS'], ['₹48.6L', 'MODELED REVENUE'], ['31.4%', 'AVG MARGIN']],
         plotTop: ['EXECUTIVE BI // PBIX SNAPSHOT', 'YOY FIXED: SAMEPERIODLASTYEAR'],
-        kind: 'bi',
         tiles: [
           { lbl: 'REGION Q1–Q4', type: 'eq', vals: [35, 58, 42, 75, 68, 92, 60, 84, 52, 88, 95, 72] },
           { lbl: 'DAX SIGNAL', type: 'hb', vals: [92, 78, 64] },
@@ -1125,17 +1126,13 @@
         ]
       },
       {
+        kind: 'sql', door: 1,
         title: 'MySQL 3NF & 5-Set EDA',
         sub: 'Prodigy InfoTech · Normalized Relational Store',
+        repo: 'https://github.com/Devpatel7777/ecommerce-sql-analysis',
         ladder: ['Audit 500K Accidents + 4 Sets', 'Normalize Headers & Medians', 'Design 6-Table 3NF InnoDB', 'Run Window & CASE Queries'],
         kpis: [['500K+4', 'US ACCIDENT+4 SETS'], ['5 NB', 'PRODIGY REPO'], ['InnoDB', 'FOREIGN KEYS']],
         plotTop: ['SCHEMA TOPOLOGY // ECOMMERCE_3NF', 'PRODIGY RATING: OUTSTANDING'],
-        kind: 'sql',
-        schema: [
-          ['Orders ↔ Order_Items', 'Composite FK · Window SUM() OVER()'],
-          ['Customers → Loyalty', 'CASE Gold / Silver / Bronze Tiers'],
-          ['Prodigy-InfoTech (5 NB)', '500K-row Accidents + 4 Kaggle sets']
-        ],
         tiles: [
           { lbl: '5-REPO VOLUME', type: 'eq', vals: [48, 86, 64, 94, 72, 58, 90, 62, 78, 84, 68, 76] },
           { lbl: 'QUERY SHARE', type: 'hb', vals: [88, 66, 48] },
@@ -1143,12 +1140,13 @@
         ]
       },
       {
-        title: 'Machine Learning & MLOps',
-        sub: 'Fraud Detection FastAPI · 22-Class Crop ML',
+        kind: 'gaussian', door: 2,
+        title: 'Fraud Detection MLOps API',
+        sub: 'HistGB (0.9581 PR-AUC) · 60/20/20 Split · Docker',
+        repo: 'https://github.com/Devpatel7777/fraud-detection-mlops',
         ladder: ['6 Plain Transaction Features', 'Leak-Free 60/20/20 Split', 'HistGB (0.9581 PR-AUC) · RF · LR', 'FastAPI · 5 pytest · Docker · CI'],
-        kpis: [['0.9581', 'TEST PR-AUC'], ['89.5%', 'FRAUD RECALL'], ['7.5ms', 'FASTAPI API']],
+        kpis: [['0.9581', 'TEST PR-AUC'], ['0.0%', 'FRAUD RISK'], ['7.5ms', 'FASTAPI API']],
         plotTop: ['FRAUD RISK SCORING // HISTGRADIENTBOOSTING', '60/20/20 SPLIT · 0.9930 ROC-AUC'],
-        kind: 'gaussian',
         tiles: [
           { lbl: 'MODEL PR-AUC', type: 'eq', vals: [96, 95, 60, 99, 91, 90, 88, 74, 96, 95, 73, 90] },
           { lbl: 'FEATURE DRIVERS', type: 'hb', vals: [86, 40, 10] },
@@ -1156,12 +1154,41 @@
         ]
       },
       {
+        kind: 'vision', door: null, projId: 'defect-vision',
+        title: 'Multi-Domain Defect Vision',
+        sub: 'ResNet18 + Grad-CAM + ONNX · Tri-Gate OOD',
+        repo: 'https://github.com/Devpatel7777/manufacturing-defect-vision',
+        ladder: ['3,043 Multi-Domain Surface Parts', '320×320 Letterbox Aspect Preserve', 'ResNet18 + Grad-CAM (87.1% Hit)', 'ONNX 25.27ms + Tri-Gate OOD'],
+        kpis: [['0.9893', 'TEST PR-AUC'], ['99.6%', 'DEFECT PROB'], ['24.8ms', 'ONNX RUNTIME']],
+        plotTop: ['SURFACE INSPECTOR // RESNET18 + GRAD-CAM', 'MULTI-DOMAIN + TRI-GATE OOD'],
+        tiles: [
+          { lbl: 'DOMAIN PR-AUC', type: 'eq', vals: [99, 97, 94, 88, 92, 98, 86, 95, 99, 91, 89, 96] },
+          { lbl: 'ONNX SPEEDUP', type: 'hb', vals: [92, 68, 42] },
+          { lbl: 'RECALL @0.6', type: 'spark', pts: '2,24 24,18 46,14 68,9 90,6 114,4' }
+        ]
+      },
+      {
+        kind: 'claim', door: null, projId: 'insurance-agent',
+        title: 'HealthGuard Claim Triage',
+        sub: 'LangGraph HITL · BM25 + Chroma · INR',
+        repo: 'https://github.com/Devpatel7777/insurance-claim-agent',
+        ladder: ['Parse Itemized Medical Bill', 'Hybrid BM25 + Chroma RRF', 'Deterministic IRDAI & Room Math', 'Human HITL Signoff & Audit'],
+        kpis: [['100%', 'CLAUSE HIT'], ['₹1,06,650', 'NET PAYOUT'], ['17.6ms', 'SQL+RRF LAT']],
+        plotTop: ['ADJUDICATION ENGINE // LANGGRAPH HITL', '6 / 6 EXACT INR BENCHMARK'],
+        tiles: [
+          { lbl: 'BM25 + RRF HIT', type: 'eq', vals: [82, 90, 96, 100, 94, 88, 100, 92, 98, 90, 100, 96] },
+          { lbl: 'GUARDRAIL CHECKS', type: 'hb', vals: [100, 95, 88] },
+          { lbl: 'AUDIT SPEED', type: 'spark', pts: '2,22 24,19 46,15 68,11 90,7 114,4' }
+        ]
+      },
+      {
+        kind: 'rag', door: 3,
         title: 'GenAI, RAG & Agents',
-        sub: 'LangGraph Memory · Gemini Embeddings · Groq LPU',
+        sub: 'LangGraph Memory · Gemini · Groq LPU',
+        repo: 'https://github.com/Devpatel7777/Gen_AI',
         ladder: ['Chunk Multi-PDFs (1000 / 200)', 'Embed via Gemini Vector Index', 'Retrieve Top-k = 4 Passages', 'Orchestrate Groq + Serper Tools'],
-        kpis: [['k = 4', 'CHUNK OVLP 200'], ['LangGraph', 'AI COACH RAG'], ['Live LLM', 'GROQ + GEMINI']],
+        kpis: [['k = 4', 'CHUNK 1000/200'], ['Groq LPU', 'MULTI-PDF RAG'], ['Live LLM', 'SERPER + VECTOR']],
         plotTop: ['RETRIEVAL TRACE // VECTOR SIMILARITY', 'GROUNDED CITATIONS · NO HALLUCINATION'],
-        kind: 'rag',
         tiles: [
           { lbl: 'COSINE TOP-K', type: 'eq', vals: [40, 52, 68, 91, 88, 79, 64, 86, 74, 58, 82, 66] },
           { lbl: 'PRECISION', type: 'hb', vals: [91, 84, 72] },
@@ -1174,18 +1201,17 @@
     if (!sec) return;
     const steps = [...sec.querySelectorAll('.wb-step')];
     const arrows = [...sec.querySelectorAll('.wb-arrow')];
-    const ladderEl = $('#wbLadder', sec);
-    const kpisEl = $('#wbKpis', sec);
-    const plotEl = $('#wbPlot', sec);
-    const subgridEl = $('#wbSubgrid', sec);
-    const dinfo = $('#dinfo', sec);
+    const deck = $('#wbDeck', sec), stage = $('#wbStage', sec);
+    const prevBtn = $('#wbPrev', sec), nextBtn = $('#wbNext', sec);
+    const dotsEl = $('#wbDots', sec), counterEl = $('#wbCounter', sec);
     const runBtn = $('#pipeRunBtn', sec);
-    const openActiveBtn = $('#pipeOpenActive', sec);
     const veil = $('#veil'), wallv = $('#wallv');
     const MOB = matchMedia('(max-width: 639.98px)');
+    const DESK_STAGE = matchMedia('(min-width: 960px)');
+    if (!deck || !stage) return;
 
     const urlRole = new URLSearchParams(location.search).get('role');
-    let activeIdx = urlRole === 'analyst' ? 0 : urlRole === 'aiml' ? 3 : 2;
+    let activeIdx = urlRole === 'analyst' ? 0 : urlRole === 'aiml' ? 5 : 2;
     let busy = false;
 
     const SAME_ORIGIN = location.origin === 'null' ? '*' : location.origin;
@@ -1194,7 +1220,7 @@
     const DOC_TITLE = document.title;
 
     function loadRoom(i) {
-      if (frames[i]) return;
+      if (i < 0 || i >= ROUTES.length || frames[i]) return;
       const f = document.createElement('iframe');
       f.src = ROUTES[i] + '?embed=1&theme=' + getMode();
       f.title = TITLES[i];
@@ -1207,7 +1233,10 @@
       frames[i] = f;
       wallv.appendChild(f);
     }
-    const warm = i => { if (!warmed.has(i)) { warmed.add(i); loadRoom(i); } };
+    const warm = i => {
+      if (typeof i !== 'number' || i < 0 || i >= ROUTES.length) return;
+      if (!warmed.has(i)) { warmed.add(i); loadRoom(i); }
+    };
     const pick = i => { cur = i; frame = frames[i]; frameReady = !!ready[i]; frames.forEach((f, k) => f && f.classList.toggle('cur', k === i)); };
 
     if ('IntersectionObserver' in window) {
@@ -1220,7 +1249,7 @@
       obs.observe(sec);
     }
 
-    function renderKpis(items) {
+    function renderKpis(kpisEl, items) {
       if (!kpisEl) return;
       kpisEl.replaceChildren(...items.map(([val, lbl], k) => {
         const cell = document.createElement('div'); cell.className = 'wb__kpi' + (k === 0 ? ' is-hi' : '');
@@ -1242,6 +1271,7 @@
           btns.forEach(x => x.classList.remove('is-on'));
           b.classList.add('is-on');
           onPick(id);
+          requestAnimationFrame(syncStageHeight);
         });
         return b;
       });
@@ -1262,12 +1292,19 @@
       }));
     }
 
-    function renderPlot(st) {
-      if (!plotEl) return;
+    function syncStageHeight() {
+      if (DESK_STAGE.matches) { stage.style.height = ''; return; }
+      const activeSlide = stage.querySelector('.wb-slide[data-pos="0"]');
+      if (activeSlide) stage.style.height = `${Math.max(520, Math.ceil(activeSlide.scrollHeight))}px`;
+    }
+
+    function buildPlot(st, plotEl, kpisEl) {
       const winRoutes = {
         bi: 'pbix://executive-bi/yoy-dax',
         sql: 'mysql://ecommerce_3nf/prodigy-eda',
         gaussian: 'fastapi://fraud-scoring/predict',
+        vision: 'onnx://defect-vision/gradcam',
+        claim: 'langgraph://healthguard/hitl-adjudicate',
         rag: 'langgraph://multi-pdf-rag/retrieve'
       };
       const win = document.createElement('div'); win.className = 'wb-winbar';
@@ -1292,10 +1329,10 @@
           EAST:  { ord: 2720,  rev: 12.6, mgn: 28.5, yoy: '+14.0% YoY', q: [38, 52, 66, 76] }
         };
         const catData = {
-          ALL:    { share: 1.0,  off: 0,    bars: [['Phones', 92], ['Chairs', 76], ['Storage', 64], ['Binders', 52]] },
-          TECH:   { share: .44,  off: 2.8,  bars: [['Phones', 96], ['Machines', 78], ['Copiers', 68], ['Accessory', 58]] },
-          FURN:   { share: .32,  off: -1.6, bars: [['Chairs', 94], ['Tables', 72], ['Bookcase', 56], ['Furnish', 44]] },
-          OFFICE: { share: .24,  off: 1.4,  bars: [['Storage', 90], ['Binders', 79], ['Paper', 62], ['Appliance', 48]] }
+          ALL:    { share: 1.0, off: 0,    bars: [['Phones', 92], ['Chairs', 76], ['Storage', 64], ['Binders', 52]] },
+          TECH:   { share: .44, off: 2.8,  bars: [['Phones', 96], ['Machines', 78], ['Copiers', 68], ['Accessory', 58]] },
+          FURN:   { share: .32, off: -1.6, bars: [['Chairs', 94], ['Tables', 72], ['Bookcase', 56], ['Furnish', 44]] },
+          OFFICE: { share: .24, off: 1.4,  bars: [['Storage', 90], ['Binders', 79], ['Paper', 62], ['Appliance', 48]] }
         };
         let curReg = 'ALL', curCat = 'ALL';
         const svg = document.createElementNS(NS, 'svg');
@@ -1325,7 +1362,7 @@
           const mgn = `${(rd.mgn + cd.off).toFixed(1)}%`;
           r.textContent = `${rd.yoy} · ${curReg} / ${curCat}`;
           chR.textContent = rd.yoy;
-          renderKpis([[ord, 'SALES ROWS'], [rev, 'MODELED REVENUE'], [mgn, 'AVG MARGIN']]);
+          renderKpis(kpisEl, [[ord, 'SALES ROWS'], [rev, 'MODELED REVENUE'], [mgn, 'AVG MARGIN']]);
 
           const els = [], pts = [];
           rd.q.forEach((v, idx) => {
@@ -1381,7 +1418,7 @@
         box.append(pre, tbl);
         const renderSqlTab = id => {
           const d = sqlSets[id]; if (!d) return;
-          renderKpis(d.kpis);
+          renderKpis(kpisEl, d.kpis);
           pre.textContent = d.sql;
           const th = document.createElement('tr');
           d.head.forEach(h => { const e = document.createElement('th'); e.textContent = h; th.appendChild(e); });
@@ -1397,6 +1434,293 @@
         const sTabs = makeMiniTabs([['ltv', 'Loyalty CASE'], ['win', 'Window SUM()'], ['eda', 'Prodigy EDA']], renderSqlTab);
         renderSqlTab('ltv');
         plotEl.replaceChildren(win, top, sTabs, box);
+        return;
+      }
+
+      if (st.kind === 'vision') {
+        const samples = {
+          cast: { label: 'Cast-Def', surface: 'casting', p: 0.996, hx: 0.66, hy: 0.54, zone: 'CENTER-RIGHT', lat: '24.8ms', ood: false },
+          mag:  { label: 'Mag-Crack', surface: 'ferrite', p: 0.984, hx: 0.34, hy: 0.38, zone: 'UPPER-LEFT', lat: '25.3ms', ood: false },
+          kol:  { label: 'Kolektor', surface: 'copper', p: 0.941, hx: 0.52, hy: 0.68, zone: 'LOWER-CENTER', lat: '25.9ms', ood: false },
+          ok:   { label: 'Clean OK', surface: 'clean', p: 0.032, hx: 0.50, hy: 0.50, zone: 'CLEAR', lat: '23.4ms', ood: false },
+          ood:  { label: 'OOD Guard', surface: 'ood', p: 0.0, hx: 0.50, hy: 0.50, zone: 'QUARANTINED', lat: '6.2ms', ood: true }
+        };
+        let activeSample = 'cast', thr = 0.60, showCam = true, customImg = null, customStats = null;
+
+        const cOrig = document.createElement('canvas'); cOrig.width = 176; cOrig.height = 96;
+        const cCam = document.createElement('canvas'); cCam.width = 176; cCam.height = 96;
+        const capZone = document.createElement('b');
+
+        const f1 = document.createElement('div'); f1.className = 'wb-cv__frame';
+        const c1 = document.createElement('div'); c1.className = 'wb-cv__cap';
+        c1.innerHTML = '<span>Original Surface</span><b>320×320 Box</b>';
+        f1.append(c1, cOrig);
+
+        const f2 = document.createElement('div'); f2.className = 'wb-cv__frame';
+        const c2 = document.createElement('div'); c2.className = 'wb-cv__cap';
+        const c2L = document.createElement('span'); c2L.textContent = 'Grad-CAM Map';
+        c2.append(c2L, capZone);
+        f2.append(c2, cCam);
+
+        const cvGrid = document.createElement('div'); cvGrid.className = 'wb-cv__grid';
+        cvGrid.append(f1, f2);
+
+        const readout = document.createElement('div'); readout.className = 'wb-mini-readout';
+        const roL = document.createElement('span'); const roR = document.createElement('strong'); roR.className = 'wb-verdict';
+        readout.append(roL, roR);
+
+        const ctrlBar = document.createElement('div'); ctrlBar.className = 'wb-cv__bar';
+        const thrLbl = document.createElement('label'); thrLbl.className = 'wb-cv__ctrl';
+        const thrTxt = document.createElement('span'); thrTxt.textContent = 'Gate';
+        const thrVal = document.createElement('b'); thrVal.textContent = '0.60';
+        const thrInp = document.createElement('input'); thrInp.type = 'range'; thrInp.min = 0.35; thrInp.max = 0.90; thrInp.step = 0.05; thrInp.value = 0.60;
+        thrLbl.append(thrTxt, thrInp, thrVal);
+
+        const camLbl = document.createElement('label'); camLbl.className = 'wb-cv__ctrl';
+        const camChk = document.createElement('input'); camChk.type = 'checkbox'; camChk.checked = true;
+        camLbl.append(camChk, document.createTextNode('Heatmap'));
+
+        const upLbl = document.createElement('label'); upLbl.className = 'wb-cv__upload';
+        upLbl.textContent = 'Upload Part';
+        const upInp = document.createElement('input'); upInp.type = 'file'; upInp.accept = 'image/*';
+        upLbl.appendChild(upInp);
+        ctrlBar.append(thrLbl, camLbl, upLbl);
+
+        const drawSurface = (ctx, key, W, H) => {
+          if (key === 'custom' && customImg) {
+            ctx.fillStyle = '#0F1218'; ctx.fillRect(0, 0, W, H);
+            const scale = Math.min(W / customImg.width, H / customImg.height);
+            const dw = customImg.width * scale, dh = customImg.height * scale;
+            ctx.drawImage(customImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+            return;
+          }
+          if (key === 'ood') {
+            const g = ctx.createLinearGradient(0, 0, W, H);
+            g.addColorStop(0, '#ff6b4a'); g.addColorStop(0.5, '#f5d042'); g.addColorStop(1, '#34d399');
+            ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+            ctx.fillStyle = 'rgba(20,24,34,.7)'; ctx.font = 'bold 10px JetBrains Mono, monospace';
+            ctx.fillText('NON-INDUSTRIAL OOD SAMPLE', 12, H / 2 + 3);
+            return;
+          }
+          ctx.fillStyle = key === 'copper' ? '#2c221b' : '#1b1f26';
+          ctx.fillRect(0, 0, W, H);
+          if (key === 'casting' || key === 'clean') {
+            const g = ctx.createRadialGradient(W * 0.5, H * 0.5, 6, W * 0.5, H * 0.5, 44);
+            g.addColorStop(0, '#101216'); g.addColorStop(0.32, '#5c6470'); g.addColorStop(0.62, '#2d333d'); g.addColorStop(0.86, '#76808f'); g.addColorStop(1, '#181c22');
+            ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W * 0.5, H * 0.5, 43, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,.12)';
+            for (let rad = 16; rad < 42; rad += 5) { ctx.beginPath(); ctx.arc(W * 0.5, H * 0.5, rad, 0, Math.PI * 2); ctx.stroke(); }
+          } else if (key === 'ferrite') {
+            ctx.fillStyle = '#25282e'; ctx.fillRect(10, 8, W - 20, H - 16);
+            ctx.strokeStyle = 'rgba(255,255,255,.07)';
+            for (let x = 14; x < W - 14; x += 9) { ctx.beginPath(); ctx.moveTo(x, 8); ctx.lineTo(x, H - 8); ctx.stroke(); }
+          } else if (key === 'copper') {
+            ctx.fillStyle = '#3c2a1e'; ctx.fillRect(8, 8, W - 16, H - 16);
+            ctx.strokeStyle = 'rgba(223,186,116,.14)';
+            for (let x = 12; x < W - 12; x += 7) { ctx.beginPath(); ctx.moveTo(x, 8); ctx.lineTo(x, H - 8); ctx.stroke(); }
+          }
+          if (key === 'casting') {
+            ctx.fillStyle = '#07080a';
+            [[0.66, 0.54, 4.5], [0.69, 0.49, 2.6], [0.63, 0.58, 2.2]].forEach(([fx, fy, r0]) => {
+              ctx.beginPath(); ctx.arc(W * fx, H * fy, r0, 0, Math.PI * 2); ctx.fill();
+            });
+          } else if (key === 'ferrite') {
+            ctx.strokeStyle = '#090b0f'; ctx.lineWidth = 2.4;
+            ctx.beginPath(); ctx.moveTo(W * 0.25, H * 0.26); ctx.lineTo(W * 0.34, H * 0.38); ctx.lineTo(W * 0.43, H * 0.47); ctx.stroke();
+          } else if (key === 'copper') {
+            ctx.strokeStyle = '#120d09'; ctx.lineWidth = 1.8;
+            ctx.beginPath(); ctx.moveTo(W * 0.46, H * 0.62); ctx.bezierCurveTo(W * 0.51, H * 0.67, W * 0.54, H * 0.72, W * 0.60, H * 0.71); ctx.stroke();
+          }
+        };
+
+        const syncVision = () => {
+          const info = activeSample === 'custom' && customStats ? customStats : samples[activeSample];
+          const surfKey = activeSample === 'custom' ? 'custom' : info.surface;
+          const W = cOrig.width, H = cOrig.height;
+          const octx = cOrig.getContext('2d'), hctx = cCam.getContext('2d');
+          drawSurface(octx, surfKey, W, H);
+          drawSurface(hctx, surfKey, W, H);
+
+          if (showCam && !info.ood && (info.p >= 0.2 || activeSample === 'custom')) {
+            const x = info.hx * W, y = info.hy * H, r0 = Math.max(18, info.p * 32);
+            const jet = hctx.createRadialGradient(x, y, 2, x, y, r0);
+            jet.addColorStop(0, 'rgba(239,68,68,.90)');
+            jet.addColorStop(0.42, 'rgba(245,158,11,.68)');
+            jet.addColorStop(0.75, 'rgba(34,211,238,.42)');
+            jet.addColorStop(1, 'rgba(30,58,138,.0)');
+            hctx.fillStyle = jet; hctx.fillRect(0, 0, W, H);
+            if (info.p >= thr) {
+              hctx.strokeStyle = '#fef08a'; hctx.lineWidth = 1.2;
+              hctx.strokeRect(x - 13, y - 11, 26, 22);
+            }
+          }
+
+          capZone.textContent = info.zone;
+          if (info.ood) {
+            roL.textContent = 'Tri-Gate OOD Blocked (Cosine/Entropy > τ)';
+            roR.textContent = 'OOD QUARANTINE';
+            roR.className = 'wb-verdict is-warn';
+            renderKpis(kpisEl, [['0.9893', 'TEST PR-AUC'], ['OOD FAIL', 'TRI-GATE GUARD'], [info.lat, 'GUARD LATENCY']]);
+          } else {
+            const rejected = info.p >= thr;
+            roL.textContent = `${info.label} · p=${(info.p * 100).toFixed(1)}% vs Gate ${thr.toFixed(2)}`;
+            roR.textContent = rejected ? `REJECT · ${info.zone}` : 'PASS · CLEAN';
+            roR.className = 'wb-verdict ' + (rejected ? 'is-bad' : 'is-ok');
+            renderKpis(kpisEl, [['0.9893', 'TEST PR-AUC'], [`${(info.p * 100).toFixed(1)}%`, 'DEFECT PROB'], [info.lat, 'ONNX RUNTIME']]);
+          }
+        };
+
+        const vTabs = makeMiniTabs(
+          Object.entries(samples).map(([k, v]) => [k, v.label]),
+          k => { activeSample = k; syncVision(); }
+        );
+        thrInp.addEventListener('input', () => {
+          thr = Number(thrInp.value);
+          thrVal.textContent = thr.toFixed(2);
+          syncVision();
+        });
+        camChk.addEventListener('change', () => { showCam = camChk.checked; syncVision(); });
+        upInp.addEventListener('change', () => {
+          const f = upInp.files?.[0];
+          if (!f) return;
+          const img = new Image();
+          img.onload = () => {
+            customImg = img;
+            const tmp = document.createElement('canvas'); tmp.width = 96; tmp.height = 64;
+            const tctx = tmp.getContext('2d');
+            tctx.drawImage(img, 0, 0, 96, 64);
+            const data = tctx.getImageData(0, 0, 96, 64).data;
+            let bestE = -1, bx = 0.5, by = 0.5, satSum = 0;
+            for (let gy = 0; gy < 4; gy++) {
+              for (let gx = 0; gx < 6; gx++) {
+                let e = 0, cnt = 0;
+                for (let y = gy * 16 + 1; y < (gy + 1) * 16 - 1; y++) {
+                  for (let x = gx * 16 + 1; x < (gx + 1) * 16 - 1; x++) {
+                    const idx = (y * 96 + x) * 4, r1 = data[idx], g1 = data[idx + 1], b1 = data[idx + 2];
+                    const luma = 0.299 * r1 + 0.587 * g1 + 0.114 * b1;
+                    const idxR = idx + 4, lumaR = 0.299 * data[idxR] + 0.587 * data[idxR + 1] + 0.114 * data[idxR + 2];
+                    e += Math.abs(luma - lumaR);
+                    const mx = Math.max(r1, g1, b1), mn = Math.min(r1, g1, b1);
+                    satSum += mx ? (mx - mn) / mx : 0;
+                    cnt++;
+                  }
+                }
+                const meanE = e / Math.max(1, cnt);
+                if (meanE > bestE) { bestE = meanE; bx = (gx + 0.5) / 6; by = (gy + 0.5) / 4; }
+              }
+            }
+            const avgSat = satSum / (96 * 64);
+            const prob = Math.max(0.08, Math.min(0.98, bestE / 18));
+            const zoneY = by < 0.36 ? 'UPPER' : by > 0.64 ? 'LOWER' : 'CENTER';
+            const zoneX = bx < 0.36 ? 'LEFT' : bx > 0.64 ? 'RIGHT' : 'MID';
+            customStats = {
+              label: f.name.slice(0, 14),
+              p: prob, hx: bx, hy: by, zone: `${zoneY}-${zoneX}`, lat: '18.4ms',
+              ood: avgSat > 0.42
+            };
+            activeSample = 'custom';
+            syncVision();
+            URL.revokeObjectURL(img.src);
+          };
+          img.src = URL.createObjectURL(f);
+        });
+
+        syncVision();
+        plotEl.replaceChildren(win, top, vTabs, ctrlBar, cvGrid, readout);
+        return;
+      }
+
+      if (st.kind === 'claim') {
+        const claims = {
+          surg: {
+            btn: 'Surgery ₹1.18L', billed: 118500, dailyRoom: 4200, days: 3, capRate: 0.01, copay: 0.10, waitFail: false, refuse: false,
+            clause: 'CLAUSE C-4.1 · SURGICAL HOSPITALIZATION',
+            cite: 'Surgical procedures covered up to Sum Insured with 10% co-pay & 1%/day room gate.'
+          },
+          cap: {
+            btn: 'Room Cap 1%', billed: 96000, dailyRoom: 8000, days: 4, capRate: 0.01, copay: 0.10, waitFail: false, refuse: false,
+            clause: 'CLAUSE C-3.2 · 1% ROOM CAP & PRO-RATA',
+            cite: 'When room tariff exceeds 1% Sum Insured/day, associate charges scale pro-rata pre co-pay.'
+          },
+          wait: {
+            btn: 'Wait <24m', billed: 64000, dailyRoom: 3500, days: 2, capRate: 0.01, copay: 0.10, waitFail: true, refuse: false,
+            clause: 'CLAUSE EXC-2.2 · 24-MONTH WAITING PERIOD',
+            cite: 'Policy Month 11 (< 24 months): deterministic exclusion gate overrides LLM summary.'
+          },
+          bad: {
+            btn: 'Invalid Doc', billed: 0, dailyRoom: 0, days: 0, capRate: 0.01, copay: 0, waitFail: false, refuse: true,
+            clause: 'GUARDRAIL 422 · NON-MEDICAL / MISSING ID',
+            cite: 'Missing hospital registration & itemized tariff codes — refused with zero hallucination.'
+          }
+        };
+        let activeClaim = 'surg', sumInsured = 500000, hitlNote = 'Pending HITL';
+
+        const nodeRow = document.createElement('div'); nodeRow.className = 'wb-claim__nodes';
+        const nodeEls = ['01 Parse Bill', '02 BM25+RRF', '03 INR Math', '04 HITL Gate'].map(t => {
+          const el = document.createElement('div'); el.className = 'wb-node is-lit'; el.textContent = t; return el;
+        });
+        nodeRow.append(...nodeEls);
+
+        const clauseBox = document.createElement('div'); clauseBox.className = 'wb-claim__clause';
+        const clTitle = document.createElement('b'); const clBody = document.createElement('span');
+        clauseBox.append(clTitle, clBody);
+
+        const ledger = document.createElement('div'); ledger.className = 'wb-claim__ledger';
+        const cellBill = document.createElement('div'); cellBill.className = 'wb-claim__cell';
+        const cellDed = document.createElement('div'); cellDed.className = 'wb-claim__cell';
+        const cellPay = document.createElement('div'); cellPay.className = 'wb-claim__cell';
+        ledger.append(cellBill, cellDed, cellPay);
+
+        const hitlRow = document.createElement('div'); hitlRow.className = 'wb-claim__hitl';
+        const ro = document.createElement('strong'); ro.className = 'wb-verdict';
+        const btns = document.createElement('div'); btns.className = 'wb-claim__btns';
+        const bApp = document.createElement('button'); bApp.type = 'button'; bApp.className = 'wb-claim__btn is-approve'; bApp.textContent = '✓ Approve HITL';
+        const bHold = document.createElement('button'); bHold.type = 'button'; bHold.className = 'wb-claim__btn is-hold'; bHold.textContent = '⚑ Escalate';
+        btns.append(bApp, bHold);
+        hitlRow.append(ro, btns);
+
+        const fmtINR = n => '₹' + Math.round(n).toLocaleString('en-IN');
+        const syncClaim = () => {
+          const c = claims[activeClaim];
+          clTitle.textContent = c.clause;
+          clBody.textContent = c.cite;
+          let ded = 0, pay = 0, verdict = '', cls = 'is-ok';
+          if (c.refuse) {
+            verdict = `422 REFUSE · ${hitlNote}`; cls = 'is-bad';
+          } else if (c.waitFail) {
+            ded = c.billed; pay = 0; verdict = `REJECT ₹0 · ${hitlNote}`; cls = 'is-bad';
+          } else {
+            const capDay = sumInsured * c.capRate;
+            const ratio = c.dailyRoom > capDay ? (capDay / c.dailyRoom) : 1;
+            const afterCap = c.billed * ratio;
+            pay = afterCap * (1 - c.copay);
+            ded = c.billed - pay;
+            verdict = (ratio < 1 ? `PRO-RATA ${(ratio * 100).toFixed(0)}%` : 'APPROVE') + ` · ${hitlNote}`;
+            cls = ratio < 1 ? 'is-warn' : 'is-ok';
+          }
+          cellBill.innerHTML = `<span>Billed</span><b>${c.refuse ? 'N/A' : fmtINR(c.billed)}</b>`;
+          cellDed.innerHTML = `<span>Deductions</span><b>${c.refuse ? 'Blocked' : fmtINR(ded)}</b>`;
+          cellPay.innerHTML = `<span>INR Payout</span><b>${c.refuse ? 'HTTP 422' : fmtINR(pay)}</b>`;
+          ro.textContent = verdict;
+          ro.className = 'wb-verdict ' + cls;
+          renderKpis(kpisEl, [['100%', 'CLAUSE HIT'], [c.refuse ? 'HTTP 422' : fmtINR(pay), 'NET PAYOUT'], ['17.6ms', 'SQL+RRF LAT']]);
+        };
+
+        const cTabs = makeMiniTabs(Object.entries(claims).map(([k, v]) => [k, v.btn]), k => {
+          activeClaim = k; hitlNote = 'Pending HITL'; syncClaim();
+        });
+        cTabs.style.marginBottom = '0';
+        const siRow = document.createElement('div'); siRow.className = 'wb-claim__sirow';
+        const siLbl = document.createElement('span'); siLbl.className = 'wb-claim__silbl'; siLbl.textContent = 'SUM INSURED';
+        const siTabs = makeMiniTabs([['500000', '₹5L'], ['300000', '₹3L'], ['1000000', '₹10L']], val => {
+          sumInsured = Number(val); syncClaim();
+        });
+        siRow.append(siLbl, siTabs);
+        bApp.addEventListener('click', () => { hitlNote = 'Signed Off (Audit)'; syncClaim(); });
+        bHold.addEventListener('click', () => { hitlNote = 'Escalated HITL'; syncClaim(); });
+
+        syncClaim();
+        plotEl.replaceChildren(win, top, nodeRow, cTabs, siRow, clauseBox, ledger, hitlRow);
         return;
       }
 
@@ -1446,7 +1770,7 @@
         review: { amt: 111, hr: 23, dist: 91, risk: 70.0, cat: 'food_dining', label: 'OTP · $111' },
         attack: { amt: 747, hr: 2, dist: 96, risk: 92.2, cat: 'shopping_pos', label: 'Block · $747' }
       };
-      let mlPreset = 'normal', mlState = { amt: 39, hr: 14, dist: 22 };
+      let mlState = { amt: 39, hr: 14, dist: 22 };
       const readout = document.createElement('div'); readout.className = 'wb-mini-readout';
       const rSpan = document.createElement('span'); const rStrong = document.createElement('strong');
       rStrong.className = 'wb-verdict';
@@ -1478,7 +1802,7 @@
         rSpan.textContent = `$${amt} · ${cat} · ${String(hr).padStart(2, '0')}:00 · ${dist} km`;
         rStrong.textContent = `→ ${tier[0]} (${risk.toFixed(1)}%)`;
         rStrong.className = 'wb-verdict ' + tier[1];
-        renderKpis([['0.9581', 'TEST PR-AUC'], [`${risk.toFixed(1)}%`, 'FRAUD RISK'], ['7.5ms', 'FASTAPI API']]);
+        renderKpis(kpisEl, [['0.9581', 'TEST PR-AUC'], [`${risk.toFixed(1)}%`, 'FRAUD RISK'], ['7.5ms', 'FASTAPI API']]);
         renderBars(mlBars, [
           ['Amount Signal', amtPct],
           ['Hour Window', nightPct],
@@ -1494,7 +1818,6 @@
         b.className = 'wb-mini-tab' + (idx === 0 ? ' is-on' : '');
         b.textContent = cfg.label;
         b.addEventListener('click', () => {
-          mlPreset = key;
           mlState = { amt: cfg.amt, hr: cfg.hr, dist: cfg.dist };
           mlBtns.forEach(x => x.classList.remove('is-on'));
           b.classList.add('is-on');
@@ -1521,7 +1844,6 @@
         const inp = document.createElement('input');
         inp.type = 'range'; inp.min = min; inp.max = max; inp.step = step; inp.value = mlState[key];
         inp.addEventListener('input', () => {
-          mlPreset = null;
           mlState[key] = Number(inp.value);
           valEl.textContent = fmt(mlState[key]);
           mlBtns.forEach(x => x.classList.remove('is-on'));
@@ -1536,8 +1858,7 @@
       plotEl.replaceChildren(win, top, mlTabsWrap, mlSliders, readout, mlBars);
     }
 
-    function renderSubgrid(st) {
-      if (!subgridEl) return;
+    function renderSubgrid(st, subgridEl) {
       const NS = 'http://www.w3.org/2000/svg';
       const cards = st.tiles.map(t => {
         const box = document.createElement('div'); box.className = 'wb-tile';
@@ -1574,69 +1895,200 @@
       subgridEl.replaceChildren(...cards);
     }
 
+    let suppressClickUntil = 0;
+
+    function buildSlide(st, idx) {
+      const panel = document.createElement('article');
+      panel.className = 'wb__panel wb-slide';
+
+      const left = document.createElement('div'); left.className = 'wb__left';
+      const kicker = document.createElement('p'); kicker.className = 'wb__kicker'; kicker.textContent = `ARCHITECTURE PIPELINE · ${String(idx + 1).padStart(2, '0')} / ${String(STAGES.length).padStart(2, '0')}`;
+      const h3 = document.createElement('h3'); h3.className = 'dinfo__h wb__stage-title'; h3.textContent = st.title;
+      const sub = document.createElement('p'); sub.className = 'dinfo__t wb__stage-sub'; sub.textContent = st.sub;
+
+      const ladderEl = document.createElement('ol'); ladderEl.className = 'wb__ladder';
+      st.ladder.forEach((stepText, k) => {
+        const li = document.createElement('li');
+        const num = document.createElement('span'); num.textContent = String(k + 1).padStart(2, '0');
+        const txt = document.createElement('strong'); txt.textContent = stepText;
+        li.append(num, txt);
+        ladderEl.appendChild(li);
+      });
+
+      const kpisEl = document.createElement('div'); kpisEl.className = 'wb__kpis';
+      renderKpis(kpisEl, st.kpis);
+
+      const acts = document.createElement('div'); acts.className = 'wb-acts';
+      const cta = document.createElement('button'); cta.type = 'button'; cta.className = 'wb__cta';
+      if (typeof st.door === 'number') {
+        cta.textContent = 'Open Interactive Room →';
+        cta.addEventListener('click', () => enter(st.door, idx));
+      } else {
+        cta.textContent = 'Inspect Case →';
+        cta.addEventListener('click', () => window.openProjectCase?.(st.projId));
+      }
+      const gh = document.createElement('a'); gh.className = 'proj__gh';
+      gh.href = st.repo; gh.target = '_blank'; gh.rel = 'noopener noreferrer';
+      gh.textContent = 'GitHub ↗';
+      acts.append(cta, gh);
+
+      left.append(kicker, h3, sub, ladderEl, kpisEl, acts);
+
+      const right = document.createElement('div'); right.className = 'wb__right';
+      const screen = document.createElement('div'); screen.className = 'wb__screen';
+      const plotEl = document.createElement('div'); plotEl.className = 'wb__plot';
+      const subgridEl = document.createElement('div'); subgridEl.className = 'wb__subgrid';
+      buildPlot(st, plotEl, kpisEl);
+      renderSubgrid(st, subgridEl);
+      screen.append(plotEl, subgridEl);
+      right.appendChild(screen);
+
+      panel.append(left, right);
+      panel.addEventListener('click', () => {
+        if (performance.now() < suppressClickUntil) return;
+        const pos = panel.getAttribute('data-pos');
+        if (pos === '-1') go(-1);
+        else if (pos === '1') go(1);
+      });
+      return panel;
+    }
+
+    stage.replaceChildren(...STAGES.map((st, idx) => buildSlide(st, idx)));
+    if (dotsEl) {
+      dotsEl.replaceChildren(...STAGES.map((st, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button'; dot.className = 'proj-dot';
+        dot.setAttribute('aria-label', `Go to ${st.title}`);
+        dot.addEventListener('click', () => setActive(idx));
+        return dot;
+      }));
+    }
+
+    function computeSlot(idx, active, total) {
+      let rel = (idx - active + total) % total;
+      if (rel > total / 2) rel -= total;
+      if (rel === 0) return '0';
+      if (rel === -1) return '-1';
+      if (rel === 1) return '1';
+      return rel < 0 ? 'far-left' : 'far-right';
+    }
+
     function setActive(i) {
-      activeIdx = Math.max(0, Math.min(STAGES.length - 1, i));
-      const st = STAGES[activeIdx];
+      const n = STAGES.length;
+      activeIdx = ((Number(i) || 0) % n + n) % n;
       steps.forEach((b, k) => {
         b.classList.toggle('is-active', k === activeIdx);
         b.setAttribute('aria-pressed', String(k === activeIdx));
       });
       arrows.forEach((a, k) => a.classList.toggle('is-lit', k < activeIdx));
 
-      if (dinfo) {
-        dinfo.querySelector('.dinfo__h').textContent = st.title;
-        dinfo.querySelector('.dinfo__t').textContent = st.sub;
+      [...stage.children].forEach((slide, idx) => {
+        const pos = computeSlot(idx, activeIdx, n);
+        slide.setAttribute('data-pos', pos);
+        slide.setAttribute('aria-hidden', String(pos !== '0'));
+        slide.tabIndex = pos === '0' ? 0 : -1;
+      });
+      if (dotsEl) {
+        [...dotsEl.children].forEach((d, idx) => {
+          const on = idx === activeIdx;
+          d.classList.toggle('on', on);
+          d.setAttribute('aria-selected', String(on));
+        });
       }
-      if (ladderEl) {
-        ladderEl.replaceChildren(...st.ladder.map((stepText, k) => {
-          const li = document.createElement('li');
-          const num = document.createElement('span'); num.textContent = String(k + 1).padStart(2, '0');
-          const txt = document.createElement('strong'); txt.textContent = stepText;
-          li.append(num, txt);
-          return li;
-        }));
+      if (counterEl) {
+        counterEl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
       }
-      renderKpis(st.kpis);
-      if (openActiveBtn) openActiveBtn.textContent = `Open Interactive Room →`;
-      renderPlot(st);
-      renderSubgrid(st);
+      const st = STAGES[activeIdx];
+      if (typeof st?.door === 'number') warm(st.door);
+      requestAnimationFrame(syncStageHeight);
     }
 
+    function go(delta) { setActive(activeIdx + delta); }
+
     setActive(activeIdx);
+    addEventListener('resize', () => requestAnimationFrame(syncStageHeight), { passive: true });
     new MutationObserver(() => {
       frames.forEach(f => { try { f?.contentWindow?.postMessage({ wall: 'mode', mode: getMode(), theme: getMode() }, SAME_ORIGIN); } catch (e) {} });
     }).observe(root, { attributes: true, attributeFilter: ['data-mode'] });
 
     steps.forEach((btn, i) => {
-      btn.addEventListener('pointerenter', () => warm(i));
-      btn.addEventListener('click', () => {
-        warm(i);
-        setActive(i);
-      });
+      btn.addEventListener('pointerenter', () => { if (typeof STAGES[i]?.door === 'number') warm(STAGES[i].door); });
+      btn.addEventListener('click', () => setActive(i));
       btn.addEventListener('keydown', e => {
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
           e.preventDefault();
           const next = (i + (e.key === 'ArrowRight' ? 1 : -1) + steps.length) % steps.length;
           steps[next].focus();
-          warm(next);
           setActive(next);
         }
       });
     });
-    openActiveBtn?.addEventListener('click', () => enter(activeIdx));
+    prevBtn?.addEventListener('click', () => go(-1));
+    nextBtn?.addEventListener('click', () => go(1));
+    deck.addEventListener('keydown', e => {
+      if (e.target?.closest?.('input, textarea, select')) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    });
+
+    // Horizontal swipe gesture (preserves inner sliders/forms/buttons & vertical scroll)
+    let startX = null, startY = null, dragging = false, dx = 0, tStart = 0;
+    const onDown = (x, y, target) => {
+      if (target?.closest?.('a, button, input, select, textarea, label, form')) return;
+      startX = x; startY = y; dragging = false; dx = 0; tStart = performance.now();
+    };
+    const onMove = (x, y, cancelEvent) => {
+      if (startX === null) return;
+      const diffX = x - startX, diffY = y - startY;
+      if (!dragging) {
+        if (Math.abs(diffY) > Math.abs(diffX) && Math.abs(diffY) > 10) { startX = null; return; }
+        if (Math.abs(diffX) > 10) { dragging = true; deck.classList.add('dragging'); }
+      }
+      if (dragging) {
+        cancelEvent?.();
+        dx = Math.max(-260, Math.min(260, diffX));
+        deck.style.setProperty('--drag', `${dx.toFixed(1)}px`);
+      }
+    };
+    const onEnd = () => {
+      if (startX === null && !dragging) return;
+      const dt = Math.max(1, performance.now() - tStart);
+      const fastFlick = Math.abs(dx) > 28 && (Math.abs(dx) / dt) > 0.35;
+      deck.classList.remove('dragging');
+      deck.style.setProperty('--drag', '0px');
+      if (dragging) {
+        suppressClickUntil = performance.now() + 300;
+        if (Math.abs(dx) > 65 || fastFlick) go(dx < 0 ? 1 : -1);
+      }
+      startX = null; startY = null; dragging = false; dx = 0;
+    };
+
+    stage.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      onDown(e.clientX, e.clientY, e.target);
+    });
+    addEventListener('pointermove', e => onMove(e.clientX, e.clientY, () => e.preventDefault?.()));
+    addEventListener('pointerup', onEnd);
+    addEventListener('pointercancel', onEnd);
+    stage.addEventListener('touchstart', e => {
+      if (e.touches[0]) onDown(e.touches[0].clientX, e.touches[0].clientY, e.target);
+    }, { passive: true });
+    stage.addEventListener('touchmove', e => {
+      if (e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY, () => { if (e.cancelable) e.preventDefault(); });
+    }, { passive: false });
+    stage.addEventListener('touchend', onEnd);
 
     let runTimer = 0;
     runBtn?.addEventListener('click', () => {
       clearTimeout(runTimer);
       steps.forEach(s => s.classList.remove('is-done'));
       runBtn.classList.add('running');
-      runBtn.textContent = 'Tracing 01 → 04...';
+      runBtn.textContent = 'Tracing 01 → 06...';
       let stepIdx = 0;
       const tick = () => {
         if (stepIdx > 0) steps[stepIdx - 1]?.classList.add('is-done');
         if (stepIdx < steps.length) {
           setActive(stepIdx);
-          warm(stepIdx);
           stepIdx += 1;
           runTimer = setTimeout(tick, reduced ? 40 : 480);
         } else {
@@ -1648,17 +2100,17 @@
       tick();
     });
 
-    function enter(i) {
-      if (busy) return;
+    function enter(doorIdx, stageIdx) {
+      if (busy || doorIdx < 0 || doorIdx >= ROUTES.length) return;
       busy = true;
-      setActive(i);
-      warm(i);
+      if (typeof stageIdx === 'number') setActive(stageIdx);
+      warm(doorIdx);
       if (MOB.matches) {
-        setTimeout(() => { location.href = ROUTES[i]; }, 80);
+        setTimeout(() => { location.href = ROUTES[doorIdx]; }, 80);
         return;
       }
       setTimeout(() => {
-        pick(i);
+        pick(doorIdx);
         if (frameReady) {
           wallv.classList.add('on');
           document.body.classList.add('has-overlay');
@@ -1667,28 +2119,29 @@
           requestAnimationFrame(() => {
             inWall = true;
             wallv.classList.add('live');
-            try { history.pushState({ wall: 1 }, '', ROUTES[i]); pushed = true; } catch (e) { pushed = false; }
-            document.title = TITLES[i] + ' — Dev Patel';
+            try { history.pushState({ wall: 1 }, '', ROUTES[doorIdx]); pushed = true; } catch (e) { pushed = false; }
+            document.title = TITLES[doorIdx] + ' — Dev Patel';
             try { frame.contentWindow?.postMessage({ wall: 'enter', mode: getMode(), theme: getMode() }, SAME_ORIGIN); frame.contentWindow?.focus(); } catch (e) {}
           });
         } else {
           veil.className = 'veil veil--glow';
           veil.style.clipPath = 'none';
           veil.hidden = false;
-          requestAnimationFrame(() => { location.href = ROUTES[i]; });
+          requestAnimationFrame(() => { location.href = ROUTES[doorIdx]; });
         }
       }, reduced ? 0 : 100);
     }
 
     window.openDoor = i => {
-      const idx = Math.max(0, Math.min(ROUTES.length - 1, Number(i) || 0));
+      const doorIdx = Math.max(0, Math.min(ROUTES.length - 1, Number(i) || 0));
+      const stageIdx = Math.max(0, STAGES.findIndex(s => s.door === doorIdx));
       if (busy || inWall) return;
-      if (MOB.matches) { location.href = ROUTES[idx]; return; }
+      if (MOB.matches) { location.href = ROUTES[doorIdx]; return; }
       const top = sec.getBoundingClientRect().top + pageYOffset;
       if (Math.abs(pageYOffset - top) > 80) scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
-      warm(idx);
-      setActive(idx);
-      setTimeout(() => enter(idx), reduced ? 0 : 320);
+      warm(doorIdx);
+      setActive(stageIdx);
+      setTimeout(() => enter(doorIdx, stageIdx), reduced ? 0 : 320);
     };
 
     function leaveWall() {
@@ -1703,7 +2156,7 @@
         $('.hdr')?.classList.remove('away');
         if (!document.querySelector('.modal:not([hidden])')) document.body.classList.remove('has-overlay');
         busy = false;
-        steps[cur]?.focus({ preventScroll: true });
+        steps[activeIdx]?.focus({ preventScroll: true });
         if (afterLeave) { const f = afterLeave; afterLeave = null; setTimeout(f, 40); }
       }, reduced ? 0 : 180);
     }
@@ -2904,17 +3357,15 @@
     requestAnimationFrame(tick);
   })();
 
-  /* ---------- Featured Projects 3D Swipe Showcase & Case Modal (#projects) ---------- */
+  /* ---------- Featured Projects Grid & Case Studies Modal (#projects) ---------- */
   (function initProjectsGrid() {
-    const grid = $('#projGrid'), deck = $('#projDeck'), filtersEl = $('#projFilters');
-    const prevBtn = $('#projPrev'), nextBtn = $('#projNext'), dotsEl = $('#projDots'), counterEl = $('#projCounter');
+    const grid = $('#projGrid'), filtersEl = $('#projFilters');
     const pm = $('#projModal'), pmPanel = $('#pmPanel');
-    if (!grid || !deck || !filtersEl) return;
+    if (!grid || !filtersEl) return;
 
     const PROJECTS = [
       {
-        id: 'defect-vision', cat: 'mlops', theme: 'vision', label: 'DEEP LEARNING · GRAD-CAM · ONNX',
-        image: 'assets/proj-defect.png',
+        id: 'defect-vision', cat: 'mlops', label: 'DEEP LEARNING · GRAD-CAM · ONNX',
         title: 'Multi-Domain Defect Vision',
         summary: 'ResNet18 + Grad-CAM + ONNX Runtime QA inspector across 3,043 industrial surfaces (Metal Casting, Magnetic-Tile, KolektorSDD) with Tri-Gate OOD guardrail.',
         metrics: [['0.9893', 'Test PR-AUC (661 parts)'], ['97.0%', 'Recall · 25.27ms ONNX']],
@@ -2927,8 +3378,7 @@
         ]
       },
       {
-        id: 'insurance-agent', cat: 'genai', theme: 'genai', label: 'AGENTIC RAG · LANGGRAPH HITL',
-        image: 'assets/proj-insurance.png',
+        id: 'insurance-agent', cat: 'genai', label: 'AGENTIC RAG · LANGGRAPH HITL',
         title: 'HealthGuard Claim Triage Agent',
         summary: 'LangGraph Human-in-the-Loop adjudicator pairing Hybrid BM25 + ChromaDB RRF policy retrieval with deterministic INR payout math and SQLite audit log.',
         metrics: [['100% / 100%', 'Hit & Refusal (17.57ms)'], ['6 / 6 Exact', 'INR Payout Audit']],
@@ -2941,8 +3391,7 @@
         ]
       },
       {
-        id: 'fraud-mlops', cat: 'mlops', theme: 'fraud', label: 'MLOPS · FASTAPI · DOCKER', door: 2,
-        image: 'assets/proj-fraud.png',
+        id: 'fraud-mlops', cat: 'mlops', label: 'MLOPS · FASTAPI · DOCKER', door: 2,
         title: 'Credit Card Fraud Detection API',
         summary: 'Real-time Stripe-style payment risk tiering (APPROVE / REVIEW / BLOCK) from 6 plain inputs with leak-free 60/20/20 validation and Docker CI.',
         metrics: [['0.9581', 'Test PR-AUC'], ['89.5%', 'Fraud Recall (179/200)']],
@@ -2955,8 +3404,7 @@
         ]
       },
       {
-        id: 'powerbi-exec', cat: 'data', theme: 'bi', label: 'BI · POWER BI · DAX', door: 0,
-        image: 'assets/pbi-main.webp',
+        id: 'powerbi-exec', cat: 'data', label: 'BI · POWER BI · DAX', door: 0,
         title: 'Power BI Star Schema Dashboard',
         summary: 'Four real .pbix report views (Main, Region, Sales, Customer) solving broken YoY DAX calculations with clean Star Schema.',
         metrics: [['4 Report Views', 'Real .pbix Shots'], ['SAMEPERIOD', 'YoY DAX Fix']],
@@ -2969,7 +3417,7 @@
         ]
       },
       {
-        id: 'campus-rag', cat: 'genai', theme: 'genai', label: 'GENAI · CHROMADB · RAG', door: 3,
+        id: 'campus-rag', cat: 'genai', label: 'GENAI · CHROMADB · RAG', door: 3,
         title: 'Campus Knowledge Multi-PDF RAG',
         summary: 'Multi-PDF question answering over university docs using dense vector retrieval, page citations, and strict out-of-scope refusal.',
         metrics: [['800 / 150', 'Chunk / Overlap'], ['Page Cite', 'Refusal Guardrail']],
@@ -2982,7 +3430,7 @@
         ]
       },
       {
-        id: 'crop-ml', cat: 'mlops', theme: 'ml', label: 'SUPERVISED ML · PIPELINE', door: 2,
+        id: 'crop-ml', cat: 'mlops', label: 'SUPERVISED ML · PIPELINE', door: 2,
         title: '22-Class Crop Recommendation ML',
         summary: 'Soil/climate crop classifier comparing GaussianNB, KNN, and Logistic Regression inside fold-isolated Scikit-learn Pipelines.',
         metrics: [['99.5%', 'GaussianNB Holdout'], ['99.45%', '5-Fold Stratified CV']],
@@ -2995,7 +3443,7 @@
         ]
       },
       {
-        id: 'travel-agent', cat: 'genai', theme: 'fraud', label: 'AI AGENTS · TOOL CALLING', door: 3,
+        id: 'travel-agent', cat: 'genai', label: 'AI AGENTS · TOOL CALLING', door: 3,
         title: 'AI Travel Planner Agent',
         summary: 'Real-time itinerary generator combining Groq Llama-3.1-8B tool calling with live Google Serper search results.',
         metrics: [['Llama-3.1-8B', 'Groq LPU Inference'], ['Serper API', 'Live Web Tool']],
@@ -3008,7 +3456,7 @@
         ]
       },
       {
-        id: 'sql-ecom', cat: 'data', theme: 'sql', label: 'MYSQL 8.0 · 3NF SCHEMA', door: 1,
+        id: 'sql-ecom', cat: 'data', label: 'MYSQL 8.0 · 3NF SCHEMA', door: 1,
         title: 'E-Commerce 3NF MySQL Analytics',
         summary: '6-table normalized InnoDB schema with gap-free CASE loyalty tiers, CategoryRevenue & CustomerSpend CTEs, and window rankings.',
         metrics: [['6 Tables', 'InnoDB 3NF'], ['CTEs + Windows', 'RANK() / SUM() OVER']],
@@ -3021,7 +3469,7 @@
         ]
       },
       {
-        id: 'prodigy-eda', cat: 'data', theme: 'bi', label: 'DATA SCIENCE · INTERNSHIP', door: 1,
+        id: 'prodigy-eda', cat: 'data', label: 'DATA SCIENCE · INTERNSHIP', door: 1,
         title: 'Prodigy InfoTech EDA Suite',
         summary: 'Awarded "Outstanding Remarks": audited 500K US Accidents rows + 4 Kaggle datasets (~121K rows) across 5 reproducible notebooks.',
         metrics: [['500K + 121K', 'Rows Audited'], ['5 Notebooks', 'Outstanding Remarks']],
@@ -3035,187 +3483,46 @@
       }
     ];
 
-    let activeList = PROJECTS.slice();
-    let cur = 0;
-
-    function computeSlot(idx, activeIdx, total) {
-      if (total <= 1) return idx === activeIdx ? '0' : 'far-right';
-      let rel = (idx - activeIdx + total) % total;
-      if (rel > total / 2) rel -= total;
-      if (total === 2) {
-        if (rel === 0) return '0';
-        return '1';
-      }
-      if (rel === 0) return '0';
-      if (rel === -1) return '-1';
-      if (rel === 1) return '1';
-      return rel < 0 ? 'far-left' : 'far-right';
-    }
-
-    function updatePositions() {
-      const slides = [...grid.querySelectorAll('.pslide')];
-      const n = slides.length;
-      slides.forEach((el, idx) => {
-        const pos = computeSlot(idx, cur, n);
-        el.setAttribute('data-pos', pos);
-        el.setAttribute('aria-hidden', String(pos !== '0'));
-        el.tabIndex = pos === '0' ? 0 : -1;
-      });
-      if (dotsEl) {
-        [...dotsEl.children].forEach((d, idx) => {
-          const on = idx === cur;
-          d.classList.toggle('on', on);
-          d.setAttribute('aria-selected', String(on));
-        });
-      }
-      if (counterEl) {
-        counterEl.textContent = `${String(cur + 1).padStart(2, '0')} / ${String(Math.max(1, n)).padStart(2, '0')}`;
-      }
-    }
-
-    function go(delta) {
-      const n = activeList.length;
-      if (n <= 1) return;
-      cur = (cur + delta + n) % n;
-      updatePositions();
-    }
-
     const renderGrid = cat => {
-      activeList = cat === 'all' ? PROJECTS.slice() : PROJECTS.filter(p => p.cat === cat);
-      cur = 0;
-      grid.replaceChildren(...activeList.map((p, idx) => {
-        const slide = document.createElement('article');
-        slide.className = 'pslide';
-        slide.dataset.theme = p.theme || 'ml';
+      const list = cat === 'all' ? PROJECTS : PROJECTS.filter(p => p.cat === cat);
+      grid.replaceChildren(...list.map(p => {
+        const card = document.createElement('article'); card.className = 'proj';
+        const top = document.createElement('div'); top.className = 'proj__top';
+        const cEl = document.createElement('span'); cEl.className = 'proj__cat'; cEl.textContent = p.label;
+        top.appendChild(cEl);
 
-        const info = document.createElement('div'); info.className = 'pslide__info';
-        const cEl = document.createElement('span'); cEl.className = 'pslide__cat'; cEl.textContent = p.label;
-        const h = document.createElement('h3'); h.className = 'pslide__title'; h.textContent = p.title;
-        const desc = document.createElement('p'); desc.className = 'pslide__desc'; desc.textContent = p.summary;
+        const h = document.createElement('h3'); h.className = 'proj__title'; h.textContent = p.title;
+        const desc = document.createElement('p'); desc.className = 'proj__desc'; desc.textContent = p.summary;
 
-        const mWrap = document.createElement('div'); mWrap.className = 'pslide__metrics';
+        const mWrap = document.createElement('div'); mWrap.className = 'proj__metrics';
         p.metrics.forEach(([v, l]) => {
-          const box = document.createElement('div'); box.className = 'pslide__metric';
+          const box = document.createElement('div'); box.className = 'proj__metric';
           const b = document.createElement('b'); b.textContent = v;
           const sp = document.createElement('span'); sp.textContent = l;
           box.append(b, sp);
           mWrap.appendChild(box);
         });
 
-        const acts = document.createElement('div'); acts.className = 'pslide__acts';
+        const tWrap = document.createElement('div'); tWrap.className = 'proj__tags';
+        p.tags.forEach(t => {
+          const sp = document.createElement('span'); sp.textContent = t;
+          tWrap.appendChild(sp);
+        });
+
+        const acts = document.createElement('div'); acts.className = 'proj__acts';
         const caseBtn = document.createElement('button'); caseBtn.type = 'button'; caseBtn.className = 'proj__btn';
-        caseBtn.textContent = 'Inspect Case →';
+        caseBtn.textContent = 'Inspect Case ↗';
         caseBtn.addEventListener('click', () => openProjModal(p));
 
         const gh = document.createElement('a'); gh.className = 'proj__gh';
         gh.href = p.repo; gh.target = '_blank'; gh.rel = 'noopener noreferrer';
         gh.textContent = 'GitHub ↗';
+
         acts.append(caseBtn, gh);
-        info.append(cEl, h, desc, mWrap, acts);
-
-        const media = document.createElement('div'); media.className = 'pslide__media';
-        if (p.image) {
-          const img = document.createElement('img');
-          img.src = p.image;
-          img.alt = `${p.title} live interface preview`;
-          img.loading = 'lazy';
-          img.draggable = false;
-          media.appendChild(img);
-        } else {
-          const arch = document.createElement('div'); arch.className = 'pslide__arch';
-          const hd = document.createElement('span'); hd.className = 'pslide__arch-hd'; hd.textContent = 'Architecture & Results';
-          const steps = document.createElement('ul'); steps.className = 'pslide__steps';
-          p.flow.forEach(line => {
-            const li = document.createElement('li'); li.textContent = line; steps.appendChild(li);
-          });
-          const tWrap = document.createElement('div'); tWrap.className = 'pslide__tags';
-          p.tags.forEach(t => { const sp = document.createElement('span'); sp.textContent = t; tWrap.appendChild(sp); });
-          arch.append(hd, steps, tWrap);
-          media.appendChild(arch);
-        }
-
-        slide.addEventListener('click', () => {
-          if (performance.now() < suppressClickUntil) return;
-          const pos = slide.getAttribute('data-pos');
-          if (pos === '-1') go(-1);
-          else if (pos === '1') go(1);
-        });
-
-        slide.append(info, media);
-        return slide;
+        card.append(top, h, desc, mWrap, tWrap, acts);
+        return card;
       }));
-
-      if (dotsEl) {
-        dotsEl.replaceChildren(...activeList.map((p, idx) => {
-          const dot = document.createElement('button');
-          dot.type = 'button'; dot.className = 'proj-dot';
-          dot.setAttribute('aria-label', `Go to ${p.title}`);
-          dot.addEventListener('click', () => { cur = idx; updatePositions(); });
-          return dot;
-        }));
-      }
-      updatePositions();
     };
-
-    prevBtn?.addEventListener('click', () => go(-1));
-    nextBtn?.addEventListener('click', () => go(1));
-    deck.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
-    });
-
-    // Horizontal swipe / drag gesture (preserves vertical page scroll & inner button clicks)
-    let startX = null, startY = null, dragging = false, dx = 0, tStart = 0, suppressClickUntil = 0;
-    const onDown = (x, y, target) => {
-      if (target?.closest?.('a, button')) return;
-      startX = x; startY = y; dragging = false; dx = 0; tStart = performance.now();
-    };
-    const onMove = (x, y, cancelEvent) => {
-      if (startX === null) return;
-      const diffX = x - startX, diffY = y - startY;
-      if (!dragging) {
-        if (Math.abs(diffY) > Math.abs(diffX) && Math.abs(diffY) > 10) {
-          startX = null; return; // Vertical page scroll wins
-        }
-        if (Math.abs(diffX) > 10) {
-          dragging = true;
-          deck.classList.add('dragging');
-        }
-      }
-      if (dragging) {
-        cancelEvent?.();
-        dx = Math.max(-260, Math.min(260, diffX));
-        deck.style.setProperty('--drag', `${dx.toFixed(1)}px`);
-      }
-    };
-    const onEnd = () => {
-      if (startX === null && !dragging) return;
-      const dt = Math.max(1, performance.now() - tStart);
-      const fastFlick = Math.abs(dx) > 28 && (Math.abs(dx) / dt) > 0.35;
-      deck.classList.remove('dragging');
-      deck.style.setProperty('--drag', '0px');
-      if (dragging) {
-        suppressClickUntil = performance.now() + 300;
-        if (Math.abs(dx) > 65 || fastFlick) go(dx < 0 ? 1 : -1);
-      }
-      startX = null; startY = null; dragging = false; dx = 0;
-    };
-
-    grid.addEventListener('pointerdown', e => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      onDown(e.clientX, e.clientY, e.target);
-    });
-    addEventListener('pointermove', e => onMove(e.clientX, e.clientY, () => e.preventDefault?.()));
-    addEventListener('pointerup', onEnd);
-    addEventListener('pointercancel', onEnd);
-
-    grid.addEventListener('touchstart', e => {
-      if (e.touches[0]) onDown(e.touches[0].clientX, e.touches[0].clientY, e.target);
-    }, { passive: true });
-    grid.addEventListener('touchmove', e => {
-      if (e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY, () => { if (e.cancelable) e.preventDefault(); });
-    }, { passive: false });
-    grid.addEventListener('touchend', onEnd);
 
     let lastProjBtn = null;
     function closeProjModal() {
@@ -3253,6 +3560,10 @@
       openLayer(pm, closeProjModal);
       setTimeout(() => $('#pmClose')?.focus(), 80);
     }
+    window.openProjectCase = id => {
+      const p = PROJECTS.find(x => x.id === id);
+      if (p) openProjModal(p);
+    };
     pm?.addEventListener('click', closeProjModal);
     pmPanel?.addEventListener('click', e => e.stopPropagation());
     $('#pmClose')?.addEventListener('click', closeProjModal);

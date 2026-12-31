@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="rooms/prepaint.js"></script>
-  <link rel="stylesheet" href="style.css?v=5.0">
+  <link rel="stylesheet" href="style.css?v=5.3">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -192,7 +192,7 @@
       <div class="shell wb__wrap">
         <header class="wb__head">
           <div>
-            <p class="wb__eyebrow"><i class="wb__sq" aria-hidden="true"></i><span>END-TO-END STACK · LIVE TELEMETRY</span></p>
+            <p class="wb__eyebrow"><i class="wb__sq" aria-hidden="true"></i><span>END-TO-END STACK · LIVE INTERACTIVE SANDBOXES</span></p>
             <h2 class="wb__h" id="wbTitle">Systems Workbench</h2>
             <span class="wb__rule" aria-hidden="true"></span>
           </div>
@@ -212,42 +212,32 @@
           <span class="wb-arrow" aria-hidden="true"></span>
           <button type="button" class="wb-step is-active" data-node="2" aria-pressed="true">
             <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[03 ML]</span>
-            <span class="wb-step__tag">MODEL TRAINING</span>
+            <span class="wb-step__tag">FRAUD MLOPS</span>
           </button>
           <span class="wb-arrow" aria-hidden="true"></span>
           <button type="button" class="wb-step" data-node="3" aria-pressed="false">
-            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[04 RAG]</span>
+            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[04 CV]</span>
+            <span class="wb-step__tag">DEFECT VISION</span>
+          </button>
+          <span class="wb-arrow" aria-hidden="true"></span>
+          <button type="button" class="wb-step" data-node="4" aria-pressed="false">
+            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[05 AGENT]</span>
+            <span class="wb-step__tag">CLAIM TRIAGE</span>
+          </button>
+          <span class="wb-arrow" aria-hidden="true"></span>
+          <button type="button" class="wb-step" data-node="5" aria-pressed="false">
+            <span class="wb-step__code"><i class="wb-step__dot" aria-hidden="true"></i>[06 RAG]</span>
             <span class="wb-step__tag">LANGGRAPH + GROQ</span>
           </button>
         </nav>
 
-        <div class="wb__panel" id="dinfo" aria-live="polite">
-          <div class="wb__left">
-            <p class="wb__kicker">ARCHITECTURE PIPELINE</p>
-            <h3 class="dinfo__h wb__stage-title">Machine Learning &amp; MLOps</h3>
-            <p class="dinfo__t wb__stage-sub">Fraud Detection FastAPI · 22-Class Crop ML</p>
-
-            <ol class="wb__ladder" id="wbLadder">
-              <li><span>01</span><strong>6 Plain Transaction Features</strong></li>
-              <li><span>02</span><strong>Leak-Free 60/20/20 Split</strong></li>
-              <li><span>03</span><strong>HistGB (0.9581 PR-AUC) · RF · LR</strong></li>
-              <li><span>04</span><strong>FastAPI · 5 pytest · Docker · CI</strong></li>
-            </ol>
-
-            <div class="wb__kpis" id="wbKpis">
-              <div class="wb__kpi is-hi"><strong class="wb__kv">0.9581</strong><span class="wb__kl">TEST PR-AUC</span></div>
-              <div class="wb__kpi"><strong class="wb__kv">0.0%</strong><span class="wb__kl">FRAUD RISK</span></div>
-              <div class="wb__kpi"><strong class="wb__kv">7.5ms</strong><span class="wb__kl">FASTAPI API</span></div>
-            </div>
-
-            <button type="button" class="wb__cta" id="pipeOpenActive">Open Interactive Room →</button>
-          </div>
-
-          <div class="wb__right">
-            <div class="wb__screen">
-              <div class="wb__plot" id="wbPlot"></div>
-              <div class="wb__subgrid" id="wbSubgrid"></div>
-            </div>
+        <div class="wb-deck" id="wbDeck" aria-roledescription="carousel" aria-label="Systems Workbench live interactive showcase">
+          <div class="wb-stage" id="wbStage" aria-live="polite"></div>
+          <div class="proj-ctrl wb-ctrl">
+            <button type="button" class="proj-arrow" id="wbPrev" aria-label="Previous system workbench">←</button>
+            <div class="proj-dots" id="wbDots" role="tablist" aria-label="System workbench selector"></div>
+            <span class="proj-counter" id="wbCounter">03 / 06</span>
+            <button type="button" class="proj-arrow" id="wbNext" aria-label="Next system workbench">→</button>
           </div>
         </div>
       </div>
@@ -261,7 +251,7 @@
             <p class="eyebrow">Shipped Repositories · 09 Public Builds</p>
             <h2 class="projs__h" id="projTitle">Featured Projects &amp; Case Studies</h2>
           </div>
-          <p class="projs__sub">Swipe sideways, use arrow keys, or tap peeking cards across ML &amp; Vision, GenAI Agents, and BI/SQL systems.</p>
+          <p class="projs__sub">Filter across AI / ML &amp; Computer Vision, GenAI Agents, and BI/SQL systems — every metric verified in public code.</p>
         </div>
 
         <div class="proj-filters" id="projFilters" role="tablist" aria-label="Filter projects by category">
@@ -271,15 +261,7 @@
           <button type="button" class="proj-filter" role="tab" aria-selected="false" data-proj-filter="data">BI, SQL &amp; EDA (3)</button>
         </div>
 
-        <div class="proj-deck" id="projDeck" aria-roledescription="carousel" aria-label="Featured projects showcase">
-          <div class="proj-stage" id="projGrid"></div>
-          <div class="proj-ctrl">
-            <button type="button" class="proj-arrow" id="projPrev" aria-label="Previous project">←</button>
-            <div class="proj-dots" id="projDots" role="tablist" aria-label="Project slide selector"></div>
-            <span class="proj-counter" id="projCounter">01 / 09</span>
-            <button type="button" class="proj-arrow" id="projNext" aria-label="Next project">→</button>
-          </div>
-        </div>
+        <div class="proj-grid" id="projGrid"></div>
       </div>
     </section>
 
@@ -866,7 +848,7 @@
     </div>
   </div>
 
-  <script src="main.js?v=5.0"></script>
+  <script src="main.js?v=5.3"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
