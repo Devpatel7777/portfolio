@@ -955,6 +955,7 @@ body.has-overlay .ai-fab { opacity: 0 !important; visibility: hidden !important;
   padding: clamp(2.4rem, 4vw, 3.4rem) 0 clamp(2.6rem, 4.4vw, 3.8rem);
   background: linear-gradient(180deg, var(--wall-hi) 0%, var(--wall) 55%);
   overflow-x: clip;
+  overscroll-behavior-x: contain;
 }
 html[data-mode="dark"] .wb {
   --wb-brass: #DFBA74;
@@ -1084,6 +1085,7 @@ html[data-mode="dark"] .wb {
   min-height: 520px;
   perspective: 1550px;
   touch-action: pan-y;
+  overscroll-behavior-x: contain;
   cursor: grab;
 }
 @media (min-width: 960px) {

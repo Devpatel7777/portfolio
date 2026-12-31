@@ -2078,6 +2078,46 @@
     }, { passive: false });
     stage.addEventListener('touchend', onEnd);
 
+    // Two-finger laptop touchpad / horizontal wheel swipe (with kinetic inertia lock)
+    let wheelAcc = 0, wheelLast = 0, wheelCooldown = 0, wheelPeak = 0, wheelSnapTimer = 0;
+    deck.addEventListener('wheel', e => {
+      const wx = Math.abs(e.deltaX) > 0 ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      const wy = e.shiftKey && e.deltaX === 0 ? 0 : e.deltaY;
+      if (Math.abs(wx) <= Math.abs(wy) || Math.abs(wx) < 1.5) return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now - wheelLast > 180) { wheelAcc = 0; wheelPeak = 0; }
+      wheelLast = now;
+      const absX = Math.abs(wx);
+      if (now < wheelCooldown) {
+        if (absX > wheelPeak * 1.45 && absX > 22) {
+          wheelCooldown = 0; wheelAcc = 0;
+        } else {
+          wheelPeak = Math.max(wheelPeak * 0.9, absX);
+          return;
+        }
+      }
+      wheelAcc += wx;
+      wheelPeak = Math.max(wheelPeak, absX);
+      deck.classList.add('dragging');
+      deck.style.setProperty('--drag', `${Math.max(-95, Math.min(95, -wheelAcc * 0.75)).toFixed(1)}px`);
+      clearTimeout(wheelSnapTimer);
+      if (Math.abs(wheelAcc) >= 38) {
+        const dir = wheelAcc > 0 ? 1 : -1;
+        wheelAcc = 0;
+        wheelCooldown = now + 480;
+        deck.classList.remove('dragging');
+        deck.style.setProperty('--drag', '0px');
+        go(dir);
+      } else {
+        wheelSnapTimer = setTimeout(() => {
+          wheelAcc = 0;
+          deck.classList.remove('dragging');
+          deck.style.setProperty('--drag', '0px');
+        }, 150);
+      }
+    }, { passive: false });
+
     let runTimer = 0;
     runBtn?.addEventListener('click', () => {
       clearTimeout(runTimer);
