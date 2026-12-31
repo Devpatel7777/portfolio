@@ -1178,9 +1178,9 @@
         title: 'HealthGuard Claim Triage',
         sub: 'LangGraph HITL · BM25 + Chroma · INR',
         repo: 'https://github.com/Devpatel7777/insurance-claim-agent',
-        ladder: ['Parse Itemized Medical Bill', 'Hybrid BM25 + Chroma RRF', 'Deterministic IRDAI & Room Math', 'Human HITL Signoff & Audit'],
-        kpis: [['100%', 'CLAUSE HIT'], ['₹1,06,650', 'NET PAYOUT'], ['17.6ms', 'SQL+RRF LAT']],
-        plotTop: ['ADJUDICATION ENGINE // LANGGRAPH HITL', '6 / 6 EXACT INR BENCHMARK'],
+        ladder: ['Parse Itemized Medical Bill', 'Hybrid BM25 + Chroma RRF', 'Deterministic IRDAI Math', 'Human HITL Signoff & Audit'],
+        kpis: [['100%', 'CLAUSE HIT'], ['₹1,06,650', 'NET PAYOUT'], ['17.6ms', 'SQL + RRF']],
+        plotTop: ['LANGGRAPH HITL', '6 / 6 EXACT INR'],
         tiles: [
           { lbl: 'BM25 + RRF HIT', type: 'eq', vals: [82, 90, 96, 100, 94, 88, 100, 92, 98, 90, 100, 96] },
           { lbl: 'GUARDRAIL CHECKS', type: 'hb', vals: [100, 95, 88] },
@@ -1299,9 +1299,14 @@
     }
 
     function syncStageHeight() {
-      if (DESK_STAGE.matches) { stage.style.height = ''; return; }
       const activeSlide = stage.querySelector('.wb-slide[data-pos="0"]');
-      if (activeSlide) stage.style.height = `${Math.max(520, Math.ceil(activeSlide.scrollHeight))}px`;
+      const minH = DESK_STAGE.matches ? 505 : 520;
+      if (!activeSlide) { stage.style.height = `${minH}px`; return; }
+      stage.style.height = '';
+      activeSlide.style.minHeight = '0';
+      const naturalH = Math.ceil(activeSlide.scrollHeight);
+      activeSlide.style.minHeight = '';
+      stage.style.height = `${Math.max(minH, naturalH)}px`;
     }
 
     function buildPlot(st, plotEl, kpisEl) {
@@ -1743,12 +1748,12 @@
       if (st.kind === 'claim') {
         const claims = {
           surg: {
-            btn: 'Surgery ₹1.18L', billed: 118500, dailyRoom: 4200, days: 3, capRate: 0.01, copay: 0.10, waitFail: false, refuse: false,
+            btn: 'Surgery', billed: 118500, dailyRoom: 4200, days: 3, capRate: 0.01, copay: 0.10, waitFail: false, refuse: false,
             clause: 'CLAUSE C-4.1 · SURGICAL HOSPITALIZATION',
             cite: 'Surgical procedures covered up to Sum Insured with 10% co-pay & 1%/day room gate.'
           },
           cap: {
-            btn: 'Room Cap 1%', billed: 96000, dailyRoom: 8000, days: 4, capRate: 0.01, copay: 0.10, waitFail: false, refuse: false,
+            btn: 'Room Cap', billed: 96000, dailyRoom: 8000, days: 4, capRate: 0.01, copay: 0.10, waitFail: false, refuse: false,
             clause: 'CLAUSE C-3.2 · 1% ROOM CAP & PRO-RATA',
             cite: 'When room tariff exceeds 1% Sum Insured/day, associate charges scale pro-rata pre co-pay.'
           },
@@ -1758,7 +1763,7 @@
             cite: 'Policy Month 11 (< 24 months): deterministic exclusion gate overrides LLM summary.'
           },
           bad: {
-            btn: 'Invalid Doc', billed: 0, dailyRoom: 0, days: 0, capRate: 0.01, copay: 0, waitFail: false, refuse: true,
+            btn: 'Bad Doc', billed: 0, dailyRoom: 0, days: 0, capRate: 0.01, copay: 0, waitFail: false, refuse: true,
             clause: 'GUARDRAIL 422 · NON-MEDICAL / MISSING ID',
             cite: 'Missing hospital registration & itemized tariff codes — refused with zero hallucination.'
           }
@@ -1813,7 +1818,7 @@
           cellPay.innerHTML = `<span>INR Payout</span><b>${c.refuse ? 'HTTP 422' : fmtINR(pay)}</b>`;
           ro.textContent = verdict;
           ro.className = 'wb-verdict ' + cls;
-          renderKpis(kpisEl, [['100%', 'CLAUSE HIT'], [c.refuse ? 'HTTP 422' : fmtINR(pay), 'NET PAYOUT'], ['17.6ms', 'SQL+RRF LAT']]);
+          renderKpis(kpisEl, [['100%', 'CLAUSE HIT'], [c.refuse ? 'HTTP 422' : fmtINR(pay), 'NET PAYOUT'], ['17.6ms', 'SQL + RRF']]);
         };
 
         const cTabs = makeMiniTabs(Object.entries(claims).map(([k, v]) => [k, v.btn]), k => {
@@ -2028,19 +2033,30 @@
       const kpisEl = document.createElement('div'); kpisEl.className = 'wb__kpis';
       renderKpis(kpisEl, st.kpis);
 
+      const ROOM_CTA = ['Open Power BI Room →', 'Open SQL Room →', 'Open ML Models Room →', 'Open GenAI Room →'];
+      const ALT_ROOM = { 'defect-vision': [2, 'ML Room ↗'], 'insurance-agent': [3, 'GenAI Room ↗'] };
       const acts = document.createElement('div'); acts.className = 'wb-acts';
       const cta = document.createElement('button'); cta.type = 'button'; cta.className = 'wb__cta';
       if (typeof st.door === 'number') {
-        cta.textContent = 'Open Interactive Room →';
+        cta.textContent = ROOM_CTA[st.door] || 'Open Interactive Room →';
         cta.addEventListener('click', () => enter(st.door, idx));
+        acts.append(cta);
       } else {
         cta.textContent = 'Inspect Case →';
         cta.addEventListener('click', () => window.openProjectCase?.(st.projId));
+        acts.append(cta);
+        const alt = ALT_ROOM[st.projId];
+        if (alt) {
+          const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'proj__gh wb__room-btn';
+          rm.textContent = alt[1];
+          rm.addEventListener('click', () => enter(alt[0], idx));
+          acts.append(rm);
+        }
       }
       const gh = document.createElement('a'); gh.className = 'proj__gh';
       gh.href = st.repo; gh.target = '_blank'; gh.rel = 'noopener noreferrer';
       gh.textContent = 'GitHub ↗';
-      acts.append(cta, gh);
+      acts.append(gh);
 
       left.append(kicker, h3, sub, ladderEl, kpisEl, acts);
 
@@ -2116,6 +2132,7 @@
     function go(delta) { setActive(activeIdx + delta); }
 
     setActive(activeIdx);
+    document.fonts?.ready?.then(() => requestAnimationFrame(syncStageHeight));
     addEventListener('resize', () => requestAnimationFrame(syncStageHeight), { passive: true });
     new MutationObserver(() => {
       frames.forEach(f => { try { f?.contentWindow?.postMessage({ wall: 'mode', mode: getMode(), theme: getMode() }, SAME_ORIGIN); } catch (e) {} });
