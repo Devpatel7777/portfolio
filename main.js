@@ -1539,6 +1539,15 @@
           }
         };
 
+        const getSurfaceBox = (key, W, H) => {
+          if (key === 'custom' && customImg) {
+            const scale = Math.min(W / customImg.width, H / customImg.height);
+            const dw = customImg.width * scale, dh = customImg.height * scale;
+            return { x: (W - dw) / 2, y: (H - dh) / 2, w: dw, h: dh };
+          }
+          return { x: 0, y: 0, w: W, h: H };
+        };
+
         const syncVision = () => {
           const info = activeSample === 'custom' && customStats ? customStats : samples[activeSample];
           const surfKey = activeSample === 'custom' ? 'custom' : info.surface;
@@ -1547,32 +1556,49 @@
           drawSurface(octx, surfKey, W, H);
           drawSurface(hctx, surfKey, W, H);
 
-          if (showCam && !info.ood && (info.p >= 0.2 || activeSample === 'custom')) {
-            const x = info.hx * W, y = info.hy * H, r0 = Math.max(18, info.p * 32);
-            const jet = hctx.createRadialGradient(x, y, 2, x, y, r0);
-            jet.addColorStop(0, 'rgba(239,68,68,.90)');
-            jet.addColorStop(0.42, 'rgba(245,158,11,.68)');
-            jet.addColorStop(0.75, 'rgba(34,211,238,.42)');
-            jet.addColorStop(1, 'rgba(30,58,138,.0)');
-            hctx.fillStyle = jet; hctx.fillRect(0, 0, W, H);
-            if (info.p >= thr) {
-              hctx.strokeStyle = '#fef08a'; hctx.lineWidth = 1.2;
-              hctx.strokeRect(x - 13, y - 11, 26, 22);
+          const box = getSurfaceBox(surfKey, W, H);
+          const rejected = !info.ood && info.p >= thr;
+          if (showCam && !info.ood && (info.p >= 0.25 || activeSample !== 'custom')) {
+            hctx.save();
+            hctx.beginPath();
+            hctx.rect(box.x, box.y, box.w, box.h);
+            hctx.clip();
+            const x = box.x + info.hx * box.w;
+            const y = box.y + info.hy * box.h;
+            const r0 = Math.max(11, Math.min(box.w, box.h) * (0.28 + 0.16 * info.p));
+            if (info.p >= 0.25) {
+              const jet = hctx.createRadialGradient(x, y, 1.5, x, y, r0);
+              jet.addColorStop(0, rejected ? 'rgba(239,68,68,.90)' : 'rgba(34,211,238,.55)');
+              jet.addColorStop(0.45, rejected ? 'rgba(245,158,11,.65)' : 'rgba(16,185,129,.28)');
+              jet.addColorStop(0.80, 'rgba(34,211,238,.30)');
+              jet.addColorStop(1, 'rgba(30,58,138,.0)');
+              hctx.fillStyle = jet;
+              hctx.fillRect(box.x, box.y, box.w, box.h);
             }
+            if (rejected) {
+              const hw = Math.max(6, Math.min(13, box.w * 0.28));
+              const hh = Math.max(6, Math.min(11, box.h * 0.18));
+              const bx = Math.max(box.x + 1, Math.min(box.x + box.w - hw * 2 - 1, x - hw));
+              const by = Math.max(box.y + 1, Math.min(box.y + box.h - hh * 2 - 1, y - hh));
+              hctx.strokeStyle = '#fef08a';
+              hctx.lineWidth = 1.2;
+              hctx.strokeRect(bx, by, hw * 2, hh * 2);
+            }
+            hctx.restore();
           }
 
-          capZone.textContent = info.zone;
+          capZone.textContent = info.ood ? 'QUARANTINED' : (rejected ? info.zone : 'CLEAR');
           if (info.ood) {
             roL.textContent = 'Tri-Gate OOD Blocked (Cosine/Entropy > τ)';
             roR.textContent = 'OOD QUARANTINE';
             roR.className = 'wb-verdict is-warn';
             renderKpis(kpisEl, [['0.9893', 'TEST PR-AUC'], ['OOD FAIL', 'TRI-GATE GUARD'], [info.lat, 'GUARD LATENCY']]);
           } else {
-            const rejected = info.p >= thr;
-            roL.textContent = `${info.label} · p=${(info.p * 100).toFixed(1)}% vs Gate ${thr.toFixed(2)}`;
+            const tagPrefix = activeSample === 'custom' ? '[Local Scan] ' : '';
+            roL.textContent = `${tagPrefix}${info.label} · p=${(info.p * 100).toFixed(1)}% vs Gate ${thr.toFixed(2)}`;
             roR.textContent = rejected ? `REJECT · ${info.zone}` : 'PASS · CLEAN';
             roR.className = 'wb-verdict ' + (rejected ? 'is-bad' : 'is-ok');
-            renderKpis(kpisEl, [['0.9893', 'TEST PR-AUC'], [`${(info.p * 100).toFixed(1)}%`, 'DEFECT PROB'], [info.lat, 'ONNX RUNTIME']]);
+            renderKpis(kpisEl, [['0.9893', 'TEST PR-AUC'], [`${(info.p * 100).toFixed(1)}%`, 'DEFECT PROB'], [info.lat, activeSample === 'custom' ? 'BROWSER SCAN' : 'ONNX RUNTIME']]);
           }
         };
 
@@ -1605,39 +1631,77 @@
             };
             img.onload = () => {
               customImg = img;
-              const tmp = document.createElement('canvas'); tmp.width = 96; tmp.height = 64;
+              const t0 = performance.now();
+              const scale = Math.min(64 / img.width, 64 / img.height);
+              const tw = Math.max(20, Math.round(img.width * scale));
+              const th = Math.max(20, Math.round(img.height * scale));
+              const tmp = document.createElement('canvas'); tmp.width = tw; tmp.height = th;
               const tctx = tmp.getContext('2d');
-              tctx.drawImage(img, 0, 0, 96, 64);
-              const data = tctx.getImageData(0, 0, 96, 64).data;
-              let bestE = -1, bx = 0.5, by = 0.5, satSum = 0;
-              for (let gy = 0; gy < 4; gy++) {
-                for (let gx = 0; gx < 6; gx++) {
-                  let e = 0, cnt = 0;
-                  const y0 = Math.max(2, gy * 16), y1 = Math.min(62, (gy + 1) * 16);
-                  const x0 = Math.max(2, gx * 16), x1 = Math.min(94, (gx + 1) * 16);
-                  for (let y = y0; y < y1; y++) {
-                    for (let x = x0; x < x1; x++) {
-                      const idx = (y * 96 + x) * 4, r1 = data[idx], g1 = data[idx + 1], b1 = data[idx + 2];
-                      const luma = 0.299 * r1 + 0.587 * g1 + 0.114 * b1;
-                      const idxR = idx + 4, lumaR = 0.299 * data[idxR] + 0.587 * data[idxR + 1] + 0.114 * data[idxR + 2];
-                      const idxD = ((y + 1) * 96 + x) * 4, lumaD = 0.299 * data[idxD] + 0.587 * data[idxD + 1] + 0.114 * data[idxD + 2];
-                      e += Math.abs(luma - lumaR) + Math.abs(luma - lumaD);
-                      const mx = Math.max(r1, g1, b1), mn = Math.min(r1, g1, b1);
-                      satSum += mx ? (mx - mn) / mx : 0;
-                      cnt++;
-                    }
+              tctx.drawImage(img, 0, 0, tw, th);
+              const data = tctx.getImageData(0, 0, tw, th).data;
+              const luma = new Float32Array(tw * th);
+              let satSum = 0;
+              for (let i = 0, p = 0; p < luma.length; p++, i += 4) {
+                const r1 = data[i], g1 = data[i + 1], b1 = data[i + 2];
+                luma[p] = 0.299 * r1 + 0.587 * g1 + 0.114 * b1;
+                const mx = Math.max(r1, g1, b1), mn = Math.min(r1, g1, b1);
+                satSum += mx ? (mx - mn) / mx : 0;
+              }
+              const resid = new Float32Array(tw * th);
+              const patch = new Float32Array(49);
+              const pad = 3, mxi = Math.max(2, Math.round(tw * 0.08)), myi = Math.max(2, Math.round(th * 0.08));
+              for (let y = myi; y < th - myi; y++) {
+                for (let x = mxi; x < tw - mxi; x++) {
+                  let k = 0;
+                  const y0 = Math.max(0, y - pad), y1 = Math.min(th - 1, y + pad);
+                  const x0 = Math.max(0, x - pad), x1 = Math.min(tw - 1, x + pad);
+                  for (let yy = y0; yy <= y1; yy++) {
+                    const row = yy * tw;
+                    for (let xx = x0; xx <= x1; xx++) patch[k++] = luma[row + xx];
                   }
-                  const meanE = e / Math.max(1, cnt);
-                  if (meanE > bestE) { bestE = meanE; bx = (gx + 0.5) / 6; by = (gy + 0.5) / 4; }
+                  const sub = patch.subarray(0, k);
+                  sub.sort();
+                  resid[y * tw + x] = Math.abs(luma[y * tw + x] - sub[k >> 1]);
                 }
               }
-              const avgSat = satSum / (96 * 64);
-              const prob = Math.max(0.08, Math.min(0.98, bestE / 24));
+              const gcols = Math.max(3, Math.min(6, Math.floor(tw / 5)));
+              const grows = Math.max(3, Math.min(6, Math.floor(th / 5)));
+              const cw = (tw - 2 * mxi) / gcols, ch = (th - 2 * myi) / grows;
+              const cellVals = [];
+              let bestV = -1, bx = 0.5, by = 0.5;
+              for (let gy = 0; gy < grows; gy++) {
+                for (let gx = 0; gx < gcols; gx++) {
+                  const y0 = Math.floor(myi + gy * ch), y1 = Math.floor(Math.min(th - myi, myi + (gy + 1) * ch));
+                  const x0 = Math.floor(mxi + gx * cw), x1 = Math.floor(Math.min(tw - mxi, mxi + (gx + 1) * cw));
+                  const vals = [];
+                  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) vals.push(resid[y * tw + x]);
+                  if (!vals.length) continue;
+                  vals.sort((a, b) => a - b);
+                  const topN = Math.min(3, vals.length);
+                  let sTop = 0;
+                  for (let idx = vals.length - topN; idx < vals.length; idx++) sTop += vals[idx];
+                  const meanTop = sTop / topN;
+                  cellVals.push(meanTop);
+                  if (meanTop > bestV) {
+                    bestV = meanTop;
+                    bx = (gx + 0.5) / gcols;
+                    by = (gy + 0.5) / grows;
+                  }
+                }
+              }
+              const sortedCells = cellVals.slice().sort((a, b) => a - b);
+              const med = sortedCells[sortedCells.length >> 1] || 0;
+              const devs = sortedCells.map(v => Math.abs(v - med)).sort((a, b) => a - b);
+              const mad = (devs[devs.length >> 1] || 0) + 1.5;
+              const z = (bestV - med) / mad;
+              const prob = 1 / (1 + Math.exp(-((z - 3.6) * 1.15)));
+              const avgSat = satSum / (tw * th);
               const zoneY = by < 0.36 ? 'UPPER' : by > 0.64 ? 'LOWER' : 'CENTER';
               const zoneX = bx < 0.36 ? 'LEFT' : bx > 0.64 ? 'RIGHT' : 'MID';
               customStats = {
                 label: f.name.slice(0, 14),
-                p: prob, hx: bx, hy: by, zone: `${zoneY}-${zoneX}`, lat: '18.4ms',
+                p: prob, hx: bx, hy: by, zone: `${zoneY}-${zoneX}`,
+                lat: `${Math.max(1.5, performance.now() - t0).toFixed(1)}ms`,
                 ood: avgSat > 0.62
               };
               activeSample = 'custom';
