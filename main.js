@@ -175,8 +175,8 @@
     aiml: {
       idx: 'TRACK 01 · 1-PAGE PDF',
       title: 'AI / ML & GenAI Engineer',
-      desc: 'Credit Card Fraud Detection FastAPI MLOps (PR-AUC 0.9581, pytest CI, Docker), Multi-PDF RAG (Gemini + LangGraph, overlap=200), Groq + Serper AI Travel Planner, and 22-class Crop ML.',
-      tags: ['FastAPI MLOps', 'HistGradientBoosting', 'LangGraph RAG', 'Docker · CI', 'Python & SQL'],
+      desc: 'Multi-Domain Defect Vision (ResNet18, Grad-CAM, 0.9893 PR-AUC, ONNX 25.27ms), HealthGuard Claim Triage (LangGraph HITL + ChromaDB RRF), Fraud Detection FastAPI MLOps (0.9581 PR-AUC, Docker CI), Multi-PDF RAG, and Crop ML.',
+      tags: ['PyTorch & ONNX', 'LangGraph HITL', 'FastAPI MLOps', 'ChromaDB & RAG', 'Docker · CI'],
       url: 'assets/resumes/Dev_Patel_AI_ML_Resume.pdf',
       file: 'Dev_Patel_AI_ML_Resume.pdf'
     },
@@ -410,6 +410,12 @@
     if (doorBtn && !e.target.closest('#wallv')) {
       e.preventDefault();
       window.openDoor?.(Number(doorBtn.dataset.door));
+      return;
+    }
+    const workBtn = e.target.closest('[data-work-stage]');
+    if (workBtn) {
+      e.preventDefault();
+      window.openWorkStage?.(Number(workBtn.dataset.workStage));
     }
   });
 
@@ -454,11 +460,11 @@
       const vw = innerWidth, vh = innerHeight;
       let rL, rExt, bL, bExt, gap, ropeAx, bulbAx;
       if (vw < 768) {
-        rL = 54; rExt = 28; bL = 34; bExt = 22; gap = 28;
-        thick = 2.6; knobS = .92; bulbSc = .72; dir = 1;
-        W = 152;
-        H = Math.round(rL + rExt + 44);
-        ropeAx = Math.round(2.75 * rem);
+        rL = 38; rExt = 20; bL = 24; bExt = 16; gap = 26;
+        thick = 2.4; knobS = .86; bulbSc = .66; dir = 1;
+        W = 142;
+        H = Math.round(rL + rExt + 24);
+        ropeAx = Math.round(2.55 * rem);
         bulbAx = ropeAx + gap;
       } else if (vw < 1200) {
         rL = Math.min(185, Math.max(145, vh * .2)); rExt = 52;
@@ -2190,6 +2196,13 @@
       }, reduced ? 0 : 100);
     }
 
+    window.openWorkStage = i => {
+      const idx = Math.max(0, Math.min(STAGES.length - 1, Number(i) || 0));
+      const top = sec.getBoundingClientRect().top + pageYOffset;
+      if (Math.abs(pageYOffset - top) > 80) scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
+      setActive(idx);
+    };
+
     window.openDoor = i => {
       const doorIdx = Math.max(0, Math.min(ROUTES.length - 1, Number(i) || 0));
       const stageIdx = Math.max(0, STAGES.findIndex(s => s.door === doorIdx));
@@ -2609,7 +2622,7 @@
         'EMAIL;TYPE=INTERNET:devpatel846211@gmail.com',
         `URL:${targetUrl}`,
         'ADR;TYPE=HOME:;;Ahmedabad;Gujarat;;India',
-        'NOTE:Power BI | 3NF MySQL | 99.5% Crop ML (Holdout) | Multi-PDF Vector RAG | github.com/Devpatel7777',
+        'NOTE:PyTorch ONNX CV | LangGraph HITL | FastAPI MLOps | Power BI | 3NF MySQL | github.com/Devpatel7777',
         'END:VCARD'
       ].join('\r\n');
       const a = document.createElement('a');
@@ -2647,13 +2660,22 @@
 
     const KB = [
       {
-        id: 'genai-rag', title: 'Multi-PDF Vector RAG & LangGraph Agents', door: 3, resume: 'aiml',
-        tags: ['genai', 'rag', 'llm', 'gemini', 'groq', 'langgraph', 'langchain', 'agent', 'travel', 'serper', 'vector', 'embedding', 'chatbot', 'hallucination', 'prompt', 'thingqbator', 'aiml', 'ai', 'ml', 'fastapi', 'streamlit'],
-        kpis: [['Multi-PDF', 'PyPDFLoader RAG'], ['LangGraph', 'Stateful Agent'], ['Serper API', 'Live Web Search']],
-        skills: ['Gemini Embeddings', 'LangGraph', 'Groq LLM', 'Serper Agents'],
-        followups: [['ml', 'View Crop ML pipeline'], ['hiring', 'Availability & notice period']],
-        text: 'Dev builds **production GenAI systems** grounded in uploaded documents and live search tools. His **AI Learning Coach (`Gen_AI`)** uses RecursiveCharacterTextSplitter (`1000/200`), Google Gemini embeddings, InMemoryVectorStore, LangGraph MemorySaver, and Groq, while his **AI Travel Planner** uses ChatGroq + Serper search tools.',
-        bullets: ['**Grounded RAG (`chunk=1000, overlap=200`):** Retrieves top-4 context chunks from uploaded PDFs via Gemini embeddings', '**Live Tool-Calling:** ChatGroq + GoogleSerperAPIWrapper pairs live search with fast inference']
+        id: 'cv-defect', title: 'Multi-Domain Defect Vision (PyTorch · Grad-CAM · ONNX)', door: 2, resume: 'aiml',
+        tags: ['vision', 'cv', 'pytorch', 'resnet', 'resnet18', 'gradcam', 'grad-cam', 'onnx', 'defect', 'manufacturing', 'ood', 'image', 'deep', 'cnn', 'aiml', 'ai'],
+        kpis: [['0.9893 PR-AUC', '661 Test Parts'], ['97.0% Recall', '87.1% Grad-CAM'], ['25.27ms ONNX', 'Tri-Gate OOD']],
+        skills: ['PyTorch ResNet18', 'Grad-CAM Heatmap', 'ONNX Runtime', 'Tri-Gate OOD'],
+        followups: [['genai-claim', 'HealthGuard HITL Agent'], ['ml', 'Fraud Detection MLOps']],
+        text: 'Dev built **Multi-Domain Defect Vision** (`manufacturing-defect-vision`), a **PyTorch ResNet18 Dual Avg+Max Pooling** + **Grad-CAM** + **ONNX Runtime** industrial surface QA inspector trained across **3,043 parts** (Metal Casting, Magnetic-Tile, KolektorSDD) with `320×320` letterboxing and Tri-Gate OOD filtering (`0.9893` Test PR-AUC, `97.0%` recall, `25.27 ms` ONNX latency, `2.15×` speedup, `4` pytest passing).',
+        bullets: ['**Aspect-Preserving Letterbox (`320×320`):** Prevents stretching circular cracks across heterogeneous factory cameras', '**Tri-Gate OOD Guardrail:** Rejects out-of-domain photos before scoring defect confidence']
+      },
+      {
+        id: 'genai-rag', title: 'HealthGuard Claim Triage & Multi-PDF Vector RAG Agents', door: 3, resume: 'aiml',
+        tags: ['genai', 'rag', 'llm', 'gemini', 'groq', 'langgraph', 'langchain', 'hitl', 'insurance', 'healthguard', 'claim', 'bm25', 'chromadb', 'chroma', 'agent', 'travel', 'serper', 'vector', 'embedding', 'chatbot', 'hallucination', 'prompt', 'thingqbator', 'aiml', 'ai', 'ml', 'fastapi', 'streamlit'],
+        kpis: [['100% / 100%', 'Hit & Refusal'], ['LangGraph HITL', 'BM25 + Chroma'], ['6 / 6 Exact INR', 'SQLite Audit']],
+        skills: ['LangGraph HITL', 'ChromaDB + BM25', 'Gemini Embeddings', 'Groq + Serper'],
+        followups: [['cv-defect', 'Defect Vision CV (ONNX)'], ['hiring', 'Availability & notice period']],
+        text: 'Dev ships **production Agentic RAG workflows**: **HealthGuard Claim Triage (`insurance-claim-agent`)** pairs Hybrid BM25 + ChromaDB RRF policy retrieval (`100%` hit & adversarial refusal in `17.57 ms`) with deterministic IRDAI/room-cap INR payout math (`6/6` exact) and human HITL signoff — alongside his **AI Learning Coach** (LangGraph MemorySaver + Gemini vectors) and **AI Travel Planner** (`ChatGroq` + Serper).',
+        bullets: ['**Deterministic Safety:** Keeps financial/co-pay math strictly out of LLM generation and pauses at human HITL signoff + SQLite audit log', '**Multi-PDF RAG (`1000/200`):** Recursive splitting, top-4 Gemini vector retrieval & Groq inference']
       },
       {
         id: 'ml-crop', title: 'Flagship MLOps · Fraud Detection API & Crop ML', door: 2, resume: 'ds',
@@ -2701,30 +2723,31 @@
         bullets: ['**Direct Channel:** `+91 93289 77322` · `devpatel846211@gmail.com`', '**Credentials:** Prodigy InfoTech Intern (Outstanding Remarks) · TATA · Deloitte · Nasscom thingQbator']
       }
     ];
+    const KB_MAP = Object.fromEntries(KB.map(k => [k.id, k]));
 
     const PRESETS = {
       'role:aiml': {
         userLabel: 'Evaluate Dev for GenAI & AI/ML Engineer',
         intent: 'role_fit: genai_aiml',
-        score: 97,
-        text: '🚀 **Strong Fit for GenAI & AI/ML Roles** — Combines an end-to-end **Fraud Detection FastAPI MLOps service** (HistGradientBoosting `0.9581` Test PR-AUC, 5 pytest checks, green CI, Docker) with Multi-PDF RAG (Gemini + LangGraph Memory + Groq) and Serper tool-calling agents.',
-        bullets: [KB[0].text, '**Flagship MLOps:** `fraud-detection-mlops` (60/20/20 split, `0.9930` ROC-AUC, `7.5 ms` serving) + 22-class Crop ML (`99.5%`)'],
-        kpis: [['0.9581 PR-AUC', 'Fraud MLOps API'], ['LangGraph RAG', 'overlap=200'], ['5 pytest · CI', 'Docker Ready']],
-        skills: ['FastAPI & Docker', 'HistGradientBoosting', 'Gemini Embeddings', 'LangGraph Memory', 'Groq LLM'],
-        followups: KB[0].followups,
+        score: 98,
+        text: '🚀 **Strong Fit for GenAI & AI/ML Roles** — Ships **Multi-Domain Defect Vision** (`ResNet18`, `Grad-CAM`, `0.9893 PR-AUC`, `ONNX 25.27ms`), **HealthGuard Claim Triage** (`LangGraph HITL`, `BM25 + Chroma RRF` `100%` recall, deterministic INR audit), and **Fraud Detection FastAPI MLOps** (`0.9581 PR-AUC`, pytest CI, Docker).',
+        bullets: ['**Deep Learning & CV:** `3,043` factory parts across 3 domains, `97.0%` defect recall, Tri-Gate OOD guardrail, `4` pytest passing', '**Agentic RAG & MLOps:** `6/6` exact INR claim payouts (`7` pytest) + Multi-PDF Gemini RAG + Fraud FastAPI (`5` pytest, CI)'],
+        kpis: [['0.9893 PR-AUC', 'Defect Vision CV'], ['100% RRF Hit', 'LangGraph HITL'], ['0.9581 PR-AUC', 'Fraud MLOps API']],
+        skills: ['PyTorch & ONNX', 'LangGraph HITL', 'ChromaDB & BM25', 'FastAPI & Docker', 'HistGradientBoosting'],
+        followups: [['rag', 'Agentic RAG & HITL flow'], ['ml', 'Fraud API & Crop ML'], ['hiring', 'Availability & notice']],
         resumes: ['aiml'],
         door: 3,
-        chunks: [{ id: 'genai-rag', score: .97 }, { id: 'ml-crop', score: .91 }, { id: 'eda-prodigy', score: .87 }]
+        chunks: [{ id: 'cv-defect', score: .98 }, { id: 'genai-rag', score: .97 }, { id: 'ml-crop', score: .94 }]
       },
       'role:ds': {
         userLabel: 'Evaluate Dev for Data Scientist',
         intent: 'role_fit: data_scientist',
         score: 96,
         text: '📊 **Strong Fit for Data Scientist Roles** — Proven at scale auditing a **500K-row US Accidents sample + 4 Kaggle datasets (~121K rows)** during his Prodigy InfoTech internship (*Outstanding Remarks*), paired with Scikit-learn modeling (99.5% holdout) and RAG workflows.',
-        bullets: ['**Flagship ML & MLOps:** Credit Card Fraud Detection API (`0.9581` Test PR-AUC, `89.5%` recall, 60/20/20 leak-free split, `pytest` + Docker) + 22-class Crop ML (`99.5%`)', '**GenAI Edge:** Multi-PDF Vector RAG (`overlap=200`) & LangGraph MemorySaver orchestration'],
-        kpis: KB[2].kpis,
+        bullets: ['**Flagship ML & MLOps:** Credit Card Fraud Detection API (`0.9581` Test PR-AUC, `89.5%` recall, 60/20/20 leak-free split, `pytest` + Docker) + 22-class Crop ML (`99.5%`)', '**DL & GenAI Edge:** Multi-Domain Defect Vision (`0.9893 PR-AUC`, ONNX) & HealthGuard Agentic RAG'],
+        kpis: KB_MAP['eda-prodigy'].kpis,
         skills: ['5-Set Python EDA', 'Scikit-learn', 'Pandas & NumPy', 'MySQL', 'Python'],
-        followups: KB[2].followups,
+        followups: KB_MAP['eda-prodigy'].followups,
         resumes: ['ds'],
         door: 2,
         chunks: [{ id: 'eda-prodigy', score: .96 }, { id: 'ml-crop', score: .94 }, { id: 'sql-3nf', score: .85 }]
@@ -2735,9 +2758,9 @@
         score: 97,
         text: '📈 **Strong Fit for Data Analyst & BI Roles** — Builds Power BI Star Schemas (4 report views) with DAX time-intelligence, normalized MySQL queries (`JOIN`s, `CASE`, `RANK()` windows), and TATA/Deloitte analytics simulations.',
         bullets: ['**SQL Depth:** Normalized InnoDB e-commerce schema with running totals, loyalty segmentation & shipping alerts', '**EDA Scale:** Audited 500K US Accidents sample + 4 public datasets (~121K rows) in Python & Pandas'],
-        kpis: KB[3].kpis,
+        kpis: KB_MAP['bi-powerbi'].kpis,
         skills: ['Power BI', 'DAX YoY', 'MySQL 3NF', 'Python EDA'],
-        followups: KB[3].followups,
+        followups: KB_MAP['bi-powerbi'].followups,
         resumes: ['analyst'],
         door: 0,
         chunks: [{ id: 'bi-powerbi', score: .97 }, { id: 'sql-3nf', score: .93 }, { id: 'eda-prodigy', score: .90 }]
@@ -2746,63 +2769,89 @@
         userLabel: null,
         intent: 'executive_brief',
         score: 98,
-        text: '👋 **Dev Patel — Technical Overview:** B.Tech CSE (`Parul ’25`) & Prodigy InfoTech Data Science Intern (*Outstanding Remarks*, 500K-row Accidents sample + 4 datasets). Combines an end-to-end **Fraud Detection FastAPI MLOps service** (`0.9581` PR-AUC, pytest CI, Docker), **Multi-PDF RAG (`LangGraph`)**, and **Power BI + MySQL analytics** with 0-day availability.',
-        bullets: ['**Flagship MLOps & ML:** Credit Card Fraud Detection FastAPI API (`0.9581` PR-AUC, 60/20/20 split, Docker) + 22-class Crop ML (`99.5%`)', '**GenAI & Agents:** Multi-PDF Gemini Vector RAG (`AI Coach`, LangGraph), Smart Study Buddy & Groq + Serper Travel Agent', '**BI & SQL:** Power BI Star Schema (4 report views) + normalized MySQL `ecommerce_management` analytics'],
-        kpis: [['Immediate', 'Notice Period'], ['5 NB · 500K+4', 'Prodigy Repo'], ['35 Repos', 'Public GitHub']],
-        skills: ['GenAI & RAG', 'LangGraph Memory', 'Scikit-learn', 'Power BI / DAX', 'MySQL'],
-        followups: [['whyhire', 'Why hire Dev?'], ['rag', 'How is Multi-PDF RAG built?'], ['hiring', 'Notice period & contact']],
+        text: '👋 **Dev Patel — Technical Overview:** B.Tech CSE (`Parul ’25`) & Prodigy InfoTech Data Science Intern (*Outstanding Remarks*, 500K Accidents + 4 datasets). Builds **Multi-Domain Defect Vision** (`0.9893 PR-AUC`, PyTorch/Grad-CAM/ONNX), **HealthGuard Claim Triage** (`LangGraph HITL + ChromaDB RRF`), **Fraud MLOps FastAPI** (`0.9581 PR-AUC`), and **Power BI + 3NF MySQL analytics**.',
+        bullets: ['**DL & Computer Vision:** ResNet18 + Grad-CAM + ONNX Runtime (`25.27 ms`, `97.0%` recall across 3,043 parts) & Tri-Gate OOD', '**Agentic RAG & MLOps:** LangGraph HITL claim triage (`6/6` exact INR) + Fraud FastAPI (`5` pytest, CI, Docker) + Multi-PDF RAG', '**BI & SQL:** Power BI Star Schema (4 views) + normalized MySQL `ecommerce_management` analytics'],
+        kpis: [['Immediate', 'Notice Period'], ['0.9893 / 0.958', 'CV & Fraud PR-AUC'], ['35+ Repos', 'Public GitHub']],
+        skills: ['PyTorch & ONNX', 'LangGraph HITL', 'FastAPI & Docker', 'Power BI / DAX', 'MySQL'],
+        followups: [['whyhire', 'Why hire Dev?'], ['rag', 'Inspect Agentic RAG & HITL'], ['hiring', 'Notice period & contact']],
         resumes: ['aiml', 'ds', 'analyst'],
         door: 3,
-        chunks: [{ id: 'profile-hiring', score: .98 }, { id: 'genai-rag', score: .94 }, { id: 'eda-prodigy', score: .91 }]
+        chunks: [{ id: 'cv-defect', score: .98 }, { id: 'genai-rag', score: .96 }, { id: 'profile-hiring', score: .94 }]
       },
       'whyhire': {
         userLabel: 'Why should we hire Dev Patel?',
         intent: 'candidate_value_proposition',
         score: 99,
-        text: '🔥 **3 concrete proofs Dev Patel contributes fast from Day 1:**\n1. **End-to-End MLOps API:** Ships a Fraud Detection FastAPI service (`0.9581` Test PR-AUC, `0.9930` ROC-AUC, 60/20/20 leak-free split, 5 pytest checks, green GitHub Actions CI, Docker).\n2. **Verified Multi-Dataset EDA:** Cleaned and documented a **500K-row US Accidents sample + 4 datasets (~121K rows)** at Prodigy InfoTech (*Outstanding Remarks*).\n3. **Hands-On GenAI + SQL:** Ships Multi-PDF RAG (`chunk=1000, overlap=200`, LangGraph MemorySaver, Groq) and clean `CASE` + `RANK()`/`SUM() OVER()` MySQL analytics.',
-        bullets: ['**Zero Notice:** Available immediately in Ahmedabad / remote / relocation across India', '**35 Public Repos:** Every headline project is inspectable directly on GitHub (`Devpatel7777`)'],
-        kpis: [['Immediate', '0-Day Notice'], ['500k+ Rows', '5 Notebooks'], ['35 Repos', 'Public Code']],
-        skills: ['Immediate Joiner', 'Clean SQL & DAX', 'Leakage-Safe ML', 'LangGraph RAG'],
-        followups: [['rag', 'Inspect Multi-PDF RAG stack'], ['ml', 'View Crop ML pipeline'], ['hiring', 'Notice & Contact Dev']],
+        text: '🔥 **3 concrete proofs Dev Patel contributes fast from Day 1:**\n1. **Deep Learning & MLOps in Production:** Built **Multi-Domain Defect Vision** (`0.9893` Test PR-AUC, `25.27ms` ONNX) and **Fraud Detection FastAPI** (`0.9581` Test PR-AUC, Docker + pytest CI).\n2. **Guardrailed Agentic RAG:** Ships **HealthGuard Claim Triage** (`LangGraph HITL` + `BM25/Chroma RRF` `100%` refusal accuracy + `6/6` exact INR math).\n3. **Data Analytics at Scale:** Audited **500K US Accidents + 4 Kaggle datasets** (*Outstanding Remarks*), Power BI Star Schemas, and 3NF MySQL.',
+        bullets: ['**Zero Notice:** Available immediately in Ahmedabad / remote / relocation across India', '**Full-Stack Proof:** Interactive live sandboxes in Systems Workbench + green pytest CI across flagship repos'],
+        kpis: [['Immediate', '0-Day Notice'], ['16+ pytest', 'Green CI Tests'], ['500k+ Rows', 'Prodigy + ML']],
+        skills: ['PyTorch & ONNX', 'LangGraph HITL', 'FastAPI + Docker', 'Clean SQL & DAX'],
+        followups: [['rag', 'Inspect Agentic RAG stack'], ['ml', 'Fraud API & Crop ML'], ['hiring', 'Notice & Contact Dev']],
         resumes: ['aiml', 'ds', 'analyst'],
         door: 3,
-        chunks: [{ id: 'genai-rag', score: .99 }, { id: 'eda-prodigy', score: .97 }, { id: 'ml-crop', score: .95 }]
+        chunks: [{ id: 'cv-defect', score: .99 }, { id: 'genai-rag', score: .98 }, { id: 'eda-prodigy', score: .96 }]
       },
-      'rag': {
-        userLabel: 'Multi-PDF RAG & Agent Architecture',
-        intent: 'technical_architecture',
+      'cv-defect': {
+        userLabel: 'Multi-Domain Defect Vision (PyTorch · ONNX)',
+        intent: 'deep_learning_vision',
+        score: 99,
+        text: KB_MAP['cv-defect'].text,
+        bullets: KB_MAP['cv-defect'].bullets,
+        kpis: KB_MAP['cv-defect'].kpis,
+        skills: KB_MAP['cv-defect'].skills,
+        followups: KB_MAP['cv-defect'].followups,
+        resumes: ['aiml'],
+        door: 2,
+        chunks: [{ id: 'cv-defect', score: .99 }, { id: 'ml-crop', score: .92 }]
+      },
+      'genai-claim': {
+        userLabel: 'HealthGuard Claim Triage (LangGraph HITL)',
+        intent: 'agentic_rag_hitl',
         score: 98,
-        text: KB[0].text,
-        bullets: KB[0].bullets,
-        kpis: KB[0].kpis,
-        skills: KB[0].skills,
-        followups: KB[0].followups,
+        text: KB_MAP['genai-rag'].text,
+        bullets: KB_MAP['genai-rag'].bullets,
+        kpis: KB_MAP['genai-rag'].kpis,
+        skills: KB_MAP['genai-rag'].skills,
+        followups: KB_MAP['genai-rag'].followups,
         resumes: ['aiml'],
         door: 3,
-        chunks: [{ id: 'genai-rag', score: .98 }, { id: 'ml-crop', score: .89 }, { id: 'profile-hiring', score: .84 }]
+        chunks: [{ id: 'genai-rag', score: .98 }, { id: 'cv-defect', score: .90 }]
+      },
+      'rag': {
+        userLabel: 'Agentic Claim Triage & Multi-PDF RAG Architecture',
+        intent: 'technical_architecture',
+        score: 98,
+        text: KB_MAP['genai-rag'].text,
+        bullets: KB_MAP['genai-rag'].bullets,
+        kpis: KB_MAP['genai-rag'].kpis,
+        skills: KB_MAP['genai-rag'].skills,
+        followups: KB_MAP['genai-rag'].followups,
+        resumes: ['aiml'],
+        door: 3,
+        chunks: [{ id: 'genai-rag', score: .98 }, { id: 'cv-defect', score: .90 }, { id: 'profile-hiring', score: .84 }]
       },
       'ml': {
         userLabel: 'Flagship Fraud Detection API & Crop ML Pipelines',
         intent: 'ml_benchmarks',
         score: 96,
-        text: KB[1].text,
-        bullets: KB[1].bullets,
-        kpis: KB[1].kpis,
-        skills: KB[1].skills,
-        followups: KB[1].followups,
+        text: KB_MAP['ml-crop'].text,
+        bullets: KB_MAP['ml-crop'].bullets,
+        kpis: KB_MAP['ml-crop'].kpis,
+        skills: KB_MAP['ml-crop'].skills,
+        followups: KB_MAP['ml-crop'].followups,
         resumes: ['ds'],
         door: 2,
-        chunks: [{ id: 'ml-crop', score: .96 }, { id: 'eda-prodigy', score: .90 }, { id: 'genai-rag', score: .84 }]
+        chunks: [{ id: 'ml-crop', score: .96 }, { id: 'cv-defect', score: .92 }, { id: 'eda-prodigy', score: .90 }]
       },
       'eda': {
         userLabel: '500k+ Row Prodigy InfoTech Internship EDA',
         intent: 'internship_scale',
         score: 96,
-        text: KB[2].text,
-        bullets: KB[2].bullets,
-        kpis: KB[2].kpis,
-        skills: KB[2].skills,
-        followups: KB[2].followups,
+        text: KB_MAP['eda-prodigy'].text,
+        bullets: KB_MAP['eda-prodigy'].bullets,
+        kpis: KB_MAP['eda-prodigy'].kpis,
+        skills: KB_MAP['eda-prodigy'].skills,
+        followups: KB_MAP['eda-prodigy'].followups,
         resumes: ['ds'],
         door: 1,
         chunks: [{ id: 'eda-prodigy', score: .96 }, { id: 'sql-3nf', score: .91 }, { id: 'bi-powerbi', score: .85 }]
@@ -2811,11 +2860,11 @@
         userLabel: 'Notice Period, Location & Education',
         intent: 'hiring_logistics',
         score: 97,
-        text: KB[5].text,
-        bullets: KB[5].bullets,
-        kpis: KB[5].kpis,
-        skills: KB[5].skills,
-        followups: KB[5].followups,
+        text: KB_MAP['profile-hiring'].text,
+        bullets: KB_MAP['profile-hiring'].bullets,
+        kpis: KB_MAP['profile-hiring'].kpis,
+        skills: KB_MAP['profile-hiring'].skills,
+        followups: KB_MAP['profile-hiring'].followups,
         resumes: ['aiml', 'ds', 'analyst'],
         door: 3,
         chunks: [{ id: 'profile-hiring', score: .97 }, { id: 'eda-prodigy', score: .88 }, { id: 'genai-rag', score: .84 }]
@@ -2856,10 +2905,11 @@
     };
 
     const SKILL_MATCHERS = [
-      ['Python', ['python', 'pandas', 'numpy']],
-      ['Vector RAG', ['rag', 'vector', 'embedding', 'pdf', 'retrieval', 'gemini']],
-      ['LangChain / Agents', ['langgraph', 'langchain', 'agent', 'groq', 'serper', 'llm', 'genai']],
-      ['Scikit-learn ML', ['scikit', 'sklearn', 'ml', 'model', 'classification', 'regression', 'gaussian']],
+      ['PyTorch & CV (ONNX / Grad-CAM)', ['pytorch', 'vision', 'cv', 'resnet', 'onnx', 'gradcam', 'defect', 'deep', 'cnn']],
+      ['Python & Pandas', ['python', 'pandas', 'numpy']],
+      ['Hybrid RAG & ChromaDB', ['rag', 'vector', 'embedding', 'pdf', 'retrieval', 'gemini', 'chromadb', 'chroma', 'bm25']],
+      ['LangGraph HITL & Agents', ['langgraph', 'langchain', 'hitl', 'agent', 'groq', 'serper', 'llm', 'genai', 'insurance', 'claim']],
+      ['Scikit-learn & FastAPI MLOps', ['scikit', 'sklearn', 'ml', 'model', 'fraud', 'fastapi', 'docker', 'pytest', 'gaussian']],
       ['5-Set EDA', ['eda', 'prodigy', 'kmeans', 'clustering', 'clean']],
       ['MySQL / PostgreSQL', ['sql', 'mysql', 'postgres', 'postgresql', 'cte', '3nf', 'window']],
       ['Power BI / DAX', ['powerbi', 'power', 'bi', 'dax', 'dashboard', 'kpi', 'star']]
@@ -2868,7 +2918,8 @@
     const expandTokens = raw => {
       const toks = raw.toLowerCase().replace(/[^a-z0-9+.#]+/g, ' ').split(/\s+/).filter(w => w.length > 1);
       const out = new Set(toks);
-      if (out.has('llm') || out.has('bot') || out.has('gpt') || out.has('ai') || out.has('agent') || out.has('agents')) { out.add('genai'); out.add('rag'); out.add('langgraph'); }
+      if (out.has('pytorch') || out.has('vision') || out.has('cv') || out.has('cnn') || out.has('resnet') || out.has('onnx') || out.has('gradcam') || out.has('defect') || out.has('deep')) { out.add('vision'); out.add('pytorch'); out.add('onnx'); out.add('defect'); }
+      if (out.has('llm') || out.has('bot') || out.has('gpt') || out.has('ai') || out.has('agent') || out.has('agents') || out.has('insurance') || out.has('claim') || out.has('hitl')) { out.add('genai'); out.add('rag'); out.add('langgraph'); out.add('hitl'); }
       if (out.has('bi') || out.has('dashboard') || out.has('excel') || out.has('powerbi') || out.has('report')) { out.add('powerbi'); out.add('dax'); }
       if (out.has('salary') || out.has('ctc') || out.has('notice') || out.has('relocation') || out.has('contact') || out.has('reach') || out.has('email') || out.has('phone') || out.has('call') || out.has('location') || out.has('ahmedabad')) { out.add('immediate'); out.add('hire'); out.add('contact'); out.add('relocate'); }
       if (out.has('who') || out.has('about') || out.has('dev') || out.has('patel') || out.has('intro') || out.has('introduction') || out.has('tell') || out.has('background') || out.has('degree') || out.has('college') || out.has('university')) { out.add('who'); out.add('btech'); out.add('parul'); out.add('dev'); }
@@ -3225,7 +3276,7 @@
         return;
       }
       window.speechSynthesis.cancel();
-      const pitchText = "Dev Patel is an AI, ML, and Data Engineer based in Ahmedabad, graduating with B.Tech CSE from Parul University. His flagship project is an end-to-end Credit Card Fraud Detection FastAPI MLOps service trained on a leak-free 60/20/20 split, achieving 0.9581 Test PR-AUC with automated pytest CI and Docker. His work also includes a Multi-PDF Vector RAG suite using Gemini embeddings, LangGraph MemorySaver, and Groq, a 500K-row Data Science internship at Prodigy InfoTech with Outstanding Remarks, a 22-class Crop Recommendation model, Power BI star schemas, and MySQL analytics. Dev is available immediately with zero notice period.";
+      const pitchText = "Dev Patel is an AI, ML, and Data Engineer based in Ahmedabad, graduating with B.Tech CSE from Parul University. His flagship systems include Multi-Domain Defect Vision using PyTorch ResNet18, Grad-CAM, and ONNX Runtime achieving 0.9893 Test PR-AUC, the HealthGuard Claim Triage LangGraph human-in-the-loop agent with Hybrid BM25 and ChromaDB retrieval, and an end-to-end Credit Card Fraud Detection FastAPI MLOps service with 0.9581 Test PR-AUC, automated pytest CI, and Docker. He also brings a 500K-row Data Science internship at Prodigy InfoTech with Outstanding Remarks, Power BI star schemas, and 3NF MySQL analytics, available immediately with zero notice.";
       const utter = new SpeechSynthesisUtterance(pitchText);
       utter.rate = 1.04;
       utter.pitch = 1.0;
@@ -3291,7 +3342,7 @@
         'DEV PATEL — Data Analyst | Data Scientist | AI/ML Engineer',
         'Education: B.Tech CSE (Parul University, 2022–2025) | Diploma CE (Growmore, 2019–2022)',
         'Experience: Data Science Intern @ Prodigy InfoTech (May–Jun 2026 · 500K US Accidents sample + 4 Kaggle datasets · Outstanding Remarks)',
-        'Highlights: Credit Card Fraud FastAPI MLOps (HistGB 0.9581 PR-AUC, pytest CI, Docker), Multi-PDF RAG (Gemini/LangGraph/Groq, chunk 1000/200), Crop ML (99.5%), Power BI, MySQL',
+        'Highlights: Defect Vision CV (ResNet18/ONNX 0.9893 PR-AUC), HealthGuard Claim Agent (LangGraph HITL + ChromaDB), Fraud FastAPI MLOps (0.9581 PR-AUC, Docker CI), Power BI & 3NF MySQL',
         'Credentials: TATA GenAI & Data Vis | Deloitte Analytics | Nasscom thingQbator | TechWar 2026',
         'Availability: Immediate Joiner (Ahmedabad / Relocation Ready / Remote)',
         'Contact: devpatel846211@gmail.com | +91 93289 77322 | github.com/Devpatel7777',
@@ -3423,7 +3474,7 @@
 
     const PROJECTS = [
       {
-        id: 'defect-vision', cat: 'mlops', label: 'DEEP LEARNING · GRAD-CAM · ONNX',
+        id: 'defect-vision', cat: 'mlops', label: 'DEEP LEARNING · GRAD-CAM · ONNX', workStage: 3,
         title: 'Multi-Domain Defect Vision',
         summary: 'ResNet18 + Grad-CAM + ONNX Runtime QA inspector across 3,043 industrial surfaces (Metal Casting, Magnetic-Tile, KolektorSDD) with Tri-Gate OOD guardrail.',
         metrics: [['0.9893', 'Test PR-AUC (661 parts)'], ['97.0%', 'Recall · 25.27ms ONNX']],
@@ -3436,7 +3487,7 @@
         ]
       },
       {
-        id: 'insurance-agent', cat: 'genai', label: 'AGENTIC RAG · LANGGRAPH HITL',
+        id: 'insurance-agent', cat: 'genai', label: 'AGENTIC RAG · LANGGRAPH HITL', workStage: 4,
         title: 'HealthGuard Claim Triage Agent',
         summary: 'LangGraph Human-in-the-Loop adjudicator pairing Hybrid BM25 + ChromaDB RRF policy retrieval with deterministic INR payout math and SQLite audit log.',
         metrics: [['100% / 100%', 'Hit & Refusal (17.57ms)'], ['6 / 6 Exact', 'INR Payout Audit']],
@@ -3612,8 +3663,14 @@
       $('#pmRepo').href = p.repo;
       const roomBtn = $('#pmRoom');
       if (roomBtn) {
-        roomBtn.hidden = typeof p.door !== 'number';
-        roomBtn.onclick = () => { closeProjModal(); setTimeout(() => window.openDoor?.(p.door), 360); };
+        const hasDoor = typeof p.door === 'number';
+        const hasStage = typeof p.workStage === 'number';
+        roomBtn.hidden = !hasDoor && !hasStage;
+        roomBtn.textContent = hasDoor ? 'Open Interactive Room →' : 'Open Live Sandbox →';
+        roomBtn.onclick = () => {
+          closeProjModal();
+          setTimeout(() => hasDoor ? window.openDoor?.(p.door) : window.openWorkStage?.(p.workStage), 360);
+        };
       }
       openLayer(pm, closeProjModal);
       setTimeout(() => $('#pmClose')?.focus(), 80);

@@ -367,7 +367,8 @@ html[data-mode="dark"] .hdr.stuck {
 /* ---------- Pull Cord & Ambient Lamp Lighting (Mobile, Tablet & Desktop) ---------- */
 @media (max-width: 767.98px) {
   .cord { left: 0; right: auto; }
-  .hero { padding-top: 7.4rem; }
+  .hdr.stuck ~ .cord { opacity: 0; pointer-events: none; }
+  .hero { padding-top: 6.8rem; }
 }
 .lamp-ambient {
   position: fixed;
