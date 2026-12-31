@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="rooms/prepaint.js"></script>
-  <link rel="stylesheet" href="style.css?v=4.9">
+  <link rel="stylesheet" href="style.css?v=5.0">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -61,7 +61,7 @@
       </div>
       <div class="ld__bot">
         <p class="ld__num">
-          <small>Loading Systems Workbench · 08 Builds</small>
+          <small>Loading Systems Workbench · 09 Builds</small>
           <span id="ldCount">000</span>
         </p>
         <div class="ld__bar"><i></i></div>
@@ -258,20 +258,28 @@
       <div class="shell">
         <div class="projs__head">
           <div>
-            <p class="eyebrow">Shipped Repositories · 08 Public Builds</p>
+            <p class="eyebrow">Shipped Repositories · 09 Public Builds</p>
             <h2 class="projs__h" id="projTitle">Featured Projects &amp; Case Studies</h2>
           </div>
-          <p class="projs__sub">Filter across MLOps, Generative AI &amp; RAG, and BI/SQL systems — every metric verified in public code.</p>
+          <p class="projs__sub">Swipe sideways, use arrow keys, or tap peeking cards across ML &amp; Vision, GenAI Agents, and BI/SQL systems.</p>
         </div>
 
         <div class="proj-filters" id="projFilters" role="tablist" aria-label="Filter projects by category">
-          <button type="button" class="proj-filter on" role="tab" aria-selected="true" data-proj-filter="all">All (8)</button>
-          <button type="button" class="proj-filter" role="tab" aria-selected="false" data-proj-filter="mlops">ML &amp; MLOps (2)</button>
+          <button type="button" class="proj-filter on" role="tab" aria-selected="true" data-proj-filter="all">All (9)</button>
+          <button type="button" class="proj-filter" role="tab" aria-selected="false" data-proj-filter="mlops">AI / ML &amp; CV (3)</button>
           <button type="button" class="proj-filter" role="tab" aria-selected="false" data-proj-filter="genai">GenAI &amp; Agents (3)</button>
           <button type="button" class="proj-filter" role="tab" aria-selected="false" data-proj-filter="data">BI, SQL &amp; EDA (3)</button>
         </div>
 
-        <div class="proj-grid" id="projGrid"></div>
+        <div class="proj-deck" id="projDeck" aria-roledescription="carousel" aria-label="Featured projects showcase">
+          <div class="proj-stage" id="projGrid"></div>
+          <div class="proj-ctrl">
+            <button type="button" class="proj-arrow" id="projPrev" aria-label="Previous project">←</button>
+            <div class="proj-dots" id="projDots" role="tablist" aria-label="Project slide selector"></div>
+            <span class="proj-counter" id="projCounter">01 / 09</span>
+            <button type="button" class="proj-arrow" id="projNext" aria-label="Next project">→</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -858,7 +866,7 @@
     </div>
   </div>
 
-  <script src="main.js?v=4.5"></script>
+  <script src="main.js?v=5.0"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

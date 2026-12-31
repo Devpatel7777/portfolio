@@ -2904,17 +2904,47 @@
     requestAnimationFrame(tick);
   })();
 
-  /* ---------- Featured Projects Grid & Case Modal (#projects) ---------- */
+  /* ---------- Featured Projects 3D Swipe Showcase & Case Modal (#projects) ---------- */
   (function initProjectsGrid() {
-    const grid = $('#projGrid'), filtersEl = $('#projFilters');
+    const grid = $('#projGrid'), deck = $('#projDeck'), filtersEl = $('#projFilters');
+    const prevBtn = $('#projPrev'), nextBtn = $('#projNext'), dotsEl = $('#projDots'), counterEl = $('#projCounter');
     const pm = $('#projModal'), pmPanel = $('#pmPanel');
-    if (!grid || !filtersEl) return;
+    if (!grid || !deck || !filtersEl) return;
 
     const PROJECTS = [
       {
-        id: 'fraud-mlops', cat: 'mlops', label: 'MLOPS · FASTAPI · DOCKER', door: 2,
+        id: 'defect-vision', cat: 'mlops', theme: 'vision', label: 'DEEP LEARNING · GRAD-CAM · ONNX',
+        image: 'assets/proj-defect.png',
+        title: 'Multi-Domain Defect Vision',
+        summary: 'ResNet18 + Grad-CAM + ONNX Runtime QA inspector across 3,043 industrial surfaces (Metal Casting, Magnetic-Tile, KolektorSDD) with Tri-Gate OOD guardrail.',
+        metrics: [['0.9893', 'Test PR-AUC (661 parts)'], ['97.0%', 'Recall · 25.27ms ONNX']],
+        tags: ['PyTorch ResNet18', 'Grad-CAM', 'ONNX Runtime', '320×320 Letterbox', 'FastAPI'],
+        repo: 'https://github.com/Devpatel7777/manufacturing-defect-vision',
+        flow: [
+          'Problem: Single-machine CV models overfit flat backgrounds; squishing aspect ratios distorts circular cracks.',
+          'Approach: Trained Dual Avg+Max ResNet18 on 3,043 multi-domain parts with 320×320 letterbox & OOD similarity guard.',
+          'Result: 0.9893 PR-AUC, 97.0% Recall (87.1% Grad-CAM mask hit), 25.27 ms ONNX (2.15x speedup), green pytest.'
+        ]
+      },
+      {
+        id: 'insurance-agent', cat: 'genai', theme: 'genai', label: 'AGENTIC RAG · LANGGRAPH HITL',
+        image: 'assets/proj-insurance.png',
+        title: 'HealthGuard Claim Triage Agent',
+        summary: 'LangGraph Human-in-the-Loop adjudicator pairing Hybrid BM25 + ChromaDB RRF policy retrieval with deterministic INR payout math and SQLite audit log.',
+        metrics: [['100% / 100%', 'Hit & Refusal (17.57ms)'], ['6 / 6 Exact', 'INR Payout Audit']],
+        tags: ['LangGraph HITL', 'ChromaDB + BM25', 'Groq LLM', 'SQLite Audit', 'FastAPI'],
+        repo: 'https://github.com/Devpatel7777/insurance-claim-agent',
+        flow: [
+          'Problem: LLMs cannot safely perform financial claim math, cite clauses reliably, or auto-approve medical payouts.',
+          'Approach: Combined Hybrid RRF retrieval + deterministic IRDAI/room-cap rules pausing before human signoff.',
+          'Result: 100% retrieval & adversarial refusal, 6/6 exact INR outcomes, Light Swiss UI, 7 pytest passing.'
+        ]
+      },
+      {
+        id: 'fraud-mlops', cat: 'mlops', theme: 'fraud', label: 'MLOPS · FASTAPI · DOCKER', door: 2,
+        image: 'assets/proj-fraud.png',
         title: 'Credit Card Fraud Detection API',
-        summary: 'Real-time payment risk tiering (APPROVE / REVIEW / BLOCK) from 6 plain inputs with leak-free 60/20/20 validation and Docker CI.',
+        summary: 'Real-time Stripe-style payment risk tiering (APPROVE / REVIEW / BLOCK) from 6 plain inputs with leak-free 60/20/20 validation and Docker CI.',
         metrics: [['0.9581', 'Test PR-AUC'], ['89.5%', 'Fraud Recall (179/200)']],
         tags: ['HistGradientBoosting', 'FastAPI', '60/20/20 Split', 'pytest CI', 'Docker'],
         repo: 'https://github.com/Devpatel7777/fraud-detection-mlops',
@@ -2925,59 +2955,8 @@
         ]
       },
       {
-        id: 'campus-rag', cat: 'genai', label: 'GENAI · CHROMADB · RAG', door: 3,
-        title: 'Campus Knowledge Multi-PDF RAG',
-        summary: 'Multi-PDF question answering over university docs using dense vector retrieval, page citations, and strict out-of-scope refusal.',
-        metrics: [['800 / 150', 'Chunk / Overlap'], ['Page Cite', 'Refusal Guardrail']],
-        tags: ['LangChain', 'ChromaDB', 'all-MiniLM-L6-v2', 'Groq LLM', 'Streamlit'],
-        repo: 'https://github.com/Devpatel7777/Campus_knowledge_Ai',
-        flow: [
-          'Problem: Students struggle to locate policies across dense multi-page academic PDFs without hallucinated answers.',
-          'Approach: Indexed 800-char PDF chunks in ChromaDB via MiniLM embeddings and enforced source-grounded prompting.',
-          'Result: Fast sub-second Groq answers citing exact source pages and cleanly refusing unsupported queries.'
-        ]
-      },
-      {
-        id: 'gen-ai-coach', cat: 'genai', label: 'GENAI · LANGGRAPH MEMORY', door: 3,
-        title: 'AI Learning Coach & Study Buddy',
-        summary: 'Stateful conversational PDF study tutor using LangGraph MemorySaver, Gemini embeddings, and InMemoryVectorStore.',
-        metrics: [['1000 / 200', 'Chunk / Overlap'], ['k = 4', 'Top-K Vectors']],
-        tags: ['LangGraph', 'MemorySaver', 'Gemini Embeddings', 'Groq', 'Python'],
-        repo: 'https://github.com/Devpatel7777/Gen_AI',
-        flow: [
-          'Problem: One-shot RAG bots lose conversation continuity across multi-turn revision questions.',
-          'Approach: Built stateful threads with LangGraph MemorySaver over Gemini vector retrieval (Rag_Chatbot.py).',
-          'Result: Paired AI Coach + Smart Study Buddy (summarizer & MCQ generator) inside one clean GenAI suite.'
-        ]
-      },
-      {
-        id: 'travel-agent', cat: 'genai', label: 'AI AGENTS · TOOL CALLING', door: 3,
-        title: 'AI Travel Planner Agent',
-        summary: 'Real-time itinerary generator combining Groq Llama-3.1-8B tool calling with live Google Serper search results.',
-        metrics: [['Llama-3.1-8B', 'Groq LPU Inference'], ['Serper API', 'Live Web Tool']],
-        tags: ['ChatGroq', 'Serper API', 'Tool Calling', 'Streamlit'],
-        repo: 'https://github.com/Devpatel7777/AI-Travel-Planner',
-        flow: [
-          'Problem: Static LLM itineraries quote stale prices, closed venues, and outdated transit routes.',
-          'Approach: Equipped ChatGroq (Llama-3.1-8B) with GoogleSerperAPIWrapper live search verification.',
-          'Result: Produces structured multi-day schedules backed by real-time venue and travel search.'
-        ]
-      },
-      {
-        id: 'crop-ml', cat: 'mlops', label: 'SUPERVISED ML · PIPELINE', door: 2,
-        title: '22-Class Crop Recommendation ML',
-        summary: 'Soil/climate crop classifier comparing GaussianNB, KNN, and Logistic Regression inside fold-isolated Scikit-learn Pipelines.',
-        metrics: [['99.5%', 'GaussianNB Holdout'], ['99.45%', '5-Fold Stratified CV']],
-        tags: ['Scikit-learn', 'MinMaxScaler Pipeline', '5-Fold CV', 'Streamlit', 'unittest'],
-        repo: 'https://github.com/Devpatel7777/ML-Crop-Recommendation',
-        flow: [
-          'Problem: Global scaler fitting leaks validation statistics and inflates agricultural model accuracy.',
-          'Approach: Wrapped MinMaxScaler inside Scikit-learn Pipeline on 2,200 rows (N, P, K, Temp, Humidity, pH, Rain).',
-          'Result: GaussianNB scored 99.5% holdout & 99.45% 5-Fold CV (vs KNN 97.82% CV, LogReg 94.09% CV) + tests.'
-        ]
-      },
-      {
-        id: 'powerbi-exec', cat: 'data', label: 'BI · POWER BI · DAX', door: 0,
+        id: 'powerbi-exec', cat: 'data', theme: 'bi', label: 'BI · POWER BI · DAX', door: 0,
+        image: 'assets/pbi-main.webp',
         title: 'Power BI Star Schema Dashboard',
         summary: 'Four real .pbix report views (Main, Region, Sales, Customer) solving broken YoY DAX calculations with clean Star Schema.',
         metrics: [['4 Report Views', 'Real .pbix Shots'], ['SAMEPERIOD', 'YoY DAX Fix']],
@@ -2990,7 +2969,46 @@
         ]
       },
       {
-        id: 'sql-ecom', cat: 'data', label: 'MYSQL 8.0 · 3NF SCHEMA', door: 1,
+        id: 'campus-rag', cat: 'genai', theme: 'genai', label: 'GENAI · CHROMADB · RAG', door: 3,
+        title: 'Campus Knowledge Multi-PDF RAG',
+        summary: 'Multi-PDF question answering over university docs using dense vector retrieval, page citations, and strict out-of-scope refusal.',
+        metrics: [['800 / 150', 'Chunk / Overlap'], ['Page Cite', 'Refusal Guardrail']],
+        tags: ['LangChain', 'ChromaDB', 'all-MiniLM-L6-v2', 'Groq LLM', 'Streamlit'],
+        repo: 'https://github.com/Devpatel7777/Campus_knowledge_Ai',
+        flow: [
+          'Problem: Students struggle to locate policies across dense multi-page academic PDFs without hallucinated answers.',
+          'Approach: Indexed 800-char PDF chunks in ChromaDB via MiniLM embeddings and enforced source-grounded prompting.',
+          'Result: Fast sub-second Groq answers citing exact source pages and cleanly refusing unsupported queries.'
+        ]
+      },
+      {
+        id: 'crop-ml', cat: 'mlops', theme: 'ml', label: 'SUPERVISED ML · PIPELINE', door: 2,
+        title: '22-Class Crop Recommendation ML',
+        summary: 'Soil/climate crop classifier comparing GaussianNB, KNN, and Logistic Regression inside fold-isolated Scikit-learn Pipelines.',
+        metrics: [['99.5%', 'GaussianNB Holdout'], ['99.45%', '5-Fold Stratified CV']],
+        tags: ['Scikit-learn', 'MinMaxScaler Pipeline', '5-Fold CV', 'Streamlit', 'unittest'],
+        repo: 'https://github.com/Devpatel7777/ML-Crop-Recommendation',
+        flow: [
+          'Problem: Global scaler fitting leaks validation statistics and inflates agricultural model accuracy.',
+          'Approach: Wrapped MinMaxScaler inside Scikit-learn Pipeline on 2,200 rows (N, P, K, Temp, Humidity, pH, Rain).',
+          'Result: GaussianNB scored 99.5% holdout & 99.45% 5-Fold CV (vs KNN 97.82% CV, LogReg 94.09% CV) + tests.'
+        ]
+      },
+      {
+        id: 'travel-agent', cat: 'genai', theme: 'fraud', label: 'AI AGENTS · TOOL CALLING', door: 3,
+        title: 'AI Travel Planner Agent',
+        summary: 'Real-time itinerary generator combining Groq Llama-3.1-8B tool calling with live Google Serper search results.',
+        metrics: [['Llama-3.1-8B', 'Groq LPU Inference'], ['Serper API', 'Live Web Tool']],
+        tags: ['ChatGroq', 'Serper API', 'Tool Calling', 'Streamlit'],
+        repo: 'https://github.com/Devpatel7777/AI-Travel-Planner',
+        flow: [
+          'Problem: Static LLM itineraries quote stale prices, closed venues, and outdated transit routes.',
+          'Approach: Equipped ChatGroq (Llama-3.1-8B) with GoogleSerperAPIWrapper live search verification.',
+          'Result: Produces structured multi-day schedules backed by real-time venue and travel search.'
+        ]
+      },
+      {
+        id: 'sql-ecom', cat: 'data', theme: 'sql', label: 'MYSQL 8.0 · 3NF SCHEMA', door: 1,
         title: 'E-Commerce 3NF MySQL Analytics',
         summary: '6-table normalized InnoDB schema with gap-free CASE loyalty tiers, CategoryRevenue & CustomerSpend CTEs, and window rankings.',
         metrics: [['6 Tables', 'InnoDB 3NF'], ['CTEs + Windows', 'RANK() / SUM() OVER']],
@@ -3003,7 +3021,7 @@
         ]
       },
       {
-        id: 'prodigy-eda', cat: 'data', label: 'DATA SCIENCE · INTERNSHIP', door: 1,
+        id: 'prodigy-eda', cat: 'data', theme: 'bi', label: 'DATA SCIENCE · INTERNSHIP', door: 1,
         title: 'Prodigy InfoTech EDA Suite',
         summary: 'Awarded "Outstanding Remarks": audited 500K US Accidents rows + 4 Kaggle datasets (~121K rows) across 5 reproducible notebooks.',
         metrics: [['500K + 121K', 'Rows Audited'], ['5 Notebooks', 'Outstanding Remarks']],
@@ -3017,46 +3035,187 @@
       }
     ];
 
+    let activeList = PROJECTS.slice();
+    let cur = 0;
+
+    function computeSlot(idx, activeIdx, total) {
+      if (total <= 1) return idx === activeIdx ? '0' : 'far-right';
+      let rel = (idx - activeIdx + total) % total;
+      if (rel > total / 2) rel -= total;
+      if (total === 2) {
+        if (rel === 0) return '0';
+        return '1';
+      }
+      if (rel === 0) return '0';
+      if (rel === -1) return '-1';
+      if (rel === 1) return '1';
+      return rel < 0 ? 'far-left' : 'far-right';
+    }
+
+    function updatePositions() {
+      const slides = [...grid.querySelectorAll('.pslide')];
+      const n = slides.length;
+      slides.forEach((el, idx) => {
+        const pos = computeSlot(idx, cur, n);
+        el.setAttribute('data-pos', pos);
+        el.setAttribute('aria-hidden', String(pos !== '0'));
+        el.tabIndex = pos === '0' ? 0 : -1;
+      });
+      if (dotsEl) {
+        [...dotsEl.children].forEach((d, idx) => {
+          const on = idx === cur;
+          d.classList.toggle('on', on);
+          d.setAttribute('aria-selected', String(on));
+        });
+      }
+      if (counterEl) {
+        counterEl.textContent = `${String(cur + 1).padStart(2, '0')} / ${String(Math.max(1, n)).padStart(2, '0')}`;
+      }
+    }
+
+    function go(delta) {
+      const n = activeList.length;
+      if (n <= 1) return;
+      cur = (cur + delta + n) % n;
+      updatePositions();
+    }
+
     const renderGrid = cat => {
-      const list = cat === 'all' ? PROJECTS : PROJECTS.filter(p => p.cat === cat);
-      grid.replaceChildren(...list.map(p => {
-        const card = document.createElement('article'); card.className = 'proj';
-        const top = document.createElement('div'); top.className = 'proj__top';
-        const cEl = document.createElement('span'); cEl.className = 'proj__cat'; cEl.textContent = p.label;
-        top.appendChild(cEl);
+      activeList = cat === 'all' ? PROJECTS.slice() : PROJECTS.filter(p => p.cat === cat);
+      cur = 0;
+      grid.replaceChildren(...activeList.map((p, idx) => {
+        const slide = document.createElement('article');
+        slide.className = 'pslide';
+        slide.dataset.theme = p.theme || 'ml';
 
-        const h = document.createElement('h3'); h.className = 'proj__title'; h.textContent = p.title;
-        const desc = document.createElement('p'); desc.className = 'proj__desc'; desc.textContent = p.summary;
+        const info = document.createElement('div'); info.className = 'pslide__info';
+        const cEl = document.createElement('span'); cEl.className = 'pslide__cat'; cEl.textContent = p.label;
+        const h = document.createElement('h3'); h.className = 'pslide__title'; h.textContent = p.title;
+        const desc = document.createElement('p'); desc.className = 'pslide__desc'; desc.textContent = p.summary;
 
-        const mWrap = document.createElement('div'); mWrap.className = 'proj__metrics';
+        const mWrap = document.createElement('div'); mWrap.className = 'pslide__metrics';
         p.metrics.forEach(([v, l]) => {
-          const box = document.createElement('div'); box.className = 'proj__metric';
+          const box = document.createElement('div'); box.className = 'pslide__metric';
           const b = document.createElement('b'); b.textContent = v;
           const sp = document.createElement('span'); sp.textContent = l;
           box.append(b, sp);
           mWrap.appendChild(box);
         });
 
-        const tWrap = document.createElement('div'); tWrap.className = 'proj__tags';
-        p.tags.forEach(t => {
-          const sp = document.createElement('span'); sp.textContent = t;
-          tWrap.appendChild(sp);
-        });
-
-        const acts = document.createElement('div'); acts.className = 'proj__acts';
+        const acts = document.createElement('div'); acts.className = 'pslide__acts';
         const caseBtn = document.createElement('button'); caseBtn.type = 'button'; caseBtn.className = 'proj__btn';
-        caseBtn.textContent = 'Inspect Case ↗';
+        caseBtn.textContent = 'Inspect Case →';
         caseBtn.addEventListener('click', () => openProjModal(p));
 
         const gh = document.createElement('a'); gh.className = 'proj__gh';
         gh.href = p.repo; gh.target = '_blank'; gh.rel = 'noopener noreferrer';
         gh.textContent = 'GitHub ↗';
-
         acts.append(caseBtn, gh);
-        card.append(top, h, desc, mWrap, tWrap, acts);
-        return card;
+        info.append(cEl, h, desc, mWrap, acts);
+
+        const media = document.createElement('div'); media.className = 'pslide__media';
+        if (p.image) {
+          const img = document.createElement('img');
+          img.src = p.image;
+          img.alt = `${p.title} live interface preview`;
+          img.loading = 'lazy';
+          img.draggable = false;
+          media.appendChild(img);
+        } else {
+          const arch = document.createElement('div'); arch.className = 'pslide__arch';
+          const hd = document.createElement('span'); hd.className = 'pslide__arch-hd'; hd.textContent = 'Architecture & Results';
+          const steps = document.createElement('ul'); steps.className = 'pslide__steps';
+          p.flow.forEach(line => {
+            const li = document.createElement('li'); li.textContent = line; steps.appendChild(li);
+          });
+          const tWrap = document.createElement('div'); tWrap.className = 'pslide__tags';
+          p.tags.forEach(t => { const sp = document.createElement('span'); sp.textContent = t; tWrap.appendChild(sp); });
+          arch.append(hd, steps, tWrap);
+          media.appendChild(arch);
+        }
+
+        slide.addEventListener('click', () => {
+          if (performance.now() < suppressClickUntil) return;
+          const pos = slide.getAttribute('data-pos');
+          if (pos === '-1') go(-1);
+          else if (pos === '1') go(1);
+        });
+
+        slide.append(info, media);
+        return slide;
       }));
+
+      if (dotsEl) {
+        dotsEl.replaceChildren(...activeList.map((p, idx) => {
+          const dot = document.createElement('button');
+          dot.type = 'button'; dot.className = 'proj-dot';
+          dot.setAttribute('aria-label', `Go to ${p.title}`);
+          dot.addEventListener('click', () => { cur = idx; updatePositions(); });
+          return dot;
+        }));
+      }
+      updatePositions();
     };
+
+    prevBtn?.addEventListener('click', () => go(-1));
+    nextBtn?.addEventListener('click', () => go(1));
+    deck.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    });
+
+    // Horizontal swipe / drag gesture (preserves vertical page scroll & inner button clicks)
+    let startX = null, startY = null, dragging = false, dx = 0, tStart = 0, suppressClickUntil = 0;
+    const onDown = (x, y, target) => {
+      if (target?.closest?.('a, button')) return;
+      startX = x; startY = y; dragging = false; dx = 0; tStart = performance.now();
+    };
+    const onMove = (x, y, cancelEvent) => {
+      if (startX === null) return;
+      const diffX = x - startX, diffY = y - startY;
+      if (!dragging) {
+        if (Math.abs(diffY) > Math.abs(diffX) && Math.abs(diffY) > 10) {
+          startX = null; return; // Vertical page scroll wins
+        }
+        if (Math.abs(diffX) > 10) {
+          dragging = true;
+          deck.classList.add('dragging');
+        }
+      }
+      if (dragging) {
+        cancelEvent?.();
+        dx = Math.max(-260, Math.min(260, diffX));
+        deck.style.setProperty('--drag', `${dx.toFixed(1)}px`);
+      }
+    };
+    const onEnd = () => {
+      if (startX === null && !dragging) return;
+      const dt = Math.max(1, performance.now() - tStart);
+      const fastFlick = Math.abs(dx) > 28 && (Math.abs(dx) / dt) > 0.35;
+      deck.classList.remove('dragging');
+      deck.style.setProperty('--drag', '0px');
+      if (dragging) {
+        suppressClickUntil = performance.now() + 300;
+        if (Math.abs(dx) > 65 || fastFlick) go(dx < 0 ? 1 : -1);
+      }
+      startX = null; startY = null; dragging = false; dx = 0;
+    };
+
+    grid.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      onDown(e.clientX, e.clientY, e.target);
+    });
+    addEventListener('pointermove', e => onMove(e.clientX, e.clientY, () => e.preventDefault?.()));
+    addEventListener('pointerup', onEnd);
+    addEventListener('pointercancel', onEnd);
+
+    grid.addEventListener('touchstart', e => {
+      if (e.touches[0]) onDown(e.touches[0].clientX, e.touches[0].clientY, e.target);
+    }, { passive: true });
+    grid.addEventListener('touchmove', e => {
+      if (e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY, () => { if (e.cancelable) e.preventDefault(); });
+    }, { passive: false });
+    grid.addEventListener('touchend', onEnd);
 
     let lastProjBtn = null;
     function closeProjModal() {
