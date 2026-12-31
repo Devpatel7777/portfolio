@@ -940,30 +940,39 @@
     requestAnimationFrame(loop);
   })();
 
-  /* ---------- Focused Role Plate (?role= preset supported, no 5-role scatter rotation) ---------- */
+  /* ---------- Flip Calendar (?role= preset starts on matching track, rotates smoothly) ---------- */
   (function flipCalendar() {
     const SKILLS = ['AI / ML & Data Engineer', 'GenAI & AI / ML Engineer', 'Data Scientist', 'Data Analyst & BI'];
+    const HOLD = 1850, FLIP = 1150;
     const cal = $('#cal'), calPrefix = $('#calPrefix');
     if (!cal) return;
-    const body = $('.cal__body', cal);
+    const body = $('.cal__body', cal), leaf = $('.cal__leaf', cal);
     const under = $('[data-under]', cal), face = $('.cal__face', cal);
     const measure = $('.cal__measure', cal), rings = $('.cal__rings', cal);
-    const i = activePreset ? activePreset.calIdx : 0;
+    const n = SKILLS.length;
+    let i = activePreset ? activePreset.calIdx : 0, started = false, timer = null, flipping = false;
 
-    if (calPrefix) calPrefix.textContent = /^[aeiou]/i.test(SKILLS[i]) ? 'I am an' : 'I am a';
-    const paint = page => {
-      if (!page) return;
-      $('.cal__word', page).textContent = SKILLS[i];
-      $('.cal__no', page).textContent = 'FOCUSED TRACK';
+    const updateArticle = idx => {
+      if (!calPrefix) return;
+      calPrefix.textContent = /^[aeiou]/i.test(SKILLS[idx]) ? 'I am an' : 'I am a';
     };
-    paint(face);
-    paint(under);
+    const paint = (page, k) => {
+      if (!page) return;
+      $('.cal__word', page).textContent = SKILLS[k];
+      $('.cal__no', page).textContent = `${String(k + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
+    };
+    paint(face, i);
+    paint(under, (i + 1) % n);
+    updateArticle(i);
 
     function fit() {
       cal.style.fontSize = '';
       const fs = parseFloat(getComputedStyle(cal).fontSize) || 36;
-      measure.textContent = SKILLS[i];
-      const max = measure.getBoundingClientRect().width;
+      let max = 0;
+      for (const w of SKILLS) {
+        measure.textContent = w;
+        max = Math.max(max, measure.getBoundingClientRect().width);
+      }
       const wEm = Math.max(7.6, max / fs + .85);
       body.style.setProperty('--cal-w', wEm.toFixed(3) + 'em');
       cal.style.setProperty('--cal-w', wEm.toFixed(3) + 'em');
@@ -977,6 +986,46 @@
     fit();
     document.fonts?.ready.then(fit);
     addEventListener('resize', () => { clearTimeout(fit._t); fit._t = setTimeout(fit, 120); });
+
+    function scheduleNext(ms) {
+      clearTimeout(timer);
+      timer = setTimeout(flip, ms);
+    }
+
+    function flip() {
+      if (flipping) return;
+      if (document.hidden) { scheduleNext(600); return; }
+      const next = (i + 1) % n;
+      if (reduced || !leaf) {
+        i = next; paint(face, i); updateArticle(i); paint(under, (i + 1) % n);
+        scheduleNext(HOLD + 600);
+        return;
+      }
+      flipping = true;
+      face.animate([{ opacity: 1 }, { opacity: 1, offset: .285 }, { opacity: 0, offset: .295 }, { opacity: 0 }], { duration: FLIP, easing: 'linear', fill: 'forwards' });
+      $('.cal__rear', leaf)?.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(1.02)', offset: .29 }, { filter: 'brightness(.96)', offset: .45 }, { filter: 'brightness(.9)' }], { duration: FLIP, easing: 'linear', fill: 'forwards' });
+      const a = leaf.animate([{ transform: 'translateZ(.004em) rotateX(0deg)' }, { transform: 'translateZ(.004em) rotateX(352deg)' }], { duration: FLIP, easing: 'cubic-bezier(.5,.05,.2,1)', fill: 'forwards' });
+      $('.cal__shade', face)?.animate([{ opacity: 0 }, { opacity: .45, offset: .2 }, { opacity: 0, offset: .275 }, { opacity: 0 }], { duration: FLIP, easing: 'linear', fill: 'forwards' });
+      $('.cal__shade', under)?.animate([{ opacity: .7 }, { opacity: 0 }], { duration: FLIP * .9, easing: 'cubic-bezier(.3,.6,.4,1)', fill: 'forwards' });
+      a.onfinish = () => {
+        i = next;
+        paint(face, i);
+        updateArticle(i);
+        leaf.getAnimations({ subtree: true }).forEach(x => x.cancel());
+        cal.querySelectorAll('.cal__shade').forEach(sh => sh.getAnimations().forEach(x => x.cancel()));
+        paint(under, (i + 1) % n);
+        flipping = false;
+        scheduleNext(HOLD);
+      };
+    }
+
+    cal.style.cursor = 'pointer';
+    cal.title = 'Click to flip role track';
+    cal.addEventListener('click', () => { clearTimeout(timer); flip(); });
+
+    const start = () => { if (started) return; started = true; scheduleNext(950); };
+    if (document.body.classList.contains('ready')) start();
+    else addEventListener('intro:ready', start, { once: true });
   })();
 
   /* ---------- LiquidReveal on Hero Portrait Stage ---------- */
