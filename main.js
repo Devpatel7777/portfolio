@@ -1587,9 +1587,21 @@
             hctx.restore();
           }
 
+          if (showCam && info.ood && activeSample === 'custom') {
+            hctx.save();
+            hctx.beginPath(); hctx.rect(box.x, box.y, box.w, box.h); hctx.clip();
+            hctx.fillStyle = 'rgba(229, 169, 60, .18)';
+            hctx.fillRect(box.x, box.y, box.w, box.h);
+            hctx.strokeStyle = 'rgba(229, 169, 60, .85)'; hctx.lineWidth = 1.5;
+            hctx.strokeRect(box.x + 1, box.y + 1, box.w - 2, box.h - 2);
+            hctx.restore();
+          }
+
           capZone.textContent = info.ood ? 'QUARANTINED' : (rejected ? info.zone : 'CLEAR');
           if (info.ood) {
-            roL.textContent = 'Tri-Gate OOD Blocked (Cosine/Entropy > τ)';
+            roL.textContent = activeSample === 'custom'
+              ? `[Tri-Gate OOD] ${info.label} blocked (${info.oodReason})`
+              : 'Tri-Gate OOD Blocked (Cosine/Entropy > τ)';
             roR.textContent = 'OOD QUARANTINE';
             roR.className = 'wb-verdict is-warn';
             renderKpis(kpisEl, [['0.9893', 'TEST PR-AUC'], ['OOD FAIL', 'TRI-GATE GUARD'], [info.lat, 'GUARD LATENCY']]);
@@ -1640,12 +1652,16 @@
               tctx.drawImage(img, 0, 0, tw, th);
               const data = tctx.getImageData(0, 0, tw, th).data;
               const luma = new Float32Array(tw * th);
-              let satSum = 0;
+              let satSum = 0, colorCnt = 0, whiteCnt = 0;
               for (let i = 0, p = 0; p < luma.length; p++, i += 4) {
                 const r1 = data[i], g1 = data[i + 1], b1 = data[i + 2];
-                luma[p] = 0.299 * r1 + 0.587 * g1 + 0.114 * b1;
+                const lum = 0.299 * r1 + 0.587 * g1 + 0.114 * b1;
+                luma[p] = lum;
+                if (lum >= 238) whiteCnt++;
                 const mx = Math.max(r1, g1, b1), mn = Math.min(r1, g1, b1);
-                satSum += mx ? (mx - mn) / mx : 0;
+                const sat = mx ? (mx - mn) / mx : 0;
+                satSum += sat;
+                if (mx - mn > 14 && sat > 0.18) colorCnt++;
               }
               const resid = new Float32Array(tw * th);
               const patch = new Float32Array(49);
@@ -1695,14 +1711,20 @@
               const mad = (devs[devs.length >> 1] || 0) + 1.5;
               const z = (bestV - med) / mad;
               const prob = 1 / (1 + Math.exp(-((z - 3.6) * 1.15)));
-              const avgSat = satSum / (tw * th);
+              const totalPx = tw * th;
+              const avgSat = satSum / totalPx;
+              const colorFrac = colorCnt / totalPx;
+              const whiteFrac = whiteCnt / totalPx;
+              const isOod = avgSat > 0.145 || colorFrac > 0.12 || whiteFrac > 0.45;
+              const oodReason = whiteFrac > 0.45 ? `Bright-BG ${(whiteFrac * 100).toFixed(0)}% > 45%` : `Color Chroma ${(Math.max(avgSat, colorFrac) * 100).toFixed(0)}% > τ`;
               const zoneY = by < 0.36 ? 'UPPER' : by > 0.64 ? 'LOWER' : 'CENTER';
               const zoneX = bx < 0.36 ? 'LEFT' : bx > 0.64 ? 'RIGHT' : 'MID';
               customStats = {
                 label: f.name.slice(0, 14),
                 p: prob, hx: bx, hy: by, zone: `${zoneY}-${zoneX}`,
                 lat: `${Math.max(1.5, performance.now() - t0).toFixed(1)}ms`,
-                ood: avgSat > 0.62
+                ood: isOod,
+                oodReason
               };
               activeSample = 'custom';
               vTabs.querySelectorAll('.wb-mini-tab').forEach(b => b.classList.remove('is-on'));
