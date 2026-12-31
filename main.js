@@ -1582,47 +1582,65 @@
         camChk.addEventListener('change', () => { showCam = camChk.checked; syncVision(); });
         upInp.addEventListener('change', () => {
           const f = upInp.files?.[0];
+          upInp.value = '';
           if (!f) return;
-          const img = new Image();
-          img.onload = () => {
-            customImg = img;
-            const tmp = document.createElement('canvas'); tmp.width = 96; tmp.height = 64;
-            const tctx = tmp.getContext('2d');
-            tctx.drawImage(img, 0, 0, 96, 64);
-            const data = tctx.getImageData(0, 0, 96, 64).data;
-            let bestE = -1, bx = 0.5, by = 0.5, satSum = 0;
-            for (let gy = 0; gy < 4; gy++) {
-              for (let gx = 0; gx < 6; gx++) {
-                let e = 0, cnt = 0;
-                for (let y = gy * 16 + 1; y < (gy + 1) * 16 - 1; y++) {
-                  for (let x = gx * 16 + 1; x < (gx + 1) * 16 - 1; x++) {
-                    const idx = (y * 96 + x) * 4, r1 = data[idx], g1 = data[idx + 1], b1 = data[idx + 2];
-                    const luma = 0.299 * r1 + 0.587 * g1 + 0.114 * b1;
-                    const idxR = idx + 4, lumaR = 0.299 * data[idxR] + 0.587 * data[idxR + 1] + 0.114 * data[idxR + 2];
-                    e += Math.abs(luma - lumaR);
-                    const mx = Math.max(r1, g1, b1), mn = Math.min(r1, g1, b1);
-                    satSum += mx ? (mx - mn) / mx : 0;
-                    cnt++;
-                  }
-                }
-                const meanE = e / Math.max(1, cnt);
-                if (meanE > bestE) { bestE = meanE; bx = (gx + 0.5) / 6; by = (gy + 0.5) / 4; }
-              }
-            }
-            const avgSat = satSum / (96 * 64);
-            const prob = Math.max(0.08, Math.min(0.98, bestE / 18));
-            const zoneY = by < 0.36 ? 'UPPER' : by > 0.64 ? 'LOWER' : 'CENTER';
-            const zoneX = bx < 0.36 ? 'LEFT' : bx > 0.64 ? 'RIGHT' : 'MID';
-            customStats = {
-              label: f.name.slice(0, 14),
-              p: prob, hx: bx, hy: by, zone: `${zoneY}-${zoneX}`, lat: '18.4ms',
-              ood: avgSat > 0.42
-            };
-            activeSample = 'custom';
-            syncVision();
-            URL.revokeObjectURL(img.src);
+          const reader = new FileReader();
+          reader.onerror = () => {
+            roL.textContent = 'Could not read selected image file';
+            roR.textContent = 'UPLOAD ERROR'; roR.className = 'wb-verdict is-warn';
           };
-          img.src = URL.createObjectURL(f);
+          reader.onload = () => {
+            const dataUrl = String(reader.result || '');
+            if (!dataUrl) return;
+            const img = new Image();
+            img.onerror = () => {
+              roL.textContent = `Unsupported image format: ${f.name.slice(0, 18)}`;
+              roR.textContent = 'DECODE ERROR'; roR.className = 'wb-verdict is-warn';
+            };
+            img.onload = () => {
+              customImg = img;
+              const tmp = document.createElement('canvas'); tmp.width = 96; tmp.height = 64;
+              const tctx = tmp.getContext('2d');
+              tctx.drawImage(img, 0, 0, 96, 64);
+              const data = tctx.getImageData(0, 0, 96, 64).data;
+              let bestE = -1, bx = 0.5, by = 0.5, satSum = 0;
+              for (let gy = 0; gy < 4; gy++) {
+                for (let gx = 0; gx < 6; gx++) {
+                  let e = 0, cnt = 0;
+                  const y0 = Math.max(2, gy * 16), y1 = Math.min(62, (gy + 1) * 16);
+                  const x0 = Math.max(2, gx * 16), x1 = Math.min(94, (gx + 1) * 16);
+                  for (let y = y0; y < y1; y++) {
+                    for (let x = x0; x < x1; x++) {
+                      const idx = (y * 96 + x) * 4, r1 = data[idx], g1 = data[idx + 1], b1 = data[idx + 2];
+                      const luma = 0.299 * r1 + 0.587 * g1 + 0.114 * b1;
+                      const idxR = idx + 4, lumaR = 0.299 * data[idxR] + 0.587 * data[idxR + 1] + 0.114 * data[idxR + 2];
+                      const idxD = ((y + 1) * 96 + x) * 4, lumaD = 0.299 * data[idxD] + 0.587 * data[idxD + 1] + 0.114 * data[idxD + 2];
+                      e += Math.abs(luma - lumaR) + Math.abs(luma - lumaD);
+                      const mx = Math.max(r1, g1, b1), mn = Math.min(r1, g1, b1);
+                      satSum += mx ? (mx - mn) / mx : 0;
+                      cnt++;
+                    }
+                  }
+                  const meanE = e / Math.max(1, cnt);
+                  if (meanE > bestE) { bestE = meanE; bx = (gx + 0.5) / 6; by = (gy + 0.5) / 4; }
+                }
+              }
+              const avgSat = satSum / (96 * 64);
+              const prob = Math.max(0.08, Math.min(0.98, bestE / 24));
+              const zoneY = by < 0.36 ? 'UPPER' : by > 0.64 ? 'LOWER' : 'CENTER';
+              const zoneX = bx < 0.36 ? 'LEFT' : bx > 0.64 ? 'RIGHT' : 'MID';
+              customStats = {
+                label: f.name.slice(0, 14),
+                p: prob, hx: bx, hy: by, zone: `${zoneY}-${zoneX}`, lat: '18.4ms',
+                ood: avgSat > 0.62
+              };
+              activeSample = 'custom';
+              vTabs.querySelectorAll('.wb-mini-tab').forEach(b => b.classList.remove('is-on'));
+              syncVision();
+            };
+            img.src = dataUrl;
+          };
+          reader.readAsDataURL(f);
         });
 
         syncVision();
