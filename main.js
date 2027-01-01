@@ -175,7 +175,7 @@
     aiml: {
       idx: 'TRACK 01 · 1-PAGE PDF',
       title: 'AI / ML & GenAI Engineer',
-      desc: 'Multi-Domain Defect Vision (ResNet18, Grad-CAM, 0.9893 PR-AUC, ONNX 25.27ms), HealthGuard Claim Triage (LangGraph HITL + ChromaDB RRF), Fraud Detection FastAPI MLOps (0.9581 PR-AUC, Docker CI), Multi-PDF RAG, and Crop ML.',
+      desc: 'Fraud Detection FastAPI MLOps (0.9581 PR-AUC, Docker CI), Manufacturing Defect Vision (ResNet18, Grad-CAM, 0.9912 PR-AUC, ONNX 22.66ms), HealthGuard Claim Triage (LangGraph HITL + BM25/Chroma), Campus RAG (9 pytest), and Prodigy 500K EDA.',
       tags: ['PyTorch & ONNX', 'LangGraph HITL', 'FastAPI MLOps', 'ChromaDB & RAG', 'Docker · CI'],
       url: 'assets/resumes/Dev_Patel_AI_ML_Resume.pdf',
       file: 'Dev_Patel_AI_ML_Resume.pdf'
@@ -348,8 +348,8 @@
 
   /* ---------- Role Preset Detection (?role=aiml | ds | analyst) ---------- */
   const ROLE_PRESETS = {
-    aiml: { key: 'role:aiml', calIdx: 1, badge: 'Matched Track · GenAI & AI/ML Engineer', label: 'AI / ML PDF + 2 More', door: 3, pdf: 'assets/resumes/Dev_Patel_AI_ML_Resume.pdf' },
-    ml: { key: 'role:aiml', calIdx: 1, badge: 'Matched Track · AI / ML Engineer', label: 'AI / ML PDF + 2 More', door: 2, pdf: 'assets/resumes/Dev_Patel_AI_ML_Resume.pdf' },
+    aiml: { key: 'role:aiml', calIdx: 0, badge: 'Matched Track · AI / ML Engineer', label: 'AI / ML PDF + 2 More', door: 2, pdf: 'assets/resumes/Dev_Patel_AI_ML_Resume.pdf' },
+    ml: { key: 'role:aiml', calIdx: 0, badge: 'Matched Track · AI / ML Engineer', label: 'AI / ML PDF + 2 More', door: 2, pdf: 'assets/resumes/Dev_Patel_AI_ML_Resume.pdf' },
     genai: { key: 'role:aiml', calIdx: 1, badge: 'Matched Track · GenAI & RAG Engineer', label: 'AI / ML PDF + 2 More', door: 3, pdf: 'assets/resumes/Dev_Patel_AI_ML_Resume.pdf' },
     ds: { key: 'role:ds', calIdx: 2, badge: 'Matched Track · Data Scientist', label: 'Data Sci PDF + 2 More', door: 2, pdf: 'assets/resumes/Dev_Patel_Data_Scientist_Resume.pdf' },
     analyst: { key: 'role:analyst', calIdx: 3, badge: 'Matched Track · Data Analyst & BI', label: 'Analyst PDF + 2 More', door: 0, pdf: 'assets/resumes/Dev_Patel_Data_Analyst_Resume.pdf' },
@@ -948,7 +948,7 @@
 
   /* ---------- Flip Calendar (?role= preset starts on matching track, rotates smoothly) ---------- */
   (function flipCalendar() {
-    const SKILLS = ['AI / ML & Data Engineer', 'GenAI & AI / ML Engineer', 'Data Scientist', 'Data Analyst & BI'];
+    const SKILLS = ['AI / ML Engineer', 'GenAI & RAG Engineer', 'Data Scientist', 'Data Analyst & BI'];
     const HOLD = 1850, FLIP = 1150;
     const cal = $('#cal'), calPrefix = $('#calPrefix');
     if (!cal) return;
@@ -1118,6 +1118,62 @@
 
     const STAGES = [
       {
+        kind: 'gaussian', door: 2,
+        title: 'Fraud Detection MLOps API',
+        sub: 'HistGB (0.9581 PR-AUC) · 60/20/20 Split · Docker',
+        repo: 'https://github.com/Devpatel7777/fraud-detection-mlops',
+        ladder: ['6 Plain Transaction Features', 'Leak-Free 60/20/20 Split', 'HistGB (0.9581 PR-AUC) · RF · LR', 'FastAPI · 5 pytest · Docker · CI'],
+        kpis: [['0.9581', 'TEST PR-AUC'], ['0.0%', 'FRAUD RISK'], ['7.5ms', 'FASTAPI API']],
+        plotTop: ['FRAUD RISK SCORING // HISTGRADIENTBOOSTING', '60/20/20 SPLIT · 0.9930 ROC-AUC'],
+        tiles: [
+          { lbl: 'MODEL PR-AUC', type: 'eq', vals: [96, 95, 60, 99, 91, 90, 88, 74, 96, 95, 73, 90] },
+          { lbl: 'FEATURE DRIVERS', type: 'hb', vals: [86, 40, 10] },
+          { lbl: 'THRESHOLD F1', type: 'spark', pts: '2,24 24,19 46,12 68,6 90,8 114,5' }
+        ]
+      },
+      {
+        kind: 'vision', door: null, projId: 'defect-vision',
+        title: 'Multi-Domain Defect Vision',
+        sub: 'ResNet18 + Grad-CAM + ONNX · 224-Tile Leak-Free',
+        repo: 'https://github.com/Devpatel7777/manufacturing-defect-vision',
+        ladder: ['3,043 Parts · 224-Tile Burst Group', '320×320 Letterbox Aspect Preserve', 'ResNet18 + Grad-CAM (80.6% Hit)', 'ONNX 22.66ms + Tri-Gate OOD'],
+        kpis: [['0.9912', 'TEST PR-AUC'], ['100.0%', 'DEFECT PROB'], ['22.66ms', 'ONNX RUNTIME']],
+        plotTop: ['SURFACE INSPECTOR // RESNET18 + GRAD-CAM', '97.3% PRECISION · 94.1% RECALL'],
+        tiles: [
+          { lbl: 'DOMAIN PR-AUC', type: 'eq', vals: [99, 97, 94, 88, 92, 98, 86, 95, 99, 91, 89, 96] },
+          { lbl: 'ONNX SPEEDUP', type: 'hb', vals: [92, 68, 42] },
+          { lbl: 'RECALL @THR', type: 'spark', pts: '2,24 24,18 46,14 68,9 90,6 114,4' }
+        ]
+      },
+      {
+        kind: 'claim', door: null, projId: 'insurance-agent',
+        title: 'HealthGuard Claim Triage',
+        sub: 'LangGraph HITL · BM25 + Chroma · INR',
+        repo: 'https://github.com/Devpatel7777/insurance-claim-agent',
+        ladder: ['Parse Itemized Medical Bill', 'Hybrid BM25 + Chroma RRF', 'Deterministic IRDAI Math', 'Human HITL Signoff & Audit'],
+        kpis: [['12 / 12', 'EVAL SUITE'], ['₹1,06,650', 'NET PAYOUT'], ['17.6ms', 'SQL + RRF']],
+        plotTop: ['LANGGRAPH HITL', '6 / 6 SYNTHETIC INR'],
+        tiles: [
+          { lbl: 'BM25 + RRF HIT', type: 'eq', vals: [82, 90, 96, 100, 94, 88, 100, 92, 98, 90, 100, 96] },
+          { lbl: 'GUARDRAIL CHECKS', type: 'hb', vals: [100, 95, 88] },
+          { lbl: 'AUDIT SPEED', type: 'spark', pts: '2,22 24,19 46,15 68,11 90,7 114,4' }
+        ]
+      },
+      {
+        kind: 'rag', door: 3,
+        title: 'GenAI, RAG & Agents',
+        sub: 'LangGraph Memory · ChromaDB · Groq LPU',
+        repo: 'https://github.com/Devpatel7777/Campus_knowledge_Ai',
+        ladder: ['Chunk Multi-PDFs (800 / 150)', 'Embed via MiniLM / Gemini Vectors', 'Retrieve Top-k = 4 Passages', 'Strict Refusal + Citations'],
+        kpis: [['k = 4', 'CHUNK 800/150'], ['9 pytest', 'PASSING TESTS'], ['Live LLM', 'SERPER + VECTOR']],
+        plotTop: ['RETRIEVAL TRACE // VECTOR SIMILARITY', 'GROUNDED CITATIONS · NO HALLUCINATION'],
+        tiles: [
+          { lbl: 'COSINE TOP-K', type: 'eq', vals: [40, 52, 68, 91, 88, 79, 64, 86, 74, 58, 82, 66] },
+          { lbl: 'PRECISION', type: 'hb', vals: [91, 84, 72] },
+          { lbl: 'THROUGHPUT', type: 'spark', pts: '2,23 24,15 46,16 68,8 90,6 114,3' }
+        ]
+      },
+      {
         kind: 'bi', door: 0,
         title: 'Power BI & Executive BI',
         sub: 'Star Schema · Fixed YoY DAX Telemetry',
@@ -1144,62 +1200,6 @@
           { lbl: 'QUERY SHARE', type: 'hb', vals: [88, 66, 48] },
           { lbl: 'NULL DROP', type: 'spark', pts: '2,6 24,8 46,14 68,18 90,22 114,25' }
         ]
-      },
-      {
-        kind: 'gaussian', door: 2,
-        title: 'Fraud Detection MLOps API',
-        sub: 'HistGB (0.9581 PR-AUC) · 60/20/20 Split · Docker',
-        repo: 'https://github.com/Devpatel7777/fraud-detection-mlops',
-        ladder: ['6 Plain Transaction Features', 'Leak-Free 60/20/20 Split', 'HistGB (0.9581 PR-AUC) · RF · LR', 'FastAPI · 5 pytest · Docker · CI'],
-        kpis: [['0.9581', 'TEST PR-AUC'], ['0.0%', 'FRAUD RISK'], ['7.5ms', 'FASTAPI API']],
-        plotTop: ['FRAUD RISK SCORING // HISTGRADIENTBOOSTING', '60/20/20 SPLIT · 0.9930 ROC-AUC'],
-        tiles: [
-          { lbl: 'MODEL PR-AUC', type: 'eq', vals: [96, 95, 60, 99, 91, 90, 88, 74, 96, 95, 73, 90] },
-          { lbl: 'FEATURE DRIVERS', type: 'hb', vals: [86, 40, 10] },
-          { lbl: 'THRESHOLD F1', type: 'spark', pts: '2,24 24,19 46,12 68,6 90,8 114,5' }
-        ]
-      },
-      {
-        kind: 'vision', door: null, projId: 'defect-vision',
-        title: 'Multi-Domain Defect Vision',
-        sub: 'ResNet18 + Grad-CAM + ONNX · Tri-Gate OOD',
-        repo: 'https://github.com/Devpatel7777/manufacturing-defect-vision',
-        ladder: ['3,043 Multi-Domain Surface Parts', '320×320 Letterbox Aspect Preserve', 'ResNet18 + Grad-CAM (87.1% Hit)', 'ONNX 25.27ms + Tri-Gate OOD'],
-        kpis: [['0.9893', 'TEST PR-AUC'], ['100.0%', 'DEFECT PROB'], ['22.6ms', 'ONNX RUNTIME']],
-        plotTop: ['SURFACE INSPECTOR // RESNET18 + GRAD-CAM', 'MULTI-DOMAIN + TRI-GATE OOD'],
-        tiles: [
-          { lbl: 'DOMAIN PR-AUC', type: 'eq', vals: [99, 97, 94, 88, 92, 98, 86, 95, 99, 91, 89, 96] },
-          { lbl: 'ONNX SPEEDUP', type: 'hb', vals: [92, 68, 42] },
-          { lbl: 'RECALL @0.6', type: 'spark', pts: '2,24 24,18 46,14 68,9 90,6 114,4' }
-        ]
-      },
-      {
-        kind: 'claim', door: null, projId: 'insurance-agent',
-        title: 'HealthGuard Claim Triage',
-        sub: 'LangGraph HITL · BM25 + Chroma · INR',
-        repo: 'https://github.com/Devpatel7777/insurance-claim-agent',
-        ladder: ['Parse Itemized Medical Bill', 'Hybrid BM25 + Chroma RRF', 'Deterministic IRDAI Math', 'Human HITL Signoff & Audit'],
-        kpis: [['100%', 'CLAUSE HIT'], ['₹1,06,650', 'NET PAYOUT'], ['17.6ms', 'SQL + RRF']],
-        plotTop: ['LANGGRAPH HITL', '6 / 6 EXACT INR'],
-        tiles: [
-          { lbl: 'BM25 + RRF HIT', type: 'eq', vals: [82, 90, 96, 100, 94, 88, 100, 92, 98, 90, 100, 96] },
-          { lbl: 'GUARDRAIL CHECKS', type: 'hb', vals: [100, 95, 88] },
-          { lbl: 'AUDIT SPEED', type: 'spark', pts: '2,22 24,19 46,15 68,11 90,7 114,4' }
-        ]
-      },
-      {
-        kind: 'rag', door: 3,
-        title: 'GenAI, RAG & Agents',
-        sub: 'LangGraph Memory · Gemini · Groq LPU',
-        repo: 'https://github.com/Devpatel7777/Gen_AI',
-        ladder: ['Chunk Multi-PDFs (1000 / 200)', 'Embed via Gemini Vector Index', 'Retrieve Top-k = 4 Passages', 'Orchestrate Groq + Serper Tools'],
-        kpis: [['k = 4', 'CHUNK 1000/200'], ['Groq LPU', 'MULTI-PDF RAG'], ['Live LLM', 'SERPER + VECTOR']],
-        plotTop: ['RETRIEVAL TRACE // VECTOR SIMILARITY', 'GROUNDED CITATIONS · NO HALLUCINATION'],
-        tiles: [
-          { lbl: 'COSINE TOP-K', type: 'eq', vals: [40, 52, 68, 91, 88, 79, 64, 86, 74, 58, 82, 66] },
-          { lbl: 'PRECISION', type: 'hb', vals: [91, 84, 72] },
-          { lbl: 'THROUGHPUT', type: 'spark', pts: '2,23 24,15 46,16 68,8 90,6 114,3' }
-        ]
       }
     ];
 
@@ -1217,7 +1217,7 @@
     if (!deck || !stage) return;
 
     const urlRole = new URLSearchParams(location.search).get('role');
-    let activeIdx = urlRole === 'analyst' ? 0 : urlRole === 'aiml' ? 5 : 2;
+    let activeIdx = (urlRole === 'analyst' || urlRole === 'bi') ? 4 : (urlRole === 'genai' ? 2 : 0);
     let busy = false;
 
     const SAME_ORIGIN = location.origin === 'null' ? '*' : location.origin;
@@ -1449,13 +1449,13 @@
       }
 
       if (st.kind === 'vision') {
-        const SVER = '?v=6.0';
+        const SVER = '?v=6.1';
         const samples = {
-          cast: { label: 'Cast-Def', part: 'cast_def_0_100', orig: `assets/defect-samples/cast_orig.webp${SVER}`, cam: `assets/defect-samples/cast_cam.webp${SVER}`, p: 1.0, hx: 0.87, hy: 0.44, bbox: [0.738, 0.266, 0.997, 0.619], zone: 'MIDDLE-RIGHT', lat: '22.6ms', ood: false },
-          mag:  { label: 'Mag-Crack', part: 'exp4_num_28453', orig: `assets/defect-samples/mag_orig.webp${SVER}`, cam: `assets/defect-samples/mag_cam.webp${SVER}`, p: 0.8182, hx: 0.33, hy: 0.66, bbox: [0.166, 0.325, 0.497, 0.997], zone: 'LOWER-LEFT', lat: '22.3ms', ood: false },
-          kol:  { label: 'Kolektor', part: 'kos48_Part5', orig: `assets/defect-samples/kol_orig.webp${SVER}`, cam: `assets/defect-samples/kol_cam.webp${SVER}`, p: 1.0, hx: 0.64, hy: 0.65, bbox: [0.519, 0.531, 0.756, 0.759], zone: 'MIDDLE-CENTER', lat: '21.5ms', ood: false },
-          ok:   { label: 'Clean OK', part: 'cast_ok_0_1018', orig: `assets/defect-samples/ok_orig.webp${SVER}`, cam: `assets/defect-samples/ok_cam.webp${SVER}`, p: 0.0036, hx: 0.47, hy: 0.34, bbox: null, zone: 'CLEAR', lat: '21.6ms', ood: false },
-          ood:  { label: 'OOD Guard', part: 'non_metal_pcb', orig: `assets/defect-samples/ood_orig.webp${SVER}`, cam: null, p: 0.0, hx: 0.50, hy: 0.50, bbox: null, zone: 'QUARANTINED', lat: '6.2ms', ood: true, oodReason: 'Sim 0.757 < 0.864 · Sat 126.5 > 38' }
+          cast: { label: 'Cast-Def', part: 'cast_def_0_100', orig: `assets/defect-samples/cast_orig.webp${SVER}`, cam: `assets/defect-samples/cast_cam.webp${SVER}`, p: 1.0, hx: 0.841, hy: 0.447, bbox: [0.694, 0.325, 0.997, 0.866], zone: 'MIDDLE-RIGHT', lat: '22.7ms', ood: false },
+          mag:  { label: 'Mag-Crack', part: 'exp3_num_14897', orig: `assets/defect-samples/mag_orig.webp${SVER}`, cam: `assets/defect-samples/mag_cam.webp${SVER}`, p: 0.892, hx: 0.241, hy: 0.597, bbox: [0.122, 0.472, 0.375, 0.756], zone: 'MIDDLE-LEFT', lat: '22.7ms', ood: false },
+          kol:  { label: 'Kolektor', part: 'kos48_Part5', orig: `assets/defect-samples/kol_orig.webp${SVER}`, cam: `assets/defect-samples/kol_cam.webp${SVER}`, p: 1.0, hx: 0.597, hy: 0.631, bbox: [0.469, 0.572, 0.747, 0.769], zone: 'MIDDLE-CENTER', lat: '22.7ms', ood: false },
+          ok:   { label: 'Clean OK', part: 'cast_ok_0_1018', orig: `assets/defect-samples/ok_orig.webp${SVER}`, cam: `assets/defect-samples/ok_cam.webp${SVER}`, p: 0.0013, hx: 0.812, hy: 0.412, bbox: null, zone: 'CLEAR', lat: '22.7ms', ood: false },
+          ood:  { label: 'OOD Guard', part: 'non_metal_pcb', orig: `assets/defect-samples/ood_orig.webp${SVER}`, cam: null, p: 0.0, hx: 0.50, hy: 0.50, bbox: null, zone: 'QUARANTINED', lat: '6.2ms', ood: true, oodReason: 'Sim 0.774 < 0.878 · Sat 126.5 > 38' }
         };
         let activeSample = 'cast', thr = 0.60, showCam = true, customImg = null, customStats = null;
         const imgCache = new Map();
@@ -1589,13 +1589,13 @@
             roL.textContent = `[Tri-Gate OOD] ${isCustom ? info.label : info.part} blocked (${info.oodReason})`;
             roR.textContent = 'OOD QUARANTINE';
             roR.className = 'wb-verdict is-warn';
-            renderKpis(kpisEl, [['0.9893', 'TEST PR-AUC'], ['OOD FAIL', 'TRI-GATE GUARD'], [info.lat, 'GUARD LATENCY']]);
+            renderKpis(kpisEl, [['0.9912', 'TEST PR-AUC'], ['OOD FAIL', 'TRI-GATE GUARD'], [info.lat, 'GUARD LATENCY']]);
           } else {
             const nameTag = isCustom ? `[Local Scan] ${info.label}` : info.part;
             roL.textContent = `${nameTag} · p=${(info.p * 100).toFixed(1)}% vs Gate ${thr.toFixed(2)}`;
             roR.textContent = rejected ? `REJECT · ${info.zone}` : 'PASS · CLEAN';
             roR.className = 'wb-verdict ' + (rejected ? 'is-bad' : 'is-ok');
-            renderKpis(kpisEl, [['0.9893', 'TEST PR-AUC'], [`${(info.p * 100).toFixed(1)}%`, 'DEFECT PROB'], [info.lat, isCustom ? 'BROWSER SCAN' : 'ONNX RUNTIME']]);
+            renderKpis(kpisEl, [['0.9912', 'TEST PR-AUC'], [`${(info.p * 100).toFixed(1)}%`, 'DEFECT PROB'], [info.lat, isCustom ? 'BROWSER SCAN' : 'ONNX RUNTIME']]);
           }
         };
 
@@ -2745,19 +2745,19 @@
       {
         id: 'cv-defect', title: 'Multi-Domain Defect Vision (PyTorch · Grad-CAM · ONNX)', door: 2, resume: 'aiml',
         tags: ['vision', 'cv', 'pytorch', 'resnet', 'resnet18', 'gradcam', 'grad-cam', 'onnx', 'defect', 'manufacturing', 'ood', 'image', 'deep', 'cnn', 'aiml', 'ai'],
-        kpis: [['0.9893 PR-AUC', '661 Test Parts'], ['97.0% Recall', '87.1% Grad-CAM'], ['25.27ms ONNX', 'Tri-Gate OOD']],
+        kpis: [['0.9912 PR-AUC', '652 Test Parts'], ['94.1% Recall', '97.3% Precision'], ['22.66ms ONNX', 'Tri-Gate OOD']],
         skills: ['PyTorch ResNet18', 'Grad-CAM Heatmap', 'ONNX Runtime', 'Tri-Gate OOD'],
         followups: [['genai-claim', 'HealthGuard HITL Agent'], ['ml', 'Fraud Detection MLOps']],
-        text: 'Dev built **Multi-Domain Defect Vision** (`manufacturing-defect-vision`), a **PyTorch ResNet18 Dual Avg+Max Pooling** + **Grad-CAM** + **ONNX Runtime** industrial surface QA inspector trained across **3,043 parts** (Metal Casting, Magnetic-Tile, KolektorSDD) with `320×320` letterboxing and Tri-Gate OOD filtering (`0.9893` Test PR-AUC, `97.0%` recall, `25.27 ms` ONNX latency, `2.15×` speedup, `4` pytest passing).',
+        text: 'Dev built **Multi-Domain Defect Vision** (`manufacturing-defect-vision`), a **PyTorch ResNet18 Dual Avg+Max Pooling** + **Grad-CAM** + **ONNX Runtime** industrial surface QA inspector trained across **3,043 parts** (KolektorSDD, `224`-tile grouped Magnetic-Tile, and Metal Casting) with `320×320` letterboxing and Tri-Gate OOD filtering (`0.9912` Test PR-AUC, `97.3%` precision, `94.1%` recall across `652` test images, `22.66 ms` ONNX latency, `2.34×` speedup, `4` pytest passing).',
         bullets: ['**Aspect-Preserving Letterbox (`320×320`):** Prevents stretching circular cracks across heterogeneous factory cameras', '**Tri-Gate OOD Guardrail:** Rejects out-of-domain photos before scoring defect confidence']
       },
       {
         id: 'genai-rag', title: 'HealthGuard Claim Triage & Multi-PDF Vector RAG Agents', door: 3, resume: 'aiml',
         tags: ['genai', 'rag', 'llm', 'gemini', 'groq', 'langgraph', 'langchain', 'hitl', 'insurance', 'healthguard', 'claim', 'bm25', 'chromadb', 'chroma', 'agent', 'travel', 'serper', 'vector', 'embedding', 'chatbot', 'hallucination', 'prompt', 'thingqbator', 'aiml', 'ai', 'ml', 'fastapi', 'streamlit'],
-        kpis: [['100% / 100%', 'Hit & Refusal'], ['LangGraph HITL', 'BM25 + Chroma'], ['6 / 6 Exact INR', 'SQLite Audit']],
+        kpis: [['17.57ms', 'Hybrid BM25+RRF'], ['LangGraph HITL', 'BM25 + Chroma'], ['6 / 6 Exact INR', 'SQLite Audit']],
         skills: ['LangGraph HITL', 'ChromaDB + BM25', 'Gemini Embeddings', 'Groq + Serper'],
         followups: [['cv-defect', 'Defect Vision CV (ONNX)'], ['hiring', 'Availability & notice period']],
-        text: 'Dev ships **production Agentic RAG workflows**: **HealthGuard Claim Triage (`insurance-claim-agent`)** pairs Hybrid BM25 + ChromaDB RRF policy retrieval (`100%` hit & adversarial refusal in `17.57 ms`) with deterministic IRDAI/room-cap INR payout math (`6/6` exact) and human HITL signoff — alongside his **AI Learning Coach** (LangGraph MemorySaver + Gemini vectors) and **AI Travel Planner** (`ChatGroq` + Serper).',
+        text: 'Dev ships **Agentic RAG workflows**: **HealthGuard Claim Triage (`insurance-claim-agent`)** pairs BM25 + ChromaDB RRF retrieval (`17.57 ms` median across a 12-query synthetic eval suite) with deterministic IRDAI/room-cap INR payout rules (`6/6` synthetic test claims) and human HITL signoff — alongside his **Campus Multi-PDF RAG** (`Campus_knowledge_Ai`, `9/9` pytest passing) and **AI Travel Planner** (`ChatGroq` + Serper).',
         bullets: ['**Deterministic Safety:** Keeps financial/co-pay math strictly out of LLM generation and pauses at human HITL signoff + SQLite audit log', '**Multi-PDF RAG (`1000/200`):** Recursive splitting, top-4 Gemini vector retrieval & Groq inference']
       },
       {
@@ -2799,10 +2799,10 @@
       {
         id: 'profile-hiring', title: 'Education, Notice Period & Direct Reach', door: 3, resume: 'aiml',
         tags: ['hire', 'hiring', 'available', 'availability', 'join', 'immediate', 'notice', 'relocate', 'location', 'ahmedabad', 'vadodara', 'remote', 'degree', 'btech', 'parul', 'diploma', 'contact', 'email', 'phone', 'github', 'repos', '35', 'ctc', 'who', 'dev', 'patel'],
-        kpis: [['Immediate', 'Notice Period'], ['B.Tech ’25', 'Parul Univ. CSE'], ['35 Repos', 'Public GitHub']],
+        kpis: [['Immediate', 'Notice Period'], ['B.Tech ’25', 'Parul Univ. CSE'], ['13 Public', 'GitHub Repos']],
         skills: ['Immediate Joiner', 'Ahmedabad / Remote', 'Relocation Ready'],
         followups: [['whyhire', 'Why hire Dev over other grads?'], ['rag', 'Inspect GenAI & RAG stack']],
-        text: 'Dev Patel holds a **B.Tech in CSE (2022–2025, Parul University)** after a Diploma in CE (Growmore, 2019–2022). He is an **immediate joiner (0-day notice)** based in Ahmedabad/Gandhinagar, open to relocate across India or work remotely, with **35 public GitHub repositories**.',
+        text: 'Dev Patel holds a **B.Tech in CSE (2022–2025, Parul University)** after a Diploma in CE (Growmore, 2019–2022). He is an **immediate joiner (0-day notice)** based in Ahmedabad/Gandhinagar, open to relocate across India or work remotely, with **13 public GitHub repositories**.',
         bullets: ['**Direct Channel:** `+91 93289 77322` · `devpatel846211@gmail.com`', '**Credentials:** Prodigy InfoTech Intern (Outstanding Remarks) · TATA · Deloitte · Nasscom thingQbator']
       }
     ];
@@ -2813,9 +2813,9 @@
         userLabel: 'Evaluate Dev for GenAI & AI/ML Engineer',
         intent: 'role_fit: genai_aiml',
         score: 98,
-        text: '🚀 **Strong Fit for GenAI & AI/ML Roles** — Ships **Multi-Domain Defect Vision** (`ResNet18`, `Grad-CAM`, `0.9893 PR-AUC`, `ONNX 25.27ms`), **HealthGuard Claim Triage** (`LangGraph HITL`, `BM25 + Chroma RRF` `100%` recall, deterministic INR audit), and **Fraud Detection FastAPI MLOps** (`0.9581 PR-AUC`, pytest CI, Docker).',
-        bullets: ['**Deep Learning & CV:** `3,043` factory parts across 3 domains, `97.0%` defect recall, Tri-Gate OOD guardrail, `4` pytest passing', '**Agentic RAG & MLOps:** `6/6` exact INR claim payouts (`7` pytest) + Multi-PDF Gemini RAG + Fraud FastAPI (`5` pytest, CI)'],
-        kpis: [['0.9893 PR-AUC', 'Defect Vision CV'], ['100% RRF Hit', 'LangGraph HITL'], ['0.9581 PR-AUC', 'Fraud MLOps API']],
+        text: '🚀 **Strong Fit for AI / ML & GenAI Roles** — Ships **Fraud Detection FastAPI MLOps** (`0.9581` Test PR-AUC, pytest CI, Docker), **Multi-Domain Defect Vision** (`ResNet18`, `Grad-CAM`, `ONNX Runtime`), and **HealthGuard Claim Triage** (`LangGraph HITL`, `BM25 + Chroma RRF` `17.57 ms`, deterministic INR math).',
+        bullets: ['**DL & MLOps:** Leak-free `60/20/20` Fraud API (`5` pytest, CI, Docker) + Multi-Domain `320×320` Defect Vision (`4` pytest, Tri-Gate OOD)', '**Agentic RAG:** HealthGuard Claim Triage (`6/6` synthetic INR claims, `7` pytest) + Campus Multi-PDF RAG (`9` pytest)'],
+        kpis: [['0.9581 PR-AUC', 'Fraud MLOps API'], ['17.57 ms RRF', 'LangGraph HITL'], ['25+ pytest', 'Green CI Tests']],
         skills: ['PyTorch & ONNX', 'LangGraph HITL', 'ChromaDB & BM25', 'FastAPI & Docker', 'HistGradientBoosting'],
         followups: [['rag', 'Agentic RAG & HITL flow'], ['ml', 'Fraud API & Crop ML'], ['hiring', 'Availability & notice']],
         resumes: ['aiml'],
@@ -2854,7 +2854,7 @@
         score: 98,
         text: '👋 **Dev Patel — Technical Overview:** B.Tech CSE (`Parul ’25`) & Prodigy InfoTech Data Science Intern (*Outstanding Remarks*, 500K Accidents + 4 datasets). Builds **Multi-Domain Defect Vision** (`0.9893 PR-AUC`, PyTorch/Grad-CAM/ONNX), **HealthGuard Claim Triage** (`LangGraph HITL + ChromaDB RRF`), **Fraud MLOps FastAPI** (`0.9581 PR-AUC`), and **Power BI + 3NF MySQL analytics**.',
         bullets: ['**DL & Computer Vision:** ResNet18 + Grad-CAM + ONNX Runtime (`25.27 ms`, `97.0%` recall across 3,043 parts) & Tri-Gate OOD', '**Agentic RAG & MLOps:** LangGraph HITL claim triage (`6/6` exact INR) + Fraud FastAPI (`5` pytest, CI, Docker) + Multi-PDF RAG', '**BI & SQL:** Power BI Star Schema (4 views) + normalized MySQL `ecommerce_management` analytics'],
-        kpis: [['Immediate', 'Notice Period'], ['0.9893 / 0.958', 'CV & Fraud PR-AUC'], ['35+ Repos', 'Public GitHub']],
+        kpis: [['Immediate', 'Notice Period'], ['0.9581 PR-AUC', 'Fraud MLOps API'], ['13 Public', 'GitHub Repos']],
         skills: ['PyTorch & ONNX', 'LangGraph HITL', 'FastAPI & Docker', 'Power BI / DAX', 'MySQL'],
         followups: [['whyhire', 'Why hire Dev?'], ['rag', 'Inspect Agentic RAG & HITL'], ['hiring', 'Notice period & contact']],
         resumes: ['aiml', 'ds', 'analyst'],
@@ -2865,9 +2865,9 @@
         userLabel: 'Why should we hire Dev Patel?',
         intent: 'candidate_value_proposition',
         score: 99,
-        text: '🔥 **3 concrete proofs Dev Patel contributes fast from Day 1:**\n1. **Deep Learning & MLOps in Production:** Built **Multi-Domain Defect Vision** (`0.9893` Test PR-AUC, `25.27ms` ONNX) and **Fraud Detection FastAPI** (`0.9581` Test PR-AUC, Docker + pytest CI).\n2. **Guardrailed Agentic RAG:** Ships **HealthGuard Claim Triage** (`LangGraph HITL` + `BM25/Chroma RRF` `100%` refusal accuracy + `6/6` exact INR math).\n3. **Data Analytics at Scale:** Audited **500K US Accidents + 4 Kaggle datasets** (*Outstanding Remarks*), Power BI Star Schemas, and 3NF MySQL.',
-        bullets: ['**Zero Notice:** Available immediately in Ahmedabad / remote / relocation across India', '**Full-Stack Proof:** Interactive live sandboxes in Systems Workbench + green pytest CI across flagship repos'],
-        kpis: [['Immediate', '0-Day Notice'], ['16+ pytest', 'Green CI Tests'], ['500k+ Rows', 'Prodigy + ML']],
+        text: '🔥 **3 concrete proofs Dev Patel contributes fast from Day 1:**\n1. **MLOps & Deep Learning:** Built **Fraud Detection FastAPI** (`0.9581` Test PR-AUC, Docker + pytest CI) and **Multi-Domain Defect Vision** (PyTorch `ResNet18`, `Grad-CAM`, `ONNX Runtime`).\n2. **Guardrailed Agentic RAG:** Ships **HealthGuard Claim Triage** (`LangGraph HITL` + `BM25/Chroma RRF` `17.57 ms` + `6/6` deterministic synthetic INR cases) and **Campus Knowledge RAG** (`9` pytest).\n3. **Data Analytics at Scale:** Audited **500K US Accidents + 4 Kaggle datasets** (*Outstanding Remarks*), Power BI Star Schemas, and 3NF MySQL.',
+        bullets: ['**Zero Notice:** Available immediately in Ahmedabad / remote / relocation across India', '**Full-Stack Proof:** Interactive live sandboxes in Systems Workbench + passing pytest suites across repos'],
+        kpis: [['Immediate', '0-Day Notice'], ['25+ pytest', 'Passing Tests'], ['500k+ Rows', 'Prodigy + ML']],
         skills: ['PyTorch & ONNX', 'LangGraph HITL', 'FastAPI + Docker', 'Clean SQL & DAX'],
         followups: [['rag', 'Inspect Agentic RAG stack'], ['ml', 'Fraud API & Crop ML'], ['hiring', 'Notice & Contact Dev']],
         resumes: ['aiml', 'ds', 'analyst'],
@@ -2974,7 +2974,7 @@
         intent: 'role_stack_matcher',
         score: 98,
         text: 'Paste any job description in the box below to match Dev’s skills against your requirements, or open his 3 role-specific 1-page resumes (AI/ML, Data Scientist, Data Analyst).',
-        kpis: [['3 Tracks', '1-Page Resumes'], ['35 Repos', 'Public GitHub'], ['Immediate', 'Notice Period']],
+        kpis: [['3 Tracks', '1-Page Resumes'], ['13 Public', 'GitHub Repos'], ['Immediate', 'Notice Period']],
         skills: ['Python / Pandas', 'LangGraph RAG', 'Scikit-learn ML', 'Power BI DAX', 'MySQL Queries', 'Streamlit'],
         bullets: [
           '**Clean Format:** Single-column structured 1-page resumes tailored for AI/ML, Data Scientist, and Data Analyst tracks.',
@@ -3359,7 +3359,7 @@
         return;
       }
       window.speechSynthesis.cancel();
-      const pitchText = "Dev Patel is an AI, ML, and Data Engineer based in Ahmedabad, graduating with B.Tech CSE from Parul University. His flagship systems include Multi-Domain Defect Vision using PyTorch ResNet18, Grad-CAM, and ONNX Runtime achieving 0.9893 Test PR-AUC, the HealthGuard Claim Triage LangGraph human-in-the-loop agent with Hybrid BM25 and ChromaDB retrieval, and an end-to-end Credit Card Fraud Detection FastAPI MLOps service with 0.9581 Test PR-AUC, automated pytest CI, and Docker. He also brings a 500K-row Data Science internship at Prodigy InfoTech with Outstanding Remarks, Power BI star schemas, and 3NF MySQL analytics, available immediately with zero notice.";
+      const pitchText = "Dev Patel is an AI, ML, and Data Engineer based in Ahmedabad, graduating with B.Tech CSE from Parul University. His flagship systems include Fraud Detection FastAPI MLOps with 0.9581 Test PR-AUC and Docker CI, Multi-Domain Defect Vision using PyTorch ResNet18, Grad-CAM, and ONNX Runtime achieving 0.9912 Test PR-AUC at 97.3 percent precision and 94.1 percent recall, and HealthGuard Claim Triage using LangGraph human-in-the-loop and BM25 plus ChromaDB retrieval. He also brings a 500K-row Data Science internship at Prodigy InfoTech, Power BI star schemas, and 3NF MySQL analytics, available immediately with zero notice.";
       const utter = new SpeechSynthesisUtterance(pitchText);
       utter.rate = 1.04;
       utter.pitch = 1.0;
@@ -3425,8 +3425,8 @@
         'DEV PATEL — Data Analyst | Data Scientist | AI/ML Engineer',
         'Education: B.Tech CSE (Parul University, 2022–2025) | Diploma CE (Growmore, 2019–2022)',
         'Experience: Data Science Intern @ Prodigy InfoTech (May–Jun 2026 · 500K US Accidents sample + 4 Kaggle datasets · Outstanding Remarks)',
-        'Highlights: Defect Vision CV (ResNet18/ONNX 0.9893 PR-AUC), HealthGuard Claim Agent (LangGraph HITL + ChromaDB), Fraud FastAPI MLOps (0.9581 PR-AUC, Docker CI), Power BI & 3NF MySQL',
-        'Credentials: TATA GenAI & Data Vis | Deloitte Analytics | Nasscom thingQbator | TechWar 2026',
+        'Highlights: Fraud FastAPI MLOps (0.9581 PR-AUC, Docker CI), Defect Vision CV (ResNet18/ONNX 0.9912 PR-AUC, 97.3% Prec), HealthGuard Claim Agent (LangGraph HITL + ChromaDB), Campus RAG (9 pytest), Power BI & 3NF MySQL',
+        'Credentials: Prodigy InfoTech Intern | Nasscom thingQbator | TATA GenAI | Deloitte | TechWar 2026 Python Analyzers',
         'Availability: Immediate Joiner (Ahmedabad / Relocation Ready / Remote)',
         'Contact: devpatel846211@gmail.com | +91 93289 77322 | github.com/Devpatel7777',
         `Portfolio & PDFs: ${location.origin && location.origin !== 'null' ? location.origin : ''}/?role=aiml`
@@ -3557,68 +3557,55 @@
 
     const PROJECTS = [
       {
-        id: 'defect-vision', cat: 'mlops', label: 'DEEP LEARNING · GRAD-CAM · ONNX', workStage: 3,
-        title: 'Multi-Domain Defect Vision',
-        summary: 'ResNet18 + Grad-CAM + ONNX Runtime QA inspector across 3,043 industrial surfaces (Metal Casting, Magnetic-Tile, KolektorSDD) with Tri-Gate OOD guardrail.',
-        metrics: [['0.9893', 'Test PR-AUC (661 parts)'], ['97.0%', 'Recall · 25.27ms ONNX']],
-        tags: ['PyTorch ResNet18', 'Grad-CAM', 'ONNX Runtime', '320×320 Letterbox', 'FastAPI'],
-        repo: 'https://github.com/Devpatel7777/manufacturing-defect-vision',
+        id: 'fraud-mlops', cat: 'mlops', label: 'MLOPS · FASTAPI · DOCKER', door: 2,
+        title: 'Credit Card Fraud Detection API',
+        summary: 'Real-time payment risk tiering (APPROVE / REVIEW / BLOCK) from 6 plain inputs with leak-free 60/20/20 split, pytest CI, and Docker.',
+        metrics: [['0.9581', 'Test PR-AUC (3K rows)'], ['89.5%', 'Recall at 90.9% Precision']],
+        tags: ['HistGradientBoosting', 'FastAPI', '60/20/20 Split', 'pytest CI', 'Docker'],
+        repo: 'https://github.com/Devpatel7777/fraud-detection-mlops',
         flow: [
-          'Problem: Single-machine CV models overfit flat backgrounds; squishing aspect ratios distorts circular cracks.',
-          'Approach: Trained Dual Avg+Max ResNet18 on 3,043 multi-domain parts with 320×320 letterbox & OOD similarity guard.',
-          'Result: 0.9893 PR-AUC, 97.0% Recall (87.1% Grad-CAM mask hit), 25.27 ms ONNX (2.15x speedup), green pytest.'
+          'Problem: Opaque PCA features hinder readable bank alerts; thresholded scores miss rare frauds.',
+          'Approach: Trained HistGB on 15,000 Sparkov sample rows (6.67% sample rate vs ~0.57% full) using 6 plain inputs & validation-tuned cutoff.',
+          'Result: 0.9581 Test PR-AUC, 0.9930 ROC-AUC, ~7.5 ms serving, 5 pytest checks passing, green CI & Dockerfile.'
         ]
       },
       {
-        id: 'insurance-agent', cat: 'genai', label: 'AGENTIC RAG · LANGGRAPH HITL', workStage: 4,
+        id: 'defect-vision', cat: 'mlops', label: 'DEEP LEARNING · GRAD-CAM · ONNX', workStage: 1,
+        title: 'Multi-Domain Defect Vision',
+        summary: 'ResNet18 + Grad-CAM + ONNX Runtime QA inspector across 3,043 parts using leak-free 224-tile burst & commutator group splits with Tri-Gate OOD guardrail.',
+        metrics: [['0.9912', 'Test PR-AUC (652 parts)'], ['94.1% / 97.3%', 'Recall / Prec · 22.66ms']],
+        tags: ['PyTorch ResNet18', 'Grad-CAM', 'ONNX Runtime', 'Tri-Gate OOD', 'FastAPI'],
+        repo: 'https://github.com/Devpatel7777/manufacturing-defect-vision',
+        flow: [
+          'Problem: Single-machine CV models overfit backgrounds; exposure-level splits leak identical Magnetic-Tiles across Train/Test.',
+          'Approach: Grouped Magnetic-Tile into 224 physical tiles via Union-Find and trained Dual Avg+Max ResNet18 on 320×320 letterboxed images.',
+          'Result: 0.9912 PR-AUC, 97.3% precision, 94.1% recall (87.0% MagTile prec), 22.66 ms ONNX (2.34x speedup), 4 pytest passing.'
+        ]
+      },
+      {
+        id: 'insurance-agent', cat: 'genai', label: 'AGENTIC RAG · LANGGRAPH HITL', workStage: 2,
         title: 'HealthGuard Claim Triage Agent',
-        summary: 'LangGraph Human-in-the-Loop adjudicator pairing Hybrid BM25 + ChromaDB RRF policy retrieval with deterministic INR payout math and SQLite audit log.',
-        metrics: [['100% / 100%', 'Hit & Refusal (17.57ms)'], ['6 / 6 Exact', 'INR Payout Audit']],
+        summary: 'LangGraph Human-in-the-Loop workflow combining BM25 + ChromaDB retrieval with deterministic INR payout math and source page citations on synthetic policies.',
+        metrics: [['17.57ms', 'Hybrid BM25+RRF (12 QA)'], ['6 / 6 Exact', 'Synthetic INR Audit']],
         tags: ['LangGraph HITL', 'ChromaDB + BM25', 'Groq LLM', 'SQLite Audit', 'FastAPI'],
         repo: 'https://github.com/Devpatel7777/insurance-claim-agent',
         flow: [
           'Problem: LLMs cannot safely perform financial claim math, cite clauses reliably, or auto-approve medical payouts.',
-          'Approach: Combined Hybrid RRF retrieval + deterministic IRDAI/room-cap rules pausing before human signoff.',
-          'Result: 100% retrieval & adversarial refusal, 6/6 exact INR outcomes, Light Swiss UI, 7 pytest passing.'
-        ]
-      },
-      {
-        id: 'fraud-mlops', cat: 'mlops', label: 'MLOPS · FASTAPI · DOCKER', door: 2,
-        title: 'Credit Card Fraud Detection API',
-        summary: 'Real-time Stripe-style payment risk tiering (APPROVE / REVIEW / BLOCK) from 6 plain inputs with leak-free 60/20/20 validation and Docker CI.',
-        metrics: [['0.9581', 'Test PR-AUC'], ['89.5%', 'Fraud Recall (179/200)']],
-        tags: ['HistGradientBoosting', 'FastAPI', '60/20/20 Split', 'pytest CI', 'Docker'],
-        repo: 'https://github.com/Devpatel7777/fraud-detection-mlops',
-        flow: [
-          'Problem: Opaque PCA features cannot power readable alerts; naively thresholded scores miss rare frauds.',
-          'Approach: Engineered 6 plain features across 15K Sparkov rows with stratified 60/20/20 split and Validation-selected HistGB.',
-          'Result: 0.9581 Test PR-AUC, 0.9930 ROC-AUC, ~7.5 ms FastAPI inference, 5 pytest checks, green CI & Dockerfile.'
-        ]
-      },
-      {
-        id: 'powerbi-exec', cat: 'data', label: 'BI · POWER BI · DAX', door: 0,
-        title: 'Power BI Star Schema Dashboard',
-        summary: 'Four real .pbix report views (Main, Region, Sales, Customer) solving broken YoY DAX calculations with clean Star Schema.',
-        metrics: [['4 Report Views', 'Real .pbix Shots'], ['SAMEPERIOD', 'YoY DAX Fix']],
-        tags: ['Power BI', 'Star Schema', 'DAX', 'Power Query'],
-        repo: 'https://github.com/Devpatel7777/power-bi-final',
-        flow: [
-          'Problem: Disconnected date/fact tables caused broken Year-over-Year revenue comparisons across regions.',
-          'Approach: Modeled clean Star Schema linking FactSales with Customer, Product, Region, and Calendar dims.',
-          'Result: Fixed [Net Revenue] + SAMEPERIODLASTYEAR measures across 4 interactive executive report pages.'
+          'Approach: Combined BM25 + ChromaDB RRF retrieval with rule-based IRDAI/room-cap math pausing before human signoff.',
+          'Result: Grounded page citations & refusal on 12 eval queries + 6/6 exact synthetic INR payouts (7 pytest CI passing).'
         ]
       },
       {
         id: 'campus-rag', cat: 'genai', label: 'GENAI · CHROMADB · RAG', door: 3,
         title: 'Campus Knowledge Multi-PDF RAG',
-        summary: 'Multi-PDF question answering over university docs using dense vector retrieval, page citations, and strict out-of-scope refusal.',
-        metrics: [['800 / 150', 'Chunk / Overlap'], ['Page Cite', 'Refusal Guardrail']],
+        summary: 'Multi-PDF question answering over university docs using dense MiniLM retrieval, page citations, and strict out-of-scope refusal.',
+        metrics: [['800 / 150', 'Chunk / Overlap'], ['9 / 9 pytest', 'Refusal + Citations']],
         tags: ['LangChain', 'ChromaDB', 'all-MiniLM-L6-v2', 'Groq LLM', 'Streamlit'],
         repo: 'https://github.com/Devpatel7777/Campus_knowledge_Ai',
         flow: [
           'Problem: Students struggle to locate policies across dense multi-page academic PDFs without hallucinated answers.',
           'Approach: Indexed 800-char PDF chunks in ChromaDB via MiniLM embeddings and enforced source-grounded prompting.',
-          'Result: Fast sub-second Groq answers citing exact source pages and cleanly refusing unsupported queries.'
+          'Result: Sub-second Groq answers citing exact source pages with 9 pytest checks and 10-query benchmark suite.'
         ]
       },
       {
@@ -3645,6 +3632,19 @@
           'Problem: Static LLM itineraries quote stale prices, closed venues, and outdated transit routes.',
           'Approach: Equipped ChatGroq (Llama-3.1-8B) with GoogleSerperAPIWrapper live search verification.',
           'Result: Produces structured multi-day schedules backed by real-time venue and travel search.'
+        ]
+      },
+      {
+        id: 'powerbi-exec', cat: 'data', label: 'BI · POWER BI · DAX', door: 0,
+        title: 'Power BI Star Schema Dashboard',
+        summary: 'Four real .pbix report views (Main, Region, Sales, Customer) solving broken YoY DAX calculations with clean Star Schema.',
+        metrics: [['4 Report Views', 'Real .pbix Shots'], ['SAMEPERIOD', 'YoY DAX Fix']],
+        tags: ['Power BI', 'Star Schema', 'DAX', 'Power Query'],
+        repo: 'https://github.com/Devpatel7777/power-bi-final',
+        flow: [
+          'Problem: Disconnected date/fact tables caused broken Year-over-Year revenue comparisons across regions.',
+          'Approach: Modeled clean Star Schema linking FactSales with Customer, Product, Region, and Calendar dims.',
+          'Result: Fixed [Net Revenue] + SAMEPERIODLASTYEAR measures across 4 interactive executive report pages.'
         ]
       },
       {
@@ -3788,6 +3788,7 @@
     const cards = [...grid.querySelectorAll('.cert')];
 
     const applyFilter = cat => {
+      sec.dataset.filter = cat;
       btns.forEach(b => {
         const on = b.dataset.certFilter === cat;
         b.classList.toggle('on', on);
