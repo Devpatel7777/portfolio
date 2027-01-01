@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-mode="dark" lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../rooms/room.css?v=3.7" />
+  <link rel="stylesheet" href="../rooms/room.css?v=3.8" />
 </head>
 <body>
   <header class="rn">
@@ -39,7 +39,10 @@
       <a class="rn__pill" href="../machine-learning/" data-door="2">ML Models</a>
       <a class="rn__pill on" href="../genai-agents/" data-door="3">GenAI &amp; RAG</a>
     </nav>
-    <a class="rbtn" href="../assets/resumes/Dev_Patel_AI_ML_Resume.pdf" target="_blank" rel="noopener noreferrer">AI / ML PDF ↗</a>
+    <div class="rn__actions">
+      <button type="button" class="rn__theme" id="roomThemeBtn" aria-label="Switch Light / Dark mode">Light Mode</button>
+      <a class="rbtn" href="../assets/resumes/Dev_Patel_AI_ML_Resume.pdf" target="_blank" rel="noopener noreferrer">AI / ML PDF ↗</a>
+    </div>
   </header>
 
   <main class="wrap">
@@ -66,7 +69,7 @@
             <span class="tag">LangChain</span>
             <span class="tag">LangGraph Memory</span>
             <span class="tag">Gemini Embeddings</span>
-            <span class="tag">Groq · chunk=200</span>
+            <span class="tag">Groq · 1000/200 Split</span>
           </div>
           <div class="card__actions">
             <a class="rbtn" href="https://github.com/Devpatel7777/Gen_AI" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
@@ -141,7 +144,7 @@
               <div class="w-kpis">
                 <div class="w-kpi"><span>Inference</span><strong>Groq LPU</strong></div>
                 <div class="w-kpi"><span>Search Tool</span><strong>Serper API</strong></div>
-                <div class="w-kpi"><span>Also Built</span><strong>thingQbator</strong></div>
+                <div class="w-kpi"><span>Chatbot Cert</span><strong>Nasscom</strong></div>
               </div>
               <pre class="w-pre w-pre--wrap" id="tpOut">agent = create_agent(llm=ChatGroq("llama-3.1-8b"), tools=[google_search])
 -> serper_search("Udaipur · 3 Days")
@@ -153,7 +156,7 @@
     </section>
   </main>
 
-  <script src="../rooms/room.js?v=3.7"></script>
+  <script src="../rooms/room.js?v=3.8"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

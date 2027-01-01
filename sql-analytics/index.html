@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-mode="dark" lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../rooms/room.css?v=3.7" />
+  <link rel="stylesheet" href="../rooms/room.css?v=3.8" />
 </head>
 <body>
   <header class="rn">
@@ -39,7 +39,10 @@
       <a class="rn__pill" href="../machine-learning/" data-door="2">ML Models</a>
       <a class="rn__pill" href="../genai-agents/" data-door="3">GenAI &amp; RAG</a>
     </nav>
-    <a class="rbtn" href="https://github.com/Devpatel7777/ecommerce-sql-analysis" target="_blank" rel="noopener noreferrer">SQL Repo ↗</a>
+    <div class="rn__actions">
+      <button type="button" class="rn__theme" id="roomThemeBtn" aria-label="Switch Light / Dark mode">Light Mode</button>
+      <a class="rbtn" href="https://github.com/Devpatel7777/ecommerce-sql-analysis" target="_blank" rel="noopener noreferrer">SQL Repo ↗</a>
+    </div>
   </header>
 
   <main class="wrap">
@@ -139,9 +142,9 @@ GROUP BY customer_id;</pre>
                 <button type="button" class="w-tab" data-ds="sent">Sentiment</button>
               </div>
               <div class="w-kpis">
-                <div class="w-kpi"><span>Rows Audited</span><strong id="edaRows">350,000+</strong></div>
-                <div class="w-kpi"><span>Cleaned Target</span><strong id="edaFix">Missing Drops</strong></div>
-                <div class="w-kpi"><span>Repo Scope</span><strong>500K Sample+4</strong></div>
+                <div class="w-kpi"><span>Rows Audited</span><strong id="edaRows">500K Sample</strong></div>
+                <div class="w-kpi"><span>Cleaned Target</span><strong id="edaFix">Timestamp + Geo</strong></div>
+                <div class="w-kpi"><span>Repo Scope</span><strong>500K + 4 Sets</strong></div>
               </div>
               <pre class="w-pre w-pre--wrap" id="edaOut"># Task 05 · US Accidents EDA
 df.dropna(subset=['City', 'Weather_Condition'])
@@ -153,7 +156,7 @@ df.dropna(subset=['City', 'Weather_Condition'])
     </section>
   </main>
 
-  <script src="../rooms/room.js?v=3.7"></script>
+  <script src="../rooms/room.js?v=3.8"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

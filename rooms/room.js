@@ -5,18 +5,32 @@
   'use strict';
 
   const params = new URLSearchParams(location.search);
-  const embedded = params.get('embed') === '1' || window.parent !== window;
+  const inIframe = window.parent !== window;
+  const embedded = params.get('embed') === '1' || inIframe;
   const TARGET_ORIGIN = location.origin === 'null' ? '*' : location.origin;
 
+  const themeBtn = document.getElementById('roomThemeBtn');
   function applyTheme(mode) {
     if (mode === 'dark') document.documentElement.dataset.mode = 'dark';
     else delete document.documentElement.dataset.mode;
+    if (themeBtn) themeBtn.textContent = mode === 'dark' ? 'Light Mode' : 'Dark Mode';
   }
 
-  try {
-    const t = params.get('theme') || localStorage.getItem('dev-mode');
-    if (t !== 'light') applyTheme('dark');
-  } catch (e) {}
+  let initMode = 'dark';
+  if (params.get('theme') === 'light') initMode = 'light';
+  else if (!params.get('theme')) {
+    try { if (localStorage.getItem('dev-mode') === 'light') initMode = 'light'; } catch (e) {}
+  }
+  applyTheme(initMode);
+
+  themeBtn?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.mode === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('dev-mode', next); } catch (e) {}
+    if (inIframe) {
+      try { window.parent.postMessage({ wall: 'roomMode', mode: next }, TARGET_ORIGIN); } catch (e) {}
+    }
+  });
 
   window.addEventListener('message', e => {
     if (location.origin !== 'null' && e.origin !== location.origin) return;
@@ -25,14 +39,14 @@
     else if (e.data.theme) applyTheme(e.data.theme);
   });
 
-  if (embedded) {
+  if (inIframe) {
     requestAnimationFrame(() => {
       try { window.parent.postMessage({ roomReady: true }, TARGET_ORIGIN); } catch (e) {}
     });
   }
 
   document.getElementById('backDoors')?.addEventListener('click', e => {
-    if (embedded) {
+    if (inIframe) {
       e.preventDefault();
       window.parent.postMessage({ wall: 'close' }, TARGET_ORIGIN);
     }
@@ -40,7 +54,7 @@
 
   document.querySelectorAll('[data-door]').forEach(pill => {
     pill.addEventListener('click', e => {
-      if (embedded) {
+      if (inIframe) {
         e.preventDefault();
         window.parent.postMessage({ wall: 'go', switchDoor: Number(pill.dataset.door) }, TARGET_ORIGIN);
       }
@@ -122,7 +136,7 @@
         ['04 / Orchestration', 'LangGraph Memory (RAG) · Groq + Serper']
       ],
       metrics: [
-        ['chunk=200', 'Overlap in Rag_Chatbot'],
+        ['1000 / 200', 'Chunk / Overlap (Gen_AI)'],
         ['Serper API', 'Travel Agent Search'],
         ['Groq LLM', 'Fast Agent Reasoning'],
         ['AI Coach', 'LangGraph MemorySaver']
@@ -130,15 +144,19 @@
     }
   };
 
-  let archModal = null;
+  let archModal = null, archLastFocus = null;
   function closeArchModal() {
     if (!archModal || archModal.hidden) return;
     archModal.classList.remove('on');
-    setTimeout(() => { archModal.hidden = true; }, 180);
+    setTimeout(() => {
+      archModal.hidden = true;
+      archLastFocus?.focus?.({ preventScroll: true });
+    }, 180);
   }
   function openArchModal(key) {
     const spec = ARCH_SPECS[key];
     if (!spec) return;
+    archLastFocus = document.activeElement;
     if (!archModal) {
       archModal = document.createElement('div');
       archModal.className = 'arch-modal';
@@ -194,9 +212,19 @@
   });
 
   window.addEventListener('keydown', e => {
+    if (e.key === 'Tab' && archModal && !archModal.hidden) {
+      const f = [...archModal.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')];
+      if (f.length) {
+        const first = f[0], last = f[f.length - 1];
+        if (!archModal.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+        else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+      return;
+    }
     if (e.key !== 'Escape') return;
     if (archModal && !archModal.hidden) { closeArchModal(); return; }
-    if (embedded) window.parent.postMessage({ wall: 'go' }, TARGET_ORIGIN);
+    if (inIframe) window.parent.postMessage({ wall: 'close' }, TARGET_ORIGIN);
   });
 
   /* ---------- Room 1: Interactive Cross-Filtered Power BI Workspace ---------- */
@@ -596,11 +624,11 @@
   const edaTabs = document.getElementById('edaTabs');
   if (edaTabs) {
     const sets = {
-      accidents: { rows: '350,000+', fix: 'Timestamp + Geo', note: '# Task 05 · US Accidents EDA\ndf.dropna(subset=[\'City\', \'Weather_Condition\'])\n-> Standardized timestamps, severity & hotspot geo-bins' },
-      bank:      { rows: '45,211',    fix: 'Decision Tree',   note: '# Task 03 · Bank Marketing Classification\nDecisionTreeClassifier(max_depth=5)\n-> Audited unknown-category bias & term-deposit subscription segments' },
-      pop:       { rows: '234 Rows',  fix: 'IQR & Reshape',   note: '# Task 01 · World Population EDA (234 × 17)\ndf = pd.read_csv("world_population.csv")\n-> Cleaned nulls, continent growth & ranking distributions' },
-      titanic:   { rows: '891 Audited',fix: 'Age Imputation', note: '# Task 02 · Titanic Survival EDA\ndf[\'Age\'] = df.groupby(\'Pclass\')[\'Age\'].transform(median)\n-> Quantified survival lift across class, fare & embarkation port' },
-      sent:      { rows: '74,682',    fix: 'Regex + Token',   note: '# Task 04 · Twitter Entity Sentiment EDA\ndf[\'clean_text\'] = df[\'text\'].str.replace(r\'http\\S+\', \'\')\n-> Normalized noisy tweets and mapped positive/neutral/negative shares' }
+      accidents: { rows: '500K Sample', fix: 'Timestamp + Geo', note: '# Task 05 · US Accidents EDA\ndf.dropna(subset=[\'City\', \'Weather_Condition\'])\n-> Standardized timestamps, severity & hotspot geo-bins' },
+      bank:      { rows: '45,211',      fix: 'Decision Tree',   note: '# Task 03 · Bank Marketing Classification\nDecisionTreeClassifier(max_depth=5)\n-> Audited unknown-category bias & term-deposit subscription segments' },
+      pop:       { rows: '234 Rows',    fix: 'IQR & Reshape',   note: '# Task 01 · World Population EDA (234 × 17)\ndf = pd.read_csv("world_population.csv")\n-> Cleaned nulls, continent growth & ranking distributions' },
+      titanic:   { rows: '891 Audited', fix: 'Age Imputation',  note: '# Task 02 · Titanic Survival EDA\ndf[\'Age\'] = df.groupby(\'Pclass\')[\'Age\'].transform(median)\n-> Quantified survival lift across class, fare & embarkation port' },
+      sent:      { rows: '74,682',      fix: 'Regex + Token',   note: '# Task 04 · Twitter Entity Sentiment EDA\ndf[\'clean_text\'] = df[\'text\'].str.replace(r\'http\\S+\', \'\')\n-> Normalized noisy tweets and mapped positive/neutral/negative shares' }
     };
     edaTabs.addEventListener('click', e => {
       const b = e.target.closest('[data-ds]');
@@ -783,9 +811,30 @@
   }
 
   /* ---------- Room 4: Live GenAI RAG & AI Travel Planner Agent ---------- */
-  async function queryLiveAi(question, lens = 'aiml') {
+  function renderSafeMd(el, raw) {
+    const frag = document.createDocumentFragment();
+    const lines = String(raw || '').replace(/\r\n/g, '\n').split('\n');
+    lines.forEach((line, lIdx) => {
+      if (lIdx > 0) frag.appendChild(document.createElement('br'));
+      const clean = line.replace(/^\s*[-*]\s+/, '• ');
+      const parts = clean.split(/(\*\*[^*]+?\*\*|`[^`]+?`)/g);
+      parts.forEach(p => {
+        if (p.startsWith('**') && p.endsWith('**') && p.length > 4) {
+          const b = document.createElement('strong'); b.textContent = p.slice(2, -2); frag.appendChild(b);
+        } else if (p.startsWith('`') && p.endsWith('`') && p.length > 2) {
+          const c = document.createElement('code'); c.textContent = p.slice(1, -1); frag.appendChild(c);
+        } else if (p) {
+          frag.appendChild(document.createTextNode(p));
+        }
+      });
+    });
+    el.replaceChildren(frag);
+  }
+
+  async function queryLiveAi(question, lens = 'aiml', outerSignal = null) {
     const ctrl = new AbortController();
     const tid = setTimeout(() => ctrl.abort(), 5500);
+    if (outerSignal) outerSignal.addEventListener('abort', () => ctrl.abort(), { once: true });
     try {
       const r = await fetch('/api/chat/', {
         method: 'POST',
@@ -813,22 +862,31 @@
       arch: `[PDF Upload] -> RecursiveTextSplitter(chunk=1000, overlap=200)\n             -> GeminiEmbeddings -> VectorStore.similarity_search(k=4)\n             -> LangGraph MemorySaver -> Cited Stream Response`,
       query: `Query: "Compare Q3 operating cash flow in the uploaded annual report."\nMatched Chunks: doc_01#p14 (score 0.91), doc_01#p27 (score 0.88)\nAnswer: Grounded strictly to retrieved tables [p.14, p.27].`
     };
-    let liveCache = '';
+    let liveCache = '', ragReqId = 0, ragCtrl = null;
     const askRag = async customQ => {
+      const reqId = ++ragReqId;
+      ragCtrl?.abort();
+      ragCtrl = new AbortController();
       ragOut.classList.add('w-pre--wrap');
       const q = customQ || 'In 2 crisp sentences, explain how Dev Patel built his Multi-PDF RAG and LangGraph Study Buddy.';
-      if (!customQ && liveCache) { ragOut.textContent = liveCache; return; }
+      if (!customQ && liveCache) { renderSafeMd(ragOut, liveCache); return; }
       ragOut.textContent = 'Querying live Groq edge endpoint (/api/chat/)...';
-      const ans = await queryLiveAi(q, 'aiml');
-      const finalOut = ans || 'Grounded summary: Multi-PDF RAG uses PyPDFLoader + RecursiveTextSplitter + Gemini embeddings + InMemoryVectorStore (k=4) with LangGraph orchestration.';
+      const ans = await queryLiveAi(q, 'aiml', ragCtrl.signal);
+      if (reqId !== ragReqId || !ragTabs.querySelector('[data-r="live"]')?.classList.contains('on')) return;
+      const finalOut = ans || 'Grounded summary: Multi-PDF RAG uses PyPDFLoader + RecursiveTextSplitter (1000/200) + Gemini embeddings + InMemoryVectorStore (k=4) with LangGraph orchestration.';
       if (!customQ && ans) liveCache = finalOut;
-      ragOut.textContent = finalOut;
+      renderSafeMd(ragOut, finalOut);
     };
     ragTabs.addEventListener('click', e => {
       const b = e.target.closest('[data-r]');
       if (!b) return;
-      ragTabs.querySelectorAll('.w-tab').forEach(x => x.classList.remove('on'));
-      b.classList.add('on');
+      ragReqId++;
+      ragCtrl?.abort();
+      ragTabs.querySelectorAll('.w-tab').forEach(x => {
+        const on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', String(on));
+      });
       if (b.dataset.r === 'live') askRag('');
       else { ragOut.classList.remove('w-pre--wrap'); ragOut.textContent = views[b.dataset.r] || views.arch; }
     });
@@ -836,8 +894,11 @@
       e.preventDefault();
       const q = String(ragInp?.value || '').trim();
       if (!q) return;
-      ragTabs.querySelectorAll('.w-tab').forEach(x => x.classList.remove('on'));
-      ragTabs.querySelector('[data-r="live"]')?.classList.add('on');
+      ragTabs.querySelectorAll('.w-tab').forEach(x => {
+        const on = x.dataset.r === 'live';
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-pressed', String(on));
+      });
       askRag(q);
     });
   }
@@ -845,13 +906,23 @@
   const tpForm = document.getElementById('tpForm');
   const tpOut = document.getElementById('tpOut');
   if (tpForm && tpOut) {
+    let tpReqId = 0, tpCtrl = null;
     tpForm.addEventListener('submit', async e => {
       e.preventDefault();
+      const reqId = ++tpReqId;
+      tpCtrl?.abort();
+      tpCtrl = new AbortController();
       const city = document.getElementById('tpCity')?.value || 'Udaipur';
       const days = document.getElementById('tpDays')?.value || '3';
       tpOut.textContent = `Running ChatGroq + google_search(${city}) Serper agent...`;
-      const ans = await queryLiveAi(`Acting as Dev Patel's Groq + Serper Travel Planner agent design demo, write a crisp 3-bullet sample ${days}-day itinerary summary for ${city}, India and mention Dev's AI-Travel-Planner repo.`, 'aiml');
-      tpOut.textContent = ans || `[${city} · ${days}-Day Sample Agent Trace]\n• Day 1: Heritage core walk & evening lake/market route (grounded via Serper query)\n• Day 2: Regional food & local museum circuit timed for low crowd\n• Day 3: Sunrise viewpoint & return transit checklist (github.com/Devpatel7777/AI-Travel-Planner)`;
+      const ans = await queryLiveAi(`Acting as Dev Patel's Groq + Serper Travel Planner agent design demo, write a crisp 3-bullet sample ${days}-day itinerary summary for ${city}, India and mention Dev's AI-Travel-Planner repo.`, 'aiml', tpCtrl.signal);
+      if (reqId !== tpReqId) return;
+      renderSafeMd(tpOut, ans || `[${city} · ${days}-Day Sample Agent Trace]\n• Day 1: Heritage core walk & evening lake/market route (grounded via Serper query)\n• Day 2: Regional food & local museum circuit timed for low crowd\n• Day 3: Sunrise viewpoint & return transit checklist (github.com/Devpatel7777/AI-Travel-Planner)`);
     });
   }
+  document.querySelectorAll('.w-tabs').forEach(group => {
+    const syncPressed = () => group.querySelectorAll('.w-tab').forEach(t => t.setAttribute('aria-pressed', String(t.classList.contains('on'))));
+    syncPressed();
+    group.addEventListener('click', () => requestAnimationFrame(syncPressed));
+  });
 })();

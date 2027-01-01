@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="rooms/prepaint.js"></script>
-  <link rel="stylesheet" href="style.css?v=6.3">
+  <link rel="stylesheet" href="style.css?v=6.4">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -74,13 +74,13 @@
     <div class="shell hdr__in">
       <nav aria-label="Primary">
         <ul class="nav">
-          <li><button type="button" aria-current="page" data-go="home"><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">Home</span></button></li>
-          <li><button type="button" data-go="works"><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">Workbench</span></button></li>
-          <li><button type="button" data-go="projects"><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">Projects</span></button></li>
-          <li><button type="button" data-go="about"><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">My story</span></button></li>
-          <li><button type="button" data-go="credentials"><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">Credentials</span></button></li>
-          <li><button type="button" data-resume=""><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">Resume</span></button></li>
-          <li><button type="button" data-contact=""><span data-h="y 0 -2|o .75 1" data-hs="320 22" data-ht="button">Contact</span></button></li>
+          <li><button type="button" aria-current="page" data-go="home"><span data-h="y 0 -2" data-hs="320 22" data-ht="button">Home</span></button></li>
+          <li><button type="button" data-go="works"><span data-h="y 0 -2" data-hs="320 22" data-ht="button">Workbench</span></button></li>
+          <li><button type="button" data-go="projects"><span data-h="y 0 -2" data-hs="320 22" data-ht="button">Projects</span></button></li>
+          <li><button type="button" data-go="about"><span data-h="y 0 -2" data-hs="320 22" data-ht="button">My story</span></button></li>
+          <li><button type="button" data-go="credentials"><span data-h="y 0 -2" data-hs="320 22" data-ht="button">Credentials</span></button></li>
+          <li><button type="button" data-resume=""><span data-h="y 0 -2" data-hs="320 22" data-ht="button">Resume</span></button></li>
+          <li><button type="button" data-contact=""><span data-h="y 0 -2" data-hs="320 22" data-ht="button">Contact</span></button></li>
         </ul>
       </nav>
       <div class="hdr__right">
@@ -233,11 +233,11 @@
         </nav>
 
         <div class="wb-deck" id="wbDeck" aria-roledescription="carousel" aria-label="Systems Workbench live interactive showcase">
-          <div class="wb-stage" id="wbStage" aria-live="polite"></div>
+          <div class="wb-stage" id="wbStage"></div>
           <div class="proj-ctrl wb-ctrl">
             <button type="button" class="proj-arrow" id="wbPrev" aria-label="Previous system workbench">←</button>
             <div class="proj-dots" id="wbDots" role="tablist" aria-label="System workbench selector"></div>
-            <span class="proj-counter" id="wbCounter">01 / 06</span>
+            <span class="proj-counter" id="wbCounter" aria-live="polite">01 / 06</span>
             <button type="button" class="proj-arrow" id="wbNext" aria-label="Next system workbench">→</button>
           </div>
         </div>
@@ -851,7 +851,7 @@
     </div>
   </div>
 
-  <script src="main.js?v=6.6"></script>
+  <script src="main.js?v=6.7"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

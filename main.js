@@ -113,16 +113,73 @@
 
   document.querySelectorAll('[data-fyear]').forEach(e => e.textContent = new Date().getFullYear());
 
-  /* ---------- Overlays Helper ---------- */
-  const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  /* ---------- Overlays & Clipboard Helpers ---------- */
+  const ROOT_BASE = location.protocol === 'file:' ? '' : '/';
+  const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]):not([tabindex="-1"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  const layerStack = [];
+
+  async function copyText(str) {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(str);
+        return true;
+      }
+    } catch (_) {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = str;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, str.length);
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return Boolean(ok);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function renderRichText(target, raw) {
+    const frag = document.createDocumentFragment();
+    const lines = String(raw || '').replace(/\r\n/g, '\n').split('\n');
+    lines.forEach((line, idx) => {
+      if (idx > 0) frag.appendChild(document.createElement('br'));
+      const clean = line.replace(/^\s*[-*]\s+/, '• ');
+      const parts = clean.split(/(\*\*[^*]+?\*\*|`[^`]+?`)/g);
+      for (const p of parts) {
+        if (p.startsWith('**') && p.endsWith('**') && p.length > 4) {
+          const b = document.createElement('strong'); b.textContent = p.slice(2, -2); frag.appendChild(b);
+        } else if (p.startsWith('`') && p.endsWith('`') && p.length > 2) {
+          const c = document.createElement('code'); c.textContent = p.slice(1, -1); frag.appendChild(c);
+        } else if (p) {
+          frag.appendChild(document.createTextNode(p));
+        }
+      }
+    });
+    target.replaceChildren(frag);
+  }
+
   function openLayer(el, onKey) {
     if (!el) return;
+    if (el._closeTimer) { clearTimeout(el._closeTimer); el._closeTimer = 0; }
+    if (el._key) { removeEventListener('keydown', el._key); el._key = null; }
+    const existingIdx = layerStack.indexOf(el);
+    if (existingIdx >= 0) layerStack.splice(existingIdx, 1);
+    layerStack.push(el);
     el.hidden = false;
+    el.inert = false;
+    el.classList.remove('closing');
     document.body.classList.add('has-overlay');
-    stopScroll();
+    if (!el.dataset.scrollLocked) {
+      el.dataset.scrollLocked = '1';
+      stopScroll();
+    }
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('open')));
     el._key = e => {
-      if (e.key === 'Escape') { onKey(); return; }
+      if (layerStack[layerStack.length - 1] !== el) return;
+      if (e.key === 'Escape') { e.preventDefault(); onKey(); return; }
       if (e.key !== 'Tab') return;
       const f = [...el.querySelectorAll(FOCUSABLE)].filter(n => n.offsetWidth || n.offsetHeight || n.getClientRects().length);
       if (!f.length) return;
@@ -134,15 +191,27 @@
     addEventListener('keydown', el._key);
   }
   function closeLayer(el, after) {
-    if (!el || el.hidden) return;
+    if (!el || el.hidden || el.classList.contains('closing')) return;
     el.classList.remove('open');
     el.classList.add('closing');
-    removeEventListener('keydown', el._key);
-    setTimeout(() => {
-      el.hidden = true; el.classList.remove('closing'); startScroll();
-      if (!document.querySelector('.modal:not([hidden]), #wallv.live')) document.body.classList.remove('has-overlay');
+    el.inert = true;
+    const idx = layerStack.indexOf(el);
+    if (idx >= 0) layerStack.splice(idx, 1);
+    if (el._key) { removeEventListener('keydown', el._key); el._key = null; }
+    el._closeTimer = setTimeout(() => {
+      el._closeTimer = 0;
+      el.hidden = true;
+      el.inert = false;
+      el.classList.remove('closing');
+      if (el.dataset.scrollLocked) {
+        delete el.dataset.scrollLocked;
+        startScroll();
+      }
+      if (!document.querySelector('.modal:not([hidden]), .holo:not([hidden]), .navm:not([hidden]), #wallv.live')) {
+        document.body.classList.remove('has-overlay');
+      }
       after?.();
-    }, 400);
+    }, 180);
   }
 
   /* ---------- Modals: Contact & Resumes ---------- */
@@ -154,22 +223,25 @@
     lastFocus = document.activeElement;
     $('#mFormWrap').hidden = false;
     $('#mSuccess').hidden = true;
+    const eqSt = $('#eqStatus');
+    if (eqSt) eqSt.textContent = 'Replies within 24 hours';
     const sel = form?.querySelector('[name="role"]');
     if (sel && typeof presetRole === 'string' && presetRole) sel.value = presetRole;
-    openLayer(modal, closeModal);
-    setTimeout(() => form?.querySelector('input')?.focus(), 140);
+    openLayer(modal, () => closeModal());
+    setTimeout(() => form?.querySelector('#cfName, input:not([name="company_site"])')?.focus(), 100);
   }
   window.openContactForRole = openModal;
-  function closeModal() {
+  function closeModal(after) {
     closeLayer(modal, () => {
-      lastFocus?.focus?.({ preventScroll: true });
       form?.reset();
+      if (typeof after === 'function') after();
+      else lastFocus?.focus?.({ preventScroll: true });
     });
   }
-  modal?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', () => closeModal());
   $('#mPanel')?.addEventListener('click', e => e.stopPropagation());
-  $('#mClose')?.addEventListener('click', closeModal);
-  $('#mDone')?.addEventListener('click', closeModal);
+  $('#mClose')?.addEventListener('click', () => closeModal());
+  $('#mDone')?.addEventListener('click', () => closeModal());
 
   const RESUME_TRACKS = {
     aiml: {
@@ -177,7 +249,7 @@
       title: 'AI / ML & GenAI Engineer',
       desc: 'Multi-Domain Defect Vision (PyTorch ResNet18, Grad-CAM, 0.9912 PR-AUC, ONNX 22.66ms), Fraud Detection FastAPI MLOps (0.9581 PR-AUC, Docker CI), HealthGuard Claim Triage (LangGraph HITL + BM25/Chroma), Campus RAG (9 pytest), and Prodigy 500K EDA.',
       tags: ['PyTorch & ONNX', 'LangGraph HITL', 'FastAPI MLOps', 'ChromaDB & RAG', 'Docker · CI'],
-      url: 'assets/resumes/Dev_Patel_AI_ML_Resume.pdf',
+      url: ROOT_BASE + 'assets/resumes/Dev_Patel_AI_ML_Resume.pdf',
       file: 'Dev_Patel_AI_ML_Resume.pdf'
     },
     ds: {
@@ -185,7 +257,7 @@
       title: 'Data Scientist',
       desc: 'Multi-Domain Defect Vision (224-tile leak-free split, 0.9912 PR-AUC), Credit Card Fraud Detection (60/20/20 split, 0.9581 PR-AUC, 89.5% recall), 500K-row US Accidents + 4 Kaggle datasets EDA (~121K rows) at Prodigy InfoTech, and 22-class Crop ML (99.45% CV).',
       tags: ['Scikit-learn', 'PyTorch & ONNX', '60/20/20 Split', '5-Set EDA', 'MySQL 3NF'],
-      url: 'assets/resumes/Dev_Patel_Data_Scientist_Resume.pdf',
+      url: ROOT_BASE + 'assets/resumes/Dev_Patel_Data_Scientist_Resume.pdf',
       file: 'Dev_Patel_Data_Scientist_Resume.pdf'
     },
     analyst: {
@@ -193,7 +265,7 @@
       title: 'Data Analyst & BI',
       desc: '4-page Crop Executive Power BI (crop_executive.pbix, AVERAGE() DAX, 7-slider Crop Finder) & 8-table Sales Star Schema (844.02K sales, 253.21K profit, 1K orders), 7-table 3NF MySQL queries, Prodigy 500K EDA & TATA/Deloitte simulations.',
       tags: ['Power BI (.pbix)', 'AVERAGE() & YoY DAX', 'MySQL 3NF', 'Window Functions', 'Python EDA'],
-      url: 'assets/resumes/Dev_Patel_Data_Analyst_Resume.pdf',
+      url: ROOT_BASE + 'assets/resumes/Dev_Patel_Data_Analyst_Resume.pdf',
       file: 'Dev_Patel_Data_Analyst_Resume.pdf'
     }
   };
@@ -240,24 +312,27 @@
   function openResumeModal(trackKey) {
     if (typeof trackKey === 'string' && RESUME_TRACKS[trackKey]) selectResumeTrack(trackKey);
     lastFocus = document.activeElement;
-    openLayer(resumeModal, closeResumeModal);
-    setTimeout(() => $('#rClose')?.focus(), 120);
+    openLayer(resumeModal, () => closeResumeModal());
+    setTimeout(() => $('#rClose')?.focus(), 100);
   }
-  function closeResumeModal() {
-    closeLayer(resumeModal, () => lastFocus?.focus?.({ preventScroll: true }));
+  function closeResumeModal(after) {
+    closeLayer(resumeModal, () => {
+      if (typeof after === 'function') after();
+      else lastFocus?.focus?.({ preventScroll: true });
+    });
   }
-  resumeModal?.addEventListener('click', closeResumeModal);
+  resumeModal?.addEventListener('click', () => closeResumeModal());
   $('#rPanel')?.addEventListener('click', e => e.stopPropagation());
-  $('#rClose')?.addEventListener('click', closeResumeModal);
-  $('#rvShareLink')?.addEventListener('click', () => {
-    const shareUrl = `${location.origin}/?role=${encodeURIComponent(currentResumeTrack)}`;
+  $('#rClose')?.addEventListener('click', () => closeResumeModal());
+  $('#rvShareLink')?.addEventListener('click', async () => {
+    const baseOrigin = (location.origin && location.origin !== 'null') ? location.origin + '/' : ROOT_BASE;
+    const shareUrl = `${baseOrigin}?role=${encodeURIComponent(currentResumeTrack)}`;
     const btn = $('#rvShareLink');
-    navigator.clipboard?.writeText(shareUrl).then(() => {
-      if (!btn) return;
-      const prev = btn.textContent;
-      btn.textContent = 'Copied link ✓';
-      setTimeout(() => { btn.textContent = prev; }, 1800);
-    }).catch(() => {});
+    const ok = await copyText(shareUrl);
+    if (!btn) return;
+    const prev = btn.textContent;
+    btn.textContent = ok ? 'Copied link ✓' : 'Copy unavailable';
+    setTimeout(() => { btn.textContent = prev; }, 1800);
   });
 
   document.querySelectorAll('[data-contact]').forEach(b => b.addEventListener('click', openModal));
@@ -273,6 +348,24 @@
     const role = String(fd.get('role') || 'Full-Time Data / ML Role').trim();
     const message = String(fd.get('message') || '').trim();
     const company_site = String(fd.get('company_site') || '').trim();
+    const statusEl = $('#eqStatus');
+
+    if (!name) {
+      if (statusEl) statusEl.textContent = 'Please enter your name.';
+      $('#cfName')?.focus();
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (statusEl) statusEl.textContent = 'Please enter a valid company email.';
+      $('#cfEmail')?.focus();
+      return;
+    }
+    if (message.length < 3) {
+      if (statusEl) statusEl.textContent = 'Please include a short note (3+ chars).';
+      $('#cfMsg')?.focus();
+      return;
+    }
+
     const submitBtn = form.querySelector('.mform__submit');
     const prevBtnTxt = submitBtn ? submitBtn.textContent : '';
     if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
@@ -283,41 +376,60 @@
 
     $('#eqGmailLink').href = `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     $('#eqMailtoLink').href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    navigator.clipboard?.writeText(lastMailText).catch(() => {});
 
-    let sentDirect = false;
+    let sentDirect = false, apiErr = '';
+    const ctrl = new AbortController();
+    const tid = setTimeout(() => ctrl.abort(), 8000);
     try {
       const apiRes = await fetch('/api/contact/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, role, message, company_site })
+        body: JSON.stringify({ name, email, role, message, company_site }),
+        signal: ctrl.signal
       });
+      clearTimeout(tid);
       if (apiRes.ok) {
         const resData = await apiRes.json();
         sentDirect = Boolean(resData?.delivered);
+      } else if (apiRes.status === 400 || apiRes.status === 429) {
+        const errData = await apiRes.json().catch(() => ({}));
+        apiErr = errData?.error || (apiRes.status === 429 ? 'Too many requests — try Gmail Web below.' : 'Please verify your email and message.');
       }
-    } catch (_) {}
+    } catch (_) {
+      clearTimeout(tid);
+    }
 
+    if (apiErr) {
+      if (statusEl) statusEl.textContent = apiErr;
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = prevBtnTxt; }
+      return;
+    }
+
+    const copiedOk = await copyText(lastMailText);
     const msTitle = $('#mSuccess h2');
     const msNote = $('#eqCopyNote');
     if (sentDirect) {
       if (msTitle) msTitle.textContent = 'Message sent to Dev ✓';
-      if (msNote) msNote.textContent = 'Delivered directly to Dev, with a backup copy in your clipboard and Gmail Web option below.';
+      if (msNote) msNote.textContent = copiedOk
+        ? 'Delivered directly to Dev, with a backup copy in your clipboard and Gmail Web option below.'
+        : 'Delivered directly to Dev. Backup Gmail Web option is also ready below.';
     } else {
       if (msTitle) msTitle.textContent = 'Message ready to send';
-      if (msNote) msNote.textContent = 'Your details are formatted and copied to clipboard — click Open in Gmail Web below to send directly.';
+      if (msNote) msNote.textContent = copiedOk
+        ? 'Your details are formatted and copied to clipboard — click Open in Gmail Web below to send directly.'
+        : 'Click Open in Gmail Web or Copy text below to send your message directly.';
     }
     if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = prevBtnTxt; }
     $('#mFormWrap').hidden = true;
     $('#mSuccess').hidden = false;
   });
-  $('#eqCopyBtn')?.addEventListener('click', () => {
-    navigator.clipboard?.writeText(lastMailText).then(() => {
-      const btn = $('#eqCopyBtn');
-      const prev = btn.textContent;
-      btn.textContent = 'Copied ✓';
-      setTimeout(() => btn.textContent = prev, 1800);
-    }).catch(() => {});
+  $('#eqCopyBtn')?.addEventListener('click', async () => {
+    const btn = $('#eqCopyBtn');
+    const ok = await copyText(lastMailText);
+    if (!btn) return;
+    const prev = btn.textContent;
+    btn.textContent = ok ? 'Copied ✓' : 'Copy unavailable';
+    setTimeout(() => btn.textContent = prev, 1800);
   });
 
   /* ---------- Mode (Dark Charcoal default / Warm Stone toggle) ---------- */
@@ -332,8 +444,12 @@
         root.style.setProperty('--vt-x', Math.round(hit.left + hit.width / 2) + 'px');
         root.style.setProperty('--vt-y', Math.round(hit.top + hit.height / 2) + 'px');
       }
-      document.startViewTransition(() => setMode(m, false));
-      return;
+      try {
+        const vt = document.startViewTransition(() => setMode(m, false));
+        vt?.ready?.catch(() => {});
+        vt?.finished?.catch(() => {});
+        return;
+      } catch (_) {}
     }
     if (m === 'dark') root.dataset.mode = 'dark';
     else delete root.dataset.mode;
@@ -380,7 +496,7 @@
   ];
   const navm = $('#navm');
   $('#navList').innerHTML = NAV.map(([l, id], i) =>
-    `<li><button type="button" class="navm__item" style="--d:${i * 40 + 60}ms" data-i="${i}"><small>${String(i + 1).padStart(2, '0')}</small><span>${l}</span></button></li>`
+    `<li><button type="button" class="navm__item" style="--d:${Math.min(i * 18, 90)}ms" data-i="${i}"><small>${String(i + 1).padStart(2, '0')}</small><span>${l}</span></button></li>`
   ).join('');
   const openNav = () => { openLayer(navm, closeNav); setTimeout(() => $('#navClose')?.focus(), 60); };
   const closeNav = after => closeLayer(navm, typeof after === 'function' ? after : () => $('#menuBtn')?.focus());
@@ -460,19 +576,19 @@
       const vw = innerWidth, vh = innerHeight;
       let rL, rExt, bL, bExt, gap, ropeAx, bulbAx;
       if (vw < 768) {
-        rL = 38; rExt = 20; bL = 24; bExt = 16; gap = 26;
+        rL = 38; rExt = 20; bL = 24; bExt = 16; gap = 32;
         thick = 2.4; knobS = .86; bulbSc = .66; dir = 1;
         W = 142;
         H = Math.round(rL + rExt + 24);
-        ropeAx = Math.round(2.55 * rem);
+        ropeAx = Math.round(2.25 * rem);
         bulbAx = ropeAx + gap;
       } else if (vw < 1200) {
         rL = Math.min(185, Math.max(145, vh * .2)); rExt = 52;
-        bL = 86; bExt = 38; gap = 30;
+        bL = 86; bExt = 38; gap = 32;
         thick = 3.2; knobS = 1.15; bulbSc = .9; dir = -1;
         W = Math.min(vw, 340);
         H = Math.round(rL + rExt + 115);
-        ropeAx = Math.max(30, W - Math.round(9.4 * rem));
+        ropeAx = Math.max(48, W - Math.round(14.5 * rem));
         bulbAx = ropeAx - gap;
       } else {
         rL = Math.min(265, Math.max(195, vh * .29)); rExt = 72;
@@ -1112,7 +1228,12 @@
 
   /* ---------- Systems Workbench (3D Side-Swipe Live Interactive Sandboxes + Room Portal) ---------- */
   (function workbench() {
-    const ROUTES = ['power-bi/', 'sql-analytics/', 'machine-learning/', 'genai-agents/'];
+    const ROUTES = [
+      ROOT_BASE + 'power-bi/',
+      ROOT_BASE + 'sql-analytics/',
+      ROOT_BASE + 'machine-learning/',
+      ROOT_BASE + 'genai-agents/'
+    ];
     const SLUGS = ['power-bi', 'sql-analytics', 'machine-learning', 'genai-agents'];
     const TITLES = ['Power BI & BI', 'SQL & 5-Set EDA', 'Machine Learning', 'GenAI & Agents'];
 
@@ -1155,7 +1276,7 @@
         plotTop: ['LANGGRAPH HITL', '6 / 6 SYNTHETIC INR'],
         tiles: [
           { lbl: 'BM25 + RRF HIT', type: 'eq', vals: [82, 90, 96, 100, 94, 88, 100, 92, 98, 90, 100, 96] },
-          { lbl: 'GUARDRAIL CHECKS', type: 'hb', vals: [100, 95, 88] },
+          { lbl: 'GUARDRAILS', type: 'hb', vals: [100, 95, 88] },
           { lbl: 'AUDIT SPEED', type: 'spark', pts: '2,22 24,19 46,15 68,11 90,7 114,4' }
         ]
       },
@@ -1164,8 +1285,8 @@
         title: 'GenAI, RAG & Agents',
         sub: 'LangGraph Memory · ChromaDB · Groq LPU',
         repo: 'https://github.com/Devpatel7777/Campus_knowledge_Ai',
-        ladder: ['Chunk Multi-PDFs (800 / 150)', 'Embed via MiniLM / Gemini Vectors', 'Retrieve Top-k = 4 Passages', 'Strict Refusal + Citations'],
-        kpis: [['k = 4', 'CHUNK 800/150'], ['9 pytest', 'PASSING TESTS'], ['Live LLM', 'SERPER + VECTOR']],
+        ladder: ['Chunk Multi-PDFs (800 / 150)', 'Embed via MiniLM Vectors (Chroma)', 'Retrieve Top-k = 4 Passages', 'Strict Refusal + Citations'],
+        kpis: [['k = 4', 'CHUNK 800/150'], ['9 pytest', 'PASSING TESTS'], ['Live LLM', 'GROQ + CHROMA']],
         plotTop: ['RETRIEVAL TRACE // VECTOR SIMILARITY', 'GROUNDED CITATIONS · NO HALLUCINATION'],
         tiles: [
           { lbl: 'COSINE TOP-K', type: 'eq', vals: [40, 52, 68, 91, 88, 79, 64, 86, 74, 58, 82, 66] },
@@ -1179,7 +1300,7 @@
         sub: 'Prodigy InfoTech · Normalized Relational Store',
         repo: 'https://github.com/Devpatel7777/ecommerce-sql-analysis',
         ladder: ['Audit 500K Accidents + 4 Sets', 'Normalize Headers & Medians', 'Design 7-Table 3NF InnoDB', 'Run Window & CASE Queries'],
-        kpis: [['500K+4', 'US ACCIDENT+4 SETS'], ['5 NB', 'PRODIGY REPO'], ['InnoDB', 'FOREIGN KEYS']],
+        kpis: [['500K + 4', '5 SETS · 500K+'], ['5 NB', 'PRODIGY REPO'], ['InnoDB', 'FOREIGN KEYS']],
         plotTop: ['SCHEMA TOPOLOGY // ECOMMERCE_3NF', 'PRODIGY RATING: OUTSTANDING'],
         tiles: [
           { lbl: '5-REPO VOLUME', type: 'eq', vals: [48, 86, 64, 94, 72, 58, 90, 62, 78, 84, 68, 76] },
@@ -1216,7 +1337,7 @@
     const DESK_STAGE = matchMedia('(min-width: 960px)');
     if (!deck || !stage) return;
 
-    const urlRole = new URLSearchParams(location.search).get('role');
+    const urlRole = (new URLSearchParams(location.search).get('role') || '').toLowerCase().trim();
     let activeIdx = (urlRole === 'analyst' || urlRole === 'bi') ? 5 : (urlRole === 'ds' ? 1 : (urlRole === 'genai' ? 2 : 0));
     let busy = false;
 
@@ -1426,14 +1547,14 @@
               const x = 18 + idx * 50, y = 74 - h;
               const rect = document.createElementNS(NS, 'rect');
               rect.setAttribute('x', x); rect.setAttribute('y', y); rect.setAttribute('width', '28'); rect.setAttribute('height', h);
-              rect.setAttribute('rx', '4'); rect.setAttribute('fill', idx === 0 ? '#DFBA74' : 'rgba(232,228,224,.26)');
+              rect.setAttribute('rx', '4'); rect.setAttribute('fill', idx === 0 ? 'var(--wb-chart-accent)' : 'var(--wb-chart-bar)');
               const valTxt = document.createElementNS(NS, 'text');
               valTxt.setAttribute('x', x + 14); valTxt.setAttribute('y', Math.max(9, y - 3)); valTxt.setAttribute('text-anchor', 'middle');
-              valTxt.setAttribute('fill', idx === 0 ? '#DFBA74' : '#C4B0B0'); valTxt.setAttribute('font-size', '7.5'); valTxt.setAttribute('font-family', 'JetBrains Mono, monospace');
+              valTxt.setAttribute('fill', idx === 0 ? 'var(--wb-chart-accent)' : 'var(--wb-chart-lbl)'); valTxt.setAttribute('font-size', '7.5'); valTxt.setAttribute('font-family', 'JetBrains Mono, monospace');
               valTxt.textContent = `${Math.round(c.rain)}mm`;
               const lbl = document.createElementNS(NS, 'text');
               lbl.setAttribute('x', x + 14); lbl.setAttribute('y', '87'); lbl.setAttribute('text-anchor', 'middle');
-              lbl.setAttribute('fill', '#C4B0B0'); lbl.setAttribute('font-size', '7.5'); lbl.setAttribute('font-family', 'JetBrains Mono, monospace');
+              lbl.setAttribute('fill', 'var(--wb-chart-lbl)'); lbl.setAttribute('font-size', '7.5'); lbl.setAttribute('font-family', 'JetBrains Mono, monospace');
               lbl.textContent = c.id.slice(0, 7);
               els.push(rect, valTxt, lbl);
             });
@@ -1443,8 +1564,8 @@
             const mMax = Math.max(100, mN, mP, mK);
             renderBars(barsWrap, [
               [`Nitrogen ${mN.toFixed(0)}`, Math.min(98, Math.round((mN / mMax) * 95))],
-              [`Phosphor ${mP.toFixed(0)}`, Math.min(98, Math.round((mP / mMax) * 95))],
-              [`Potassm ${mK.toFixed(0)}`, Math.min(98, Math.round((mK / mMax) * 95))],
+              [`Phosphorus ${mP.toFixed(0)}`, Math.min(98, Math.round((mP / mMax) * 95))],
+              [`Potassium ${mK.toFixed(0)}`, Math.min(98, Math.round((mK / mMax) * 95))],
               [`Humidity`, Math.min(98, Math.round(mH))]
             ]);
           } else {
@@ -1452,10 +1573,10 @@
             roR.textContent = '0 / 22';
             const emptyTxt = document.createElementNS(NS, 'text');
             emptyTxt.setAttribute('x', '110'); emptyTxt.setAttribute('y', '50'); emptyTxt.setAttribute('text-anchor', 'middle');
-            emptyTxt.setAttribute('fill', '#C4B0B0'); emptyTxt.setAttribute('font-size', '9'); emptyTxt.setAttribute('font-family', 'JetBrains Mono, monospace');
+            emptyTxt.setAttribute('fill', 'var(--wb-chart-lbl)'); emptyTxt.setAttribute('font-size', '9'); emptyTxt.setAttribute('font-family', 'JetBrains Mono, monospace');
             emptyTxt.textContent = '0 matching crops';
             svg.replaceChildren(emptyTxt);
-            renderBars(barsWrap, [['Nitrogen', 0], ['Phosphor', 0], ['Potassm', 0], ['Humidity', 0]]);
+            renderBars(barsWrap, [['Nitrogen', 0], ['Phosphorus', 0], ['Potassium', 0], ['Humidity', 0]]);
           }
         };
 
@@ -1472,7 +1593,7 @@
       if (st.kind === 'sql') {
         const sqlSets = {
           ltv: {
-            kpis: [['7 Tables', '3NF INNODB'], ['FK Index', 'NORMALIZED'], ['Gold/Silv', 'CASE TIERS']],
+            kpis: [['7 Tables', '3NF INNODB'], ['FK Index', 'NORMALIZED'], ['Gold / Silver', 'CASE TIERS']],
             sql: "SELECT customer_id, CASE WHEN SUM(total_amount) > 250000 THEN 'Gold' WHEN SUM(total_amount) BETWEEN 20000 AND 250000 THEN 'Silver' ELSE 'Bronze' END AS tier FROM Orders GROUP BY customer_id;",
             head: ['Customer', 'Spend', 'Tier'],
             rows: [['C-104 (Sample)', '₹2,84,000', 'Gold'], ['C-109 (Sample)', '₹44,200', 'Silver'], ['C-112 (Sample)', '₹12,900', 'Bronze']]
@@ -1484,10 +1605,16 @@
             rows: [['05 · May', '₹1,42,000', '₹1,42,000'], ['06 · Jun', '₹1,88,500', '₹3,30,500'], ['07 · Jul', '₹2,10,200', '₹5,40,700']]
           },
           eda: {
-            kpis: [['500K + 4', 'ACCIDENT+4 SETS'], ['5 NB', 'CLEANED EDA'], ['IQR 1.5x', 'OUTLIER GUARD']],
-            sql: "# Prodigy Internship — 500K Accidents Sample + 4 Kaggle Sets (~121K)\ndf = df.drop_duplicates().dropna(subset=['City','Severity'])\n# Verified null % drop & outlier quantiles",
+            kpis: [['500K + 4', '5 SETS · 500K+'], ['5 NB', 'CLEANED EDA'], ['IQR 1.5x', 'OUTLIER GUARD']],
+            sql: "# Prodigy Internship — 500K Accidents Sample + 4 Kaggle Sets (~121K)\ndf = df.drop_duplicates().dropna(subset=['City','Severity'])\n# Audited null % drops, decision-tree splits & IQR bounds",
             head: ['Dataset', 'Rows', 'Fix Applied'],
-            rows: [['US Accidents (Sample)', '500K Sample', 'Geo-bin & Time'], ['Bank Data', '45,211', 'Tree Split 89.35%'], ['World Pop', '234 Rows', '17 Cols · 1.5× IQR']]
+            rows: [
+              ['US Accidents', '500K Sample', 'Geo-bin & Time'],
+              ['Bank Data', '45,211', 'Tree Split 89.35%'],
+              ['Twitter Sent.', '74,682', 'Regex + Tokens'],
+              ['Titanic', '891 Audited', 'Group Age Impute'],
+              ['World Pop', '234 Rows', '17 Cols · 1.5× IQR']
+            ]
           }
         };
         const pre = document.createElement('pre'); pre.className = 'wb-sql__code';
@@ -1518,11 +1645,11 @@
       if (st.kind === 'vision') {
         const SVER = '?v=6.1';
         const samples = {
-          cast: { label: 'Cast-Def', part: 'cast_def_0_100', orig: `assets/defect-samples/cast_orig.webp${SVER}`, cam: `assets/defect-samples/cast_cam.webp${SVER}`, p: 1.0, hx: 0.841, hy: 0.447, bbox: [0.694, 0.325, 0.997, 0.866], zone: 'MIDDLE-RIGHT', lat: '22.7ms', ood: false },
-          mag:  { label: 'Mag-Crack', part: 'exp3_num_14897', orig: `assets/defect-samples/mag_orig.webp${SVER}`, cam: `assets/defect-samples/mag_cam.webp${SVER}`, p: 0.892, hx: 0.241, hy: 0.597, bbox: [0.122, 0.472, 0.375, 0.756], zone: 'MIDDLE-LEFT', lat: '22.7ms', ood: false },
-          kol:  { label: 'Kolektor', part: 'kos48_Part5', orig: `assets/defect-samples/kol_orig.webp${SVER}`, cam: `assets/defect-samples/kol_cam.webp${SVER}`, p: 1.0, hx: 0.597, hy: 0.631, bbox: [0.469, 0.572, 0.747, 0.769], zone: 'MIDDLE-CENTER', lat: '22.7ms', ood: false },
-          ok:   { label: 'Clean OK', part: 'cast_ok_0_1018', orig: `assets/defect-samples/ok_orig.webp${SVER}`, cam: `assets/defect-samples/ok_cam.webp${SVER}`, p: 0.0013, hx: 0.812, hy: 0.412, bbox: null, zone: 'CLEAR', lat: '22.7ms', ood: false },
-          ood:  { label: 'OOD Guard', part: 'non_metal_pcb', orig: `assets/defect-samples/ood_orig.webp${SVER}`, cam: null, p: 0.0, hx: 0.50, hy: 0.50, bbox: null, zone: 'QUARANTINED', lat: '6.2ms', ood: true, oodReason: 'Sim 0.774 < 0.878 · Sat 126.5 > 38' }
+          cast: { label: 'Cast-Def', part: 'cast_def_0_100', orig: `${ROOT_BASE}assets/defect-samples/cast_orig.webp${SVER}`, cam: `${ROOT_BASE}assets/defect-samples/cast_cam.webp${SVER}`, p: 1.0, hx: 0.841, hy: 0.447, bbox: [0.694, 0.325, 0.997, 0.866], zone: 'MIDDLE-RIGHT', lat: '22.7ms', ood: false },
+          mag:  { label: 'Mag-Crack', part: 'exp3_num_14897', orig: `${ROOT_BASE}assets/defect-samples/mag_orig.webp${SVER}`, cam: `${ROOT_BASE}assets/defect-samples/mag_cam.webp${SVER}`, p: 0.892, hx: 0.241, hy: 0.597, bbox: [0.122, 0.472, 0.375, 0.756], zone: 'MIDDLE-LEFT', lat: '22.7ms', ood: false },
+          kol:  { label: 'Kolektor', part: 'kos48_Part5', orig: `${ROOT_BASE}assets/defect-samples/kol_orig.webp${SVER}`, cam: `${ROOT_BASE}assets/defect-samples/kol_cam.webp${SVER}`, p: 1.0, hx: 0.597, hy: 0.631, bbox: [0.469, 0.572, 0.747, 0.769], zone: 'MIDDLE-CENTER', lat: '22.7ms', ood: false },
+          ok:   { label: 'Clean OK', part: 'cast_ok_0_1018', orig: `${ROOT_BASE}assets/defect-samples/ok_orig.webp${SVER}`, cam: `${ROOT_BASE}assets/defect-samples/ok_cam.webp${SVER}`, p: 0.0013, hx: 0.812, hy: 0.412, bbox: null, zone: 'CLEAR', lat: '22.7ms', ood: false },
+          ood:  { label: 'OOD Guard', part: 'non_metal_pcb', orig: `${ROOT_BASE}assets/defect-samples/ood_orig.webp${SVER}`, cam: null, p: 0.0, hx: 0.50, hy: 0.50, bbox: null, zone: 'QUARANTINED', lat: '6.2ms', ood: true, oodReason: 'Sim 0.774 < 0.878 · Sat 126.5 > 38' }
         };
         let activeSample = 'cast', thr = 0.60, showCam = true, customImg = null, customStats = null;
         const imgCache = new Map();
@@ -1553,7 +1680,7 @@
         const thrLbl = document.createElement('label'); thrLbl.className = 'wb-cv__ctrl';
         const thrTxt = document.createElement('span'); thrTxt.textContent = 'Gate';
         const thrVal = document.createElement('b'); thrVal.textContent = '0.60';
-        const thrInp = document.createElement('input'); thrInp.type = 'range'; thrInp.min = 0.35; thrInp.max = 0.90; thrInp.step = 0.05; thrInp.value = 0.60;
+        const thrInp = document.createElement('input'); thrInp.type = 'range'; thrInp.min = 0.10; thrInp.max = 0.90; thrInp.step = 0.05; thrInp.value = 0.60;
         thrLbl.append(thrTxt, thrInp, thrVal);
 
         const camLbl = document.createElement('label'); camLbl.className = 'wb-cv__ctrl';
@@ -1694,13 +1821,20 @@
               roR.textContent = 'DECODE ERROR'; roR.className = 'wb-verdict is-warn';
             };
             img.onload = () => {
+              if (!img.naturalWidth || !img.naturalHeight) {
+                roL.textContent = `Zero-dimension image rejected: ${f.name.slice(0, 18)}`;
+                roR.textContent = 'INVALID IMAGE'; roR.className = 'wb-verdict is-warn';
+                return;
+              }
               customImg = img;
               const t0 = performance.now();
-              const scale = Math.min(64 / img.width, 64 / img.height);
-              const tw = Math.max(20, Math.round(img.width * scale));
-              const th = Math.max(20, Math.round(img.height * scale));
+              const scale = Math.min(64 / img.naturalWidth, 64 / img.naturalHeight);
+              const tw = Math.max(20, Math.round(img.naturalWidth * scale));
+              const th = Math.max(20, Math.round(img.naturalHeight * scale));
               const tmp = document.createElement('canvas'); tmp.width = tw; tmp.height = th;
               const tctx = tmp.getContext('2d');
+              tctx.fillStyle = '#0F1218';
+              tctx.fillRect(0, 0, tw, th);
               tctx.drawImage(img, 0, 0, tw, th);
               const data = tctx.getImageData(0, 0, tw, th).data;
               const luma = new Float32Array(tw * th);
@@ -1865,6 +1999,8 @@
           cellPay.innerHTML = `<span>INR Payout</span><b>${c.refuse ? 'HTTP 422' : fmtINR(pay)}</b>`;
           ro.textContent = verdict;
           ro.className = 'wb-verdict ' + cls;
+          bApp.disabled = Boolean(c.refuse);
+          bHold.disabled = Boolean(c.refuse);
           renderKpis(kpisEl, [['100%', 'CLAUSE HIT'], [c.refuse ? 'HTTP 422' : fmtINR(pay), 'NET PAYOUT'], ['17.6ms', 'SQL + RRF']]);
         };
 
@@ -1887,7 +2023,7 @@
       }
 
       if (st.kind === 'rag') {
-        const nodes = [['PDFs · 1000/200', '01 CHUNK'], ['Gemini Vec k=4', '02 VECTOR'], ['Groq + Serper', '03 AGENT']].map(([t], idx) => {
+        const nodes = [['PDFs · 800/150', '01 CHUNK'], ['MiniLM Vec k=4', '02 VECTOR'], ['Groq + Chroma', '03 AGENT']].map(([t], idx) => {
           const n = document.createElement('div'); n.className = 'wb-node' + (idx === 0 ? ' is-lit' : ''); n.textContent = t; return n;
         });
         const nodeRow = document.createElement('div'); nodeRow.className = 'wb-rag__nodes';
@@ -1899,30 +2035,45 @@
         const btn = document.createElement('button'); btn.type = 'submit'; btn.textContent = 'Ask ↗';
         form.append(inp, btn);
 
+        let ragReqId = 0, ragCtrl = null;
         const askRag = async q => {
           const query = String(q || '').trim(); if (!query) return;
+          const reqId = ++ragReqId;
+          ragCtrl?.abort();
+          ragCtrl = new AbortController();
+          const tid = setTimeout(() => ragCtrl.abort(), 5500);
           nodes.forEach((n, idx) => n.classList.toggle('is-lit', idx <= 1));
           ans.textContent = `⏳ Embedding "${query}" → searching k=4 chunks...`;
           try {
             const res = await fetch('/api/chat/', {
               method: 'POST', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ question: query, lens: 'aiml' })
+              body: JSON.stringify({ question: query, lens: 'aiml' }),
+              signal: ragCtrl.signal
             });
+            clearTimeout(tid);
             if (!res.ok) throw new Error('HTTP ' + res.status);
             const data = await res.json();
             const out = data?.answer || data?.reply;
             if (!out) throw new Error('Empty answer');
+            if (reqId !== ragReqId) return;
             nodes.forEach(n => n.classList.add('is-lit'));
-            ans.textContent = `[LIVE · ${data.model || 'groq'}] ${out}`;
+            renderRichText(ans, `[LIVE · ${data.model || 'groq'}] ${out}`);
           } catch (err) {
+            clearTimeout(tid);
+            if (err?.name === 'AbortError' && reqId !== ragReqId) return;
             nodes.forEach(n => n.classList.add('is-lit'));
-            ans.textContent = "[Local Grounded] Pipeline splits PDFs (1000ch / 200 overlap) → Gemini Embeddings + InMemoryVectorStore (k=4) → LangGraph MemorySaver + Groq.";
+            renderRichText(ans, "**[Local Grounded]** Splits PDFs (**800 / 150** overlap) → **MiniLM + ChromaDB** (`k=4`, `min_similarity=0.25`) → **Groq LPU** cited response.");
           }
+          requestAnimationFrame(syncStageHeight);
         };
         const qTabs = makeMiniTabs([['What RAG stack does Dev use?', 'RAG Stack?'], ['How does LangGraph agent work?', 'LangGraph Flow?']], q => {
           inp.value = q; askRag(q);
         });
-        form.addEventListener('submit', e => { e.preventDefault(); askRag(inp.value); });
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          qTabs.querySelectorAll('.wb-mini-tab').forEach(b => b.classList.remove('is-on'));
+          askRag(inp.value);
+        });
         plotEl.replaceChildren(win, top, nodeRow, qTabs, form, ans);
         return;
       }
@@ -1994,7 +2145,7 @@
       mlTabsWrap.append(...mlBtns);
 
       [
-        ['amt', 'Amount', 15, 1200, 5, v => `$${v}`],
+        ['amt', 'Amount', 15, 1200, 1, v => `$${v}`],
         ['hr', 'Hour (0-23)', 0, 23, 1, v => `${String(v).padStart(2, '0')}:00`],
         ['dist', 'Distance', 0, 150, 1, v => `${v} km`]
       ].forEach(([key, label, min, max, step, fmt]) => {
@@ -2048,7 +2199,7 @@
           const svg = document.createElementNS(NS, 'svg');
           svg.setAttribute('viewBox', '0 0 116 28'); svg.setAttribute('fill', 'none');
           const p = document.createElementNS(NS, 'polyline');
-          p.setAttribute('points', t.pts); p.setAttribute('stroke', '#DFBA74'); p.setAttribute('stroke-width', '1.6');
+          p.setAttribute('points', t.pts); p.setAttribute('stroke', 'var(--wb-chart-accent)'); p.setAttribute('stroke-width', '1.6');
           svg.appendChild(p);
           box.appendChild(svg);
         }
@@ -2131,6 +2282,7 @@
       dotsEl.replaceChildren(...STAGES.map((st, idx) => {
         const dot = document.createElement('button');
         dot.type = 'button'; dot.className = 'proj-dot';
+        dot.setAttribute('role', 'tab');
         dot.setAttribute('aria-label', `Go to ${st.title}`);
         dot.addEventListener('click', () => setActive(idx));
         return dot;
@@ -2146,7 +2298,12 @@
       return rel < 0 ? 'far-left' : 'far-right';
     }
 
-    function setActive(i) {
+    let runTimer = 0;
+    function setActive(i, fromTrace = false) {
+      if (!fromTrace && runTimer) {
+        clearTimeout(runTimer); runTimer = 0;
+        if (runBtn) { runBtn.classList.remove('running'); runBtn.textContent = '▶ Run Pipeline Trace'; }
+      }
       const n = STAGES.length;
       activeIdx = ((Number(i) || 0) % n + n) % n;
       steps.forEach((b, k) => {
@@ -2159,6 +2316,7 @@
         const pos = computeSlot(idx, activeIdx, n);
         slide.setAttribute('data-pos', pos);
         slide.setAttribute('aria-hidden', String(pos !== '0'));
+        slide.inert = (pos !== '0');
         slide.tabIndex = pos === '0' ? 0 : -1;
       });
       if (dotsEl) {
@@ -2205,10 +2363,10 @@
       else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
     });
 
-    // Horizontal swipe gesture (preserves inner sliders/forms/buttons & vertical scroll)
+    // Horizontal swipe gesture (preserves inner sliders/forms/buttons/code selection & vertical scroll)
     let startX = null, startY = null, dragging = false, dx = 0, tStart = 0;
     const onDown = (x, y, target) => {
-      if (target?.closest?.('a, button, input, select, textarea, label, form')) return;
+      if (target?.closest?.('a, button, input, select, textarea, label, form, pre, .wb-ilog, table')) return;
       startX = x; startY = y; dragging = false; dx = 0; tStart = performance.now();
     };
     const onMove = (x, y, cancelEvent) => {
@@ -2292,7 +2450,6 @@
       }
     }, { passive: false });
 
-    let runTimer = 0;
     runBtn?.addEventListener('click', () => {
       clearTimeout(runTimer);
       steps.forEach(s => s.classList.remove('is-done'));
@@ -2302,10 +2459,11 @@
       const tick = () => {
         if (stepIdx > 0) steps[stepIdx - 1]?.classList.add('is-done');
         if (stepIdx < steps.length) {
-          setActive(stepIdx);
+          setActive(stepIdx, true);
           stepIdx += 1;
           runTimer = setTimeout(tick, reduced ? 40 : 480);
         } else {
+          runTimer = 0;
           steps[steps.length - 1]?.classList.add('is-done');
           runBtn.classList.remove('running');
           runBtn.textContent = '✓ Trace Complete · Replay';
@@ -2320,29 +2478,23 @@
       if (typeof stageIdx === 'number') setActive(stageIdx);
       warm(doorIdx);
       if (MOB.matches) {
-        setTimeout(() => { location.href = ROUTES[doorIdx]; }, 80);
+        setTimeout(() => { location.href = `${ROUTES[doorIdx]}?theme=${getMode()}`; }, 80);
         return;
       }
       setTimeout(() => {
         pick(doorIdx);
-        if (frameReady) {
-          wallv.classList.add('on');
-          document.body.classList.add('has-overlay');
-          $('#cord')?.classList.add('away');
-          $('.hdr')?.classList.add('away');
-          requestAnimationFrame(() => {
-            inWall = true;
-            wallv.classList.add('live');
-            try { history.pushState({ wall: 1 }, '', ROUTES[doorIdx]); pushed = true; } catch (e) { pushed = false; }
-            document.title = TITLES[doorIdx] + ' — Dev Patel';
-            try { frame.contentWindow?.postMessage({ wall: 'enter', mode: getMode(), theme: getMode() }, SAME_ORIGIN); frame.contentWindow?.focus(); } catch (e) {}
-          });
-        } else {
-          veil.className = 'veil veil--glow';
-          veil.style.clipPath = 'none';
-          veil.hidden = false;
-          requestAnimationFrame(() => { location.href = ROUTES[doorIdx]; });
-        }
+        wallv.classList.add('on');
+        document.body.classList.add('has-overlay');
+        if (!wallv.dataset.scrollLocked) { wallv.dataset.scrollLocked = '1'; stopScroll(); }
+        $('#cord')?.classList.add('away');
+        $('.hdr')?.classList.add('away');
+        requestAnimationFrame(() => {
+          inWall = true;
+          wallv.classList.add('live');
+          try { history.pushState({ wall: 1, door: doorIdx }, '', ROUTES[doorIdx]); pushed = true; } catch (e) { pushed = false; }
+          document.title = TITLES[doorIdx] + ' — Dev Patel';
+          try { frame?.contentWindow?.postMessage({ wall: 'enter', mode: getMode(), theme: getMode() }, SAME_ORIGIN); frame?.contentWindow?.focus(); } catch (e) {}
+        });
       }, reduced ? 0 : 100);
     }
 
@@ -2357,12 +2509,12 @@
       const doorIdx = Math.max(0, Math.min(ROUTES.length - 1, Number(i) || 0));
       const stageIdx = Math.max(0, STAGES.findIndex(s => s.door === doorIdx));
       if (busy || inWall) return;
-      if (MOB.matches) { location.href = ROUTES[doorIdx]; return; }
+      if (MOB.matches) { location.href = `${ROUTES[doorIdx]}?theme=${getMode()}`; return; }
       const top = sec.getBoundingClientRect().top + pageYOffset;
       if (Math.abs(pageYOffset - top) > 80) scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
       warm(doorIdx);
       setActive(stageIdx);
-      setTimeout(() => enter(doorIdx, stageIdx), reduced ? 0 : 320);
+      setTimeout(() => enter(doorIdx, stageIdx), reduced ? 0 : 160);
     };
 
     function leaveWall() {
@@ -2373,9 +2525,10 @@
       try { frame?.contentWindow?.postMessage({ wall: 'exit' }, SAME_ORIGIN); } catch (e) {}
       setTimeout(() => {
         wallv.classList.remove('on');
+        if (wallv.dataset.scrollLocked) { delete wallv.dataset.scrollLocked; startScroll(); }
         $('#cord')?.classList.remove('away');
         $('.hdr')?.classList.remove('away');
-        if (!document.querySelector('.modal:not([hidden])')) document.body.classList.remove('has-overlay');
+        if (!document.querySelector('.modal:not([hidden]), .holo:not([hidden]), .navm:not([hidden])')) document.body.classList.remove('has-overlay');
         busy = false;
         steps[activeIdx]?.focus({ preventScroll: true });
         if (afterLeave) { const f = afterLeave; afterLeave = null; setTimeout(f, 40); }
@@ -2385,8 +2538,13 @@
     addEventListener('message', e => {
       if (location.origin !== 'null' && e.origin !== location.origin) return;
       if (e.source !== frame?.contentWindow || !e.data || typeof e.data !== 'object') return;
+      if (e.data.wall === 'roomMode') {
+        setMode(e.data.mode === 'light' ? 'light' : 'dark', false);
+        return;
+      }
       if (e.data.wall === 'go') {
-        if (typeof e.data.switchDoor === 'number' && e.data.switchDoor !== cur) {
+        if (typeof e.data.switchDoor === 'number') {
+          if (e.data.switchDoor === cur) return;
           const targetIdx = e.data.switchDoor;
           afterLeave = () => window.openDoor(targetIdx);
         } else if (e.data.to) {
@@ -2399,15 +2557,27 @@
       } else if (e.data.wall !== 'close') return;
       if (pushed) { pushed = false; history.back(); } else leaveWall();
     });
-    addEventListener('popstate', () => { if (inWall && !(history.state && history.state.wall)) { pushed = false; leaveWall(); } });
+    addEventListener('popstate', () => {
+      if (inWall && !(history.state && history.state.wall)) { pushed = false; leaveWall(); }
+      else if (!inWall && history.state && history.state.wall) {
+        try { history.replaceState(null, '', ROOT_BASE); } catch (_) {}
+      }
+    });
     addEventListener('pageshow', () => {
       busy = false; inWall = false; pushed = false; afterLeave = null;
+      if (wallv.dataset.scrollLocked) { delete wallv.dataset.scrollLocked; startScroll(); }
       wallv.classList.remove('on', 'live');
       veil.hidden = true;
       $('#cord')?.classList.remove('away'); $('.hdr')?.classList.remove('away');
+      if (!document.querySelector('.modal:not([hidden]), .holo:not([hidden]), .navm:not([hidden])')) document.body.classList.remove('has-overlay');
       document.title = DOC_TITLE;
     });
-    addEventListener('keydown', e => { if (e.key === 'Escape' && inWall && modal.hidden && navm.hidden) { if (pushed) { pushed = false; history.back(); } else leaveWall(); } });
+    addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || !inWall) return;
+      if (layerStack.length || document.querySelector('.modal:not([hidden]), .holo:not([hidden]), .navm:not([hidden])')) return;
+      e.preventDefault();
+      if (pushed) { pushed = false; history.back(); } else leaveWall();
+    });
 
     const hashSlug = SLUGS.indexOf(decodeURIComponent(location.hash.slice(1)));
     if (hashSlug >= 0) {
@@ -2493,13 +2663,17 @@
       const p = (y - firstY) / Math.max(1, lastY - firstY);
       sec.style.setProperty('--p', p.toFixed(4));
       let i = 0;
-      for (let k = 0; k < N; k++) if (lr.top + list.offsetTop + chs[k].offsetTop < mid + 40) i = k;
+      for (let k = 0; k < N; k++) {
+        const chMark = list.offsetTop + chs[k].offsetTop + chs[k].firstElementChild.offsetTop - 16;
+        if ((mid - lr.top) >= chMark) i = k;
+      }
       show(i);
-      if (innerWidth >= 1024 && !reduced) tunnel(p);
+      if (innerWidth >= 768 && !reduced) tunnel(p);
     }
     const q = () => { if (!raf) raf = requestAnimationFrame(update); };
     addEventListener('scroll', q, { passive: true });
     addEventListener('resize', () => { measure(); q(); });
+    if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); q(); }).observe(document.body);
     new MutationObserver(() => { readRgb(); q(); }).observe(root, { attributes: true, attributeFilter: ['data-mode'] });
     readRgb(); measure(); show(0); update();
     document.fonts?.ready.then(() => { measure(); q(); });
@@ -2524,20 +2698,21 @@
       const upd = () => {
         raf = 0;
         const max = document.documentElement.scrollHeight - innerHeight, y = scrollY;
-        const bot = $('.sf__bot');
-        const vis = y > innerHeight * .75 && !(bot && bot.getBoundingClientRect().top < innerHeight - 8);
+        const sfTop = $('.sf')?.getBoundingClientRect().top ?? 9999;
+        const heroBot = $('#home')?.getBoundingClientRect().bottom ?? 0;
+        const vis = y > innerHeight * .75 && sfTop > innerHeight - 20;
         if (tt) {
           tt.classList.toggle('show', vis);
           document.body.classList.toggle('has-totop', !!vis);
           tt.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
           tt.dataset.on = getMode() === 'dark' ? 'dark' : 'light';
         }
-        const sfTop = $('.sf')?.getBoundingClientRect().top ?? 9999;
-        if (fab) fab.classList.toggle('show', y > 220 && sfTop > innerHeight - 60);
+        if (fab) fab.classList.toggle('show', heroBot < innerHeight * .58 && sfTop > innerHeight - 20);
       };
       const q = () => { if (!raf) raf = requestAnimationFrame(upd); };
       addEventListener('scroll', q, { passive: true });
       addEventListener('resize', q);
+      if ('ResizeObserver' in window) new ResizeObserver(q).observe(document.body);
       new MutationObserver(q).observe(root, { attributes: true, attributeFilter: ['data-mode'] });
       upd();
       tt?.addEventListener('click', () => scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }));
@@ -2566,18 +2741,23 @@
     }
     const spin = on => { cancelAnimationFrame(loop); loop = 0; if (on) { t0 = performance.now(); loop = requestAnimationFrame(step); } };
 
+    let holoLastFocus = null;
     function show() {
+      holoLastFocus = document.activeElement;
       isOpen = true;
       hc.classList.remove('flip');
-      openLayer(layer, hide);
+      openLayer(layer, () => hide());
       spin(true);
       startSparks(true);
       setTimeout(() => hc.focus(), 100);
     }
     window.openHolo = show;
-    function hide() {
+    function hide(afterFn) {
       isOpen = false; spin(false); startSparks(false);
-      closeLayer(layer, () => open?.focus());
+      closeLayer(layer, () => {
+        if (typeof afterFn === 'function') afterFn();
+        else (holoLastFocus || open)?.focus?.({ preventScroll: true });
+      });
     }
 
     const sparkCv = $('#holoSparks');
@@ -2591,21 +2771,24 @@
       a: 0.28 + (idx % 4) * 0.16,
       ph: idx * 0.8
     }));
-    let sparkRaf = 0, sparkLast = 0;
+    let sparkRaf = 0, sparkLast = 0, fitSparks = null;
     function startSparks(on) {
       cancelAnimationFrame(sparkRaf); sparkRaf = 0;
+      if (fitSparks) { removeEventListener('resize', fitSparks); fitSparks = null; }
       if (!on || !sparkCtx || reduced) return;
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      const fit = () => {
+      fitSparks = () => {
         if (!sparkCv) return;
+        const dpr = Math.min(devicePixelRatio || 1, 2);
         sparkCv.width = Math.max(1, Math.round(innerWidth * dpr));
         sparkCv.height = Math.max(1, Math.round(innerHeight * dpr));
       };
-      fit();
+      fitSparks();
+      addEventListener('resize', fitSparks, { passive: true });
       sparkLast = performance.now();
       sparkRaf = requestAnimationFrame(function drawSparks(now) {
         if (!isOpen) return;
         const dt = Math.min(.05, (now - sparkLast) / 1000); sparkLast = now;
+        const dpr = Math.min(devicePixelRatio || 1, 2);
         const w = sparkCv.width, h = sparkCv.height;
         sparkCtx.clearRect(0, 0, w, h);
         for (const m of motes) {
@@ -2625,12 +2808,15 @@
     }
 
     layer.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' && !from) return;
       const r = hc.getBoundingClientRect(); if (!r.width) return;
       const u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
       if (u < -.35 || u > 1.35 || v < -.35 || v > 1.35) { held = false; tx = ty = 0; return; }
       held = true; tx = clamp((u - .5) * 2); ty = clamp((v - .5) * 2);
     }, { passive: true });
     layer.addEventListener('pointerleave', () => { held = false; tx = ty = 0; });
+    layer.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') { held = false; tx = ty = 0; } });
+    layer.addEventListener('pointercancel', () => { held = false; tx = ty = 0; });
 
     let from = null;
     hc.addEventListener('pointerdown', e => { from = [e.clientX, e.clientY]; });
@@ -2642,8 +2828,8 @@
     layer.addEventListener('click', e => { if (e.target === layer) hide(); });
     open?.addEventListener('click', e => { e.stopPropagation(); show(); });
     fig?.addEventListener('click', e => { if (!e.target.closest('.fig__card')) show(); });
-    $('#holoClose')?.addEventListener('click', hide);
-    $('#holoResumes')?.addEventListener('click', () => { hide(); setTimeout(openResumeModal, 240); });
+    $('#holoClose')?.addEventListener('click', () => hide());
+    $('#holoResumes')?.addEventListener('click', () => hide(() => openResumeModal()));
 
     // Offline ISO-18004 SVG QR Code (Ver 1-4 Byte Mode L) + 1-Click .vcf Contact Card
     function buildQrSvg(text) {
@@ -3156,9 +3342,10 @@
       if (lensKey && RESUME_TRACKS[lensKey]) selectResumeTrack(lensKey);
     }
 
-    let streamTimer = 0;
+    let streamTimer = 0, finishStream = null;
     function appendMessage(res, userLabel, instant = false) {
-      clearInterval(streamTimer);
+      if (streamTimer) { clearInterval(streamTimer); streamTimer = 0; finishStream?.(); }
+      finishStream = null;
       let uEl = null;
       if (userLabel) {
         uEl = document.createElement('div');
@@ -3203,6 +3390,7 @@
       log.appendChild(b);
 
       const finish = () => {
+        finishStream = null;
         pEl.replaceChildren(buildFormattedFragment(res.text));
         if (res.skills?.length) {
           const skWrap = document.createElement('div');
@@ -3299,7 +3487,7 @@
         dlA.setAttribute('aria-label', `Download ${r.title} PDF`); dlA.textContent = '↓';
         const allBtn = document.createElement('button');
         allBtn.type = 'button'; allBtn.className = 'cp-btn-sec'; allBtn.textContent = 'All 3';
-        allBtn.addEventListener('click', () => { closeCopilot(); setTimeout(() => openResumeModal(primaryKey), 240); });
+        allBtn.addEventListener('click', () => closeCopilot(() => openResumeModal(primaryKey)));
         acts.append(prevA, dlA, allBtn);
         rowTop.append(info, acts);
         dock.appendChild(rowTop);
@@ -3310,15 +3498,14 @@
           const dBtn = document.createElement('button');
           dBtn.type = 'button'; dBtn.className = 'cp-door-btn';
           dBtn.textContent = `Open ${DOORS[res.door].label} ↗`;
-          dBtn.addEventListener('click', () => { closeCopilot(); setTimeout(() => window.openDoor?.(res.door), 240); });
+          dBtn.addEventListener('click', () => closeCopilot(() => window.openDoor?.(res.door)));
           rowNav.appendChild(dBtn);
         }
         const hireBtn = document.createElement('button');
         hireBtn.type = 'button'; hireBtn.className = 'cp-btn-sec';
         hireBtn.textContent = 'Schedule Interview →';
         hireBtn.addEventListener('click', () => {
-          closeCopilot();
-          setTimeout(() => window.openContactForRole?.(MODAL_ROLES[primaryKey] || MODAL_ROLES.aiml), 240);
+          closeCopilot(() => window.openContactForRole?.(MODAL_ROLES[primaryKey] || MODAL_ROLES.aiml));
         });
         rowNav.appendChild(hireBtn);
         dock.appendChild(rowNav);
@@ -3344,13 +3531,14 @@
       };
 
       if (instant || reduced) { finish(); return; }
+      finishStream = finish;
       const words = res.text.replace(/[*`]/g, '').split(' ');
       let wi = 0;
       streamTimer = setInterval(() => {
         wi = Math.min(words.length, wi + 4);
         pEl.textContent = words.slice(0, wi).join(' ');
         log.scrollTop = Math.max(0, b.offsetTop - 8);
-        if (wi >= words.length) { clearInterval(streamTimer); finish(); }
+        if (wi >= words.length) { clearInterval(streamTimer); streamTimer = 0; finish(); }
       }, 18);
     }
 
@@ -3364,6 +3552,17 @@
     }
 
     let initialized = false, cpLastFocus = null;
+    let isPlayingAudio = false, activeUtter = null, audioWatchdog = 0;
+    function stopSpeechPitch() {
+      clearInterval(audioWatchdog); audioWatchdog = 0;
+      activeUtter = null;
+      isPlayingAudio = false;
+      try { window.speechSynthesis?.cancel(); } catch (_) {}
+      const btn = $('#cpAudioPitch');
+      btn?.classList.remove('playing');
+      if (btn) btn.querySelector('span').textContent = '▶ 60s Brief';
+    }
+
     function openCopilot(presetKey) {
       cpLastFocus = document.activeElement;
       if (!initialized) {
@@ -3375,62 +3574,65 @@
       } else if (presetKey) {
         runPreset(presetKey, false);
       }
-      openLayer(modalEl, closeCopilot);
-      setTimeout(() => inp?.focus(), 140);
+      openLayer(modalEl, () => closeCopilot());
+      setTimeout(() => inp?.focus(), 100);
     }
-    function closeCopilot() {
-      clearInterval(streamTimer);
-      closeLayer(modalEl, () => cpLastFocus?.focus?.({ preventScroll: true }));
+    function closeCopilot(afterFn) {
+      if (streamTimer) { clearInterval(streamTimer); streamTimer = 0; finishStream?.(); }
+      finishStream = null;
+      stopSpeechPitch();
+      closeLayer(modalEl, () => {
+        if (typeof afterFn === 'function') afterFn();
+        else cpLastFocus?.focus?.({ preventScroll: true });
+      });
     }
     window.openCopilot = openCopilot;
 
     document.querySelectorAll('[data-copilot]').forEach(b => b.addEventListener('click', () => openCopilot()));
-    modalEl.addEventListener('click', closeCopilot);
+    modalEl.addEventListener('click', () => closeCopilot());
     panel?.addEventListener('click', e => e.stopPropagation());
-    $('#cpClose')?.addEventListener('click', closeCopilot);
-    $('#cpHoloBtn')?.addEventListener('click', () => { closeCopilot(); setTimeout(() => window.openHolo?.(), 240); });
+    $('#cpClose')?.addEventListener('click', () => closeCopilot());
+    $('#cpHoloBtn')?.addEventListener('click', () => closeCopilot(() => window.openHolo?.()));
     modalEl.querySelectorAll('.cp-lens').forEach(b => b.addEventListener('click', () => runPreset(`role:${b.dataset.cpLens}`, false)));
     modalEl.querySelectorAll('.cp-chip').forEach(b => b.addEventListener('click', () => {
       if (b.id === 'cpAutopilot') {
-        closeCopilot();
-        setTimeout(() => {
-          window.openDoor?.(3); // Autonomous walk-through into Door 04: GenAI & RAG
-        }, 320);
+        closeCopilot(() => window.openDoor?.(3));
         return;
       }
       runPreset(b.dataset.cpQ, false);
     }));
 
-    let isPlayingAudio = false;
     $('#cpAudioPitch')?.addEventListener('click', () => {
       const btn = $('#cpAudioPitch');
-      if (!('speechSynthesis' in window)) {
+      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
         if (btn) btn.querySelector('span').textContent = 'No Audio';
         return;
       }
       if (isPlayingAudio) {
-        window.speechSynthesis.cancel();
-        isPlayingAudio = false;
-        btn?.classList.remove('playing');
-        if (btn) btn.querySelector('span').textContent = '▶ 60s Brief';
+        stopSpeechPitch();
         return;
       }
-      window.speechSynthesis.cancel();
+      stopSpeechPitch();
       const pitchText = "Dev Patel is an AI, ML, and Data Engineer based in Ahmedabad, graduating with B.Tech CSE from Parul University. His flagship systems include Multi-Domain Defect Vision using PyTorch ResNet18, Grad-CAM, and ONNX Runtime achieving 0.9912 Test PR-AUC at 97.3 percent precision and 94.1 percent recall, Fraud Detection FastAPI MLOps with 0.9581 Test PR-AUC and Docker CI, and HealthGuard Claim Triage using LangGraph human-in-the-loop and BM25 plus ChromaDB retrieval. He also brings a 500K-row Data Science internship at Prodigy InfoTech, 4-page Crop Executive Power BI, and 3NF MySQL analytics, available immediately with zero notice.";
-      const utter = new SpeechSynthesisUtterance(pitchText);
+      const utter = activeUtter = new SpeechSynthesisUtterance(pitchText);
       utter.rate = 1.04;
       utter.pitch = 1.0;
-      utter.onstart = () => {
-        isPlayingAudio = true;
-        btn?.classList.add('playing');
-        if (btn) btn.querySelector('span').textContent = '■ Stop';
-      };
-      utter.onend = utter.onerror = () => {
-        isPlayingAudio = false;
-        btn?.classList.remove('playing');
-        if (btn) btn.querySelector('span').textContent = '▶ 60s Brief';
-      };
-      window.speechSynthesis.speak(utter);
+      isPlayingAudio = true;
+      btn?.classList.add('playing');
+      if (btn) btn.querySelector('span').textContent = '■ Stop';
+      utter.onend = utter.onerror = () => { if (activeUtter === utter) stopSpeechPitch(); };
+      const tStarted = performance.now();
+      audioWatchdog = setInterval(() => {
+        if (!isPlayingAudio) { stopSpeechPitch(); return; }
+        if (performance.now() - tStarted > 900 && !window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+          stopSpeechPitch();
+        }
+      }, 450);
+      try {
+        window.speechSynthesis.speak(utter);
+      } catch (_) {
+        stopSpeechPitch();
+      }
     });
 
     formEl?.addEventListener('submit', async e => {
@@ -3440,11 +3642,11 @@
       inp.value = '';
       modalEl.querySelectorAll('.cp-chip').forEach(c => c.classList.remove('active'));
       const low = q.toLowerCase();
-      if (/\b(why\s+(should\s+(we|i)\s+)?hire|why\s+dev|strength|value|standout|whyhire)\b/.test(low)) {
+      if (q.length <= 75 && !/\n/.test(q) && /\b(why\s+(should\s+(we|i)\s+)?hire|why\s+dev|standout|whyhire)\b/.test(low)) {
         runPreset('whyhire', false);
         return;
       }
-      if (/\b(tradeoff|trade-off|leakage|interview|cross.?question|weakness|challenge)\b/.test(low)) {
+      if (q.length <= 75 && !/\n/.test(q) && /\b(tradeoff|trade-off|leakage|cross.?question|interview\s+q)\b/.test(low)) {
         runPreset('qna', false);
         return;
       }
@@ -3477,7 +3679,7 @@
       appendMessage(res, q, false);
     });
 
-    copyBriefBtn?.addEventListener('click', () => {
+    copyBriefBtn?.addEventListener('click', async () => {
       const brief = [
         'DEV PATEL — AI/ML Engineer | Data Scientist | Data Analyst',
         'Education: B.Tech CSE (Parul University, 2022–2025) | Diploma CE (Growmore, 2019–2022)',
@@ -3488,17 +3690,19 @@
         'Contact: devpatel846211@gmail.com | +91 93289 77322 | github.com/Devpatel7777',
         `Portfolio & PDFs: ${location.origin && location.origin !== 'null' ? location.origin : ''}/?role=aiml`
       ].join('\n');
-      navigator.clipboard?.writeText(brief).then(() => {
-        const prev = copyBriefBtn.textContent;
-        copyBriefBtn.textContent = 'Copied Brief ✓';
-        setTimeout(() => { copyBriefBtn.textContent = prev; }, 1800);
-      }).catch(() => {});
+      const ok = await copyText(brief);
+      const prev = copyBriefBtn.textContent;
+      copyBriefBtn.textContent = ok ? 'Copied Brief ✓' : 'Copy unavailable';
+      setTimeout(() => { copyBriefBtn.textContent = prev; }, 1800);
     });
 
     addEventListener('keydown', e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        if (modalEl.hidden) openCopilot(); else closeCopilot();
+        if (!modalEl.hidden) { closeCopilot(); return; }
+        const openModalTop = document.querySelector('.modal:not([hidden]), .holo:not([hidden]), .navm:not([hidden])');
+        if (openModalTop) closeLayer(openModalTop, () => openCopilot());
+        else openCopilot();
       }
     });
   })();
@@ -3507,7 +3711,7 @@
   (function pageLoader() {
     const loader = $('#loader');
     const seen = (() => { try { return sessionStorage.getItem('dev-seen'); } catch (e) { return null; } })();
-    const hashJump = ['#works', '#projects', '#about', '#credentials', '#contact'].includes(location.hash);
+    const hashJump = ['#works', '#projects', '#about', '#credentials', '#contact', '#power-bi', '#sql-analytics', '#machine-learning', '#genai-agents'].includes(location.hash);
     if (!loader || reduced || seen || hashJump) {
       loader?.remove();
       document.body.classList.add('ready');
@@ -3774,8 +3978,11 @@
     };
 
     let lastProjBtn = null;
-    function closeProjModal() {
-      closeLayer(pm, () => lastProjBtn?.focus?.({ preventScroll: true }));
+    function closeProjModal(afterFn) {
+      closeLayer(pm, () => {
+        if (typeof afterFn === 'function') afterFn();
+        else lastProjBtn?.focus?.({ preventScroll: true });
+      });
     }
     function openProjModal(p) {
       if (!pm) return;
@@ -3807,21 +4014,18 @@
         const hasStage = typeof p.workStage === 'number';
         roomBtn.hidden = !hasDoor && !hasStage;
         roomBtn.textContent = hasDoor ? 'Open Interactive Room →' : 'Open Live Sandbox →';
-        roomBtn.onclick = () => {
-          closeProjModal();
-          setTimeout(() => hasDoor ? window.openDoor?.(p.door) : window.openWorkStage?.(p.workStage), 360);
-        };
+        roomBtn.onclick = () => closeProjModal(() => hasDoor ? window.openDoor?.(p.door) : window.openWorkStage?.(p.workStage));
       }
-      openLayer(pm, closeProjModal);
+      openLayer(pm, () => closeProjModal());
       setTimeout(() => $('#pmClose')?.focus(), 80);
     }
     window.openProjectCase = id => {
       const p = PROJECTS.find(x => x.id === id);
       if (p) openProjModal(p);
     };
-    pm?.addEventListener('click', closeProjModal);
+    pm?.addEventListener('click', () => closeProjModal());
     pmPanel?.addEventListener('click', e => e.stopPropagation());
-    $('#pmClose')?.addEventListener('click', closeProjModal);
+    $('#pmClose')?.addEventListener('click', () => closeProjModal());
 
     const btns = [...filtersEl.querySelectorAll('[data-proj-filter]')];
     btns.forEach(b => b.addEventListener('click', () => {
@@ -3832,17 +4036,26 @@
         x.setAttribute('aria-selected', String(on));
       });
       renderGrid(cat);
+      dispatchEvent(new Event('scroll'));
     }));
     renderGrid('all');
   })();
 
-  /* ---------- Certificates Filter & Mobile Collapse Toggle ---------- */
+  /* ---------- Certificates Filter & Expand/Collapse Toggle ---------- */
   (function initCertsFilter() {
     const sec = $('#credentials'), grid = $('#certsGrid');
     const btns = [...document.querySelectorAll('[data-cert-filter]')];
     const moreWrap = $('#certsMoreWrap'), moreBtn = $('#certsMoreBtn');
     if (!sec || !grid || !btns.length) return;
     const cards = [...grid.querySelectorAll('.cert')];
+
+    const syncMoreBtn = () => {
+      const exp = sec.dataset.expanded === '1';
+      if (moreBtn) {
+        moreBtn.setAttribute('aria-expanded', String(exp));
+        moreBtn.textContent = exp ? 'Show fewer certificates ↑' : 'Show all 8 certificates ↓';
+      }
+    };
 
     const applyFilter = cat => {
       sec.dataset.filter = cat;
@@ -3854,14 +4067,16 @@
       cards.forEach(c => {
         c.hidden = (cat !== 'all' && c.dataset.cat !== cat);
       });
-      if (moreWrap) moreWrap.hidden = (cat !== 'all' || sec.dataset.expanded === '1');
+      if (moreWrap) moreWrap.hidden = (cat !== 'all');
+      syncMoreBtn();
+      dispatchEvent(new Event('scroll'));
     };
 
     btns.forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.certFilter || 'all')));
     moreBtn?.addEventListener('click', () => {
-      sec.dataset.expanded = '1';
-      moreBtn.setAttribute('aria-expanded', 'true');
-      if (moreWrap) moreWrap.hidden = true;
+      sec.dataset.expanded = sec.dataset.expanded === '1' ? '0' : '1';
+      syncMoreBtn();
+      dispatchEvent(new Event('scroll'));
     });
   })();
 })();

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-mode="dark" lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../rooms/room.css?v=3.7" />
+  <link rel="stylesheet" href="../rooms/room.css?v=3.8" />
 </head>
 <body>
   <header class="rn">
@@ -39,7 +39,10 @@
       <a class="rn__pill" href="../machine-learning/" data-door="2">ML Models</a>
       <a class="rn__pill" href="../genai-agents/" data-door="3">GenAI &amp; RAG</a>
     </nav>
-    <a class="rbtn" href="../assets/resumes/Dev_Patel_Data_Analyst_Resume.pdf" target="_blank" rel="noopener noreferrer">Analyst Resume ↗</a>
+    <div class="rn__actions">
+      <button type="button" class="rn__theme" id="roomThemeBtn" aria-label="Switch Light / Dark mode">Light Mode</button>
+      <a class="rbtn" href="../assets/resumes/Dev_Patel_Data_Analyst_Resume.pdf" target="_blank" rel="noopener noreferrer">Analyst Resume ↗</a>
+    </div>
   </header>
 
   <main class="wrap">
@@ -255,7 +258,7 @@ RETURN DIVIDE([Net Revenue] - Prev, Prev)</pre>
     </section>
   </main>
 
-  <script src="../rooms/room.js?v=3.7"></script>
+  <script src="../rooms/room.js?v=3.8"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
