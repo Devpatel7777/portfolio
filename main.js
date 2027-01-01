@@ -2517,17 +2517,6 @@
     });
     fitWord(); addEventListener('resize', fitWord); document.fonts?.ready.then(fitWord);
 
-    const sfw = $('.sfw');
-    const above = () => {
-      if (!sfw) return;
-      const prev = sfw.previousElementSibling;
-      const bg = getComputedStyle(document.body).backgroundColor;
-      sfw.style.setProperty('--above', prev ? getComputedStyle(document.body).backgroundColor : bg);
-      sfw.classList.toggle('sfw--dark', getMode() === 'dark');
-    };
-    above(); addEventListener('resize', above);
-    new MutationObserver(above).observe(root, { attributes: true, attributeFilter: ['data-mode'] });
-
     const tt = $('#totop'), fab = $('#aiFab');
     if (tt || fab) {
       if (tt) tt.style.setProperty('--len', (2 * Math.PI * 24).toFixed(2));

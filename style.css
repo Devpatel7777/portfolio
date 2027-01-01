@@ -90,6 +90,7 @@ html[data-mode="dark"] {
 
 html {
   background: #1A1818;
+  color-scheme: dark;
   color: var(--foreground);
   font-family: 'Onest', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   line-height: 1.5;
@@ -98,7 +99,7 @@ html {
   overscroll-behavior-y: none;
   scroll-behavior: auto;
 }
-html:not([data-mode="dark"]) { background: #E8E4E0; }
+html:not([data-mode="dark"]) { background: #E8E4E0; color-scheme: light; }
 
 body {
   margin: 0;
@@ -2070,15 +2071,14 @@ html:not([data-mode="dark"]) .cert__org { color: #8A5A12; }
 .certs__more:active { transform: scale(.965); transition-duration: .08s; }
 
 /* ---------- Footer ---------- */
-.sfw { position: relative; z-index: 2; background: var(--above, transparent); margin-top: -32px; }
-.sfw--dark .sf { box-shadow: inset 0 1px 0 rgba(232, 228, 224, .12); }
+.sfw { position: relative; z-index: 2; background: transparent; margin-top: -32px; }
 
 .sf {
   --sf-bg: #1A1818; --sf-fg: #E8E4E0; --sf-rgb: 232, 228, 224; --sf-acc: #C4B0B0;
   position: relative; z-index: 2; background: var(--sf-bg); color: var(--sf-fg);
   border-radius: 2rem 2rem 0 0; overflow: hidden; margin-bottom: 0;
 }
-html[data-mode="dark"] .sf { --sf-bg: #0F0E0E; box-shadow: inset 0 1px 0 rgba(232, 228, 224, .1); }
+html[data-mode="dark"] .sf { --sf-bg: #0F0E0E; box-shadow: inset 0 1px 0 rgba(232, 228, 224, .12); }
 
 .sf__in { position: relative; z-index: 1; max-width: 88rem; margin: 0 auto; padding: 5.5rem 1.25rem 1.75rem; }
 @media (min-width: 1024px) { .sf__in { padding: 7rem 5.5rem 2rem; } }
