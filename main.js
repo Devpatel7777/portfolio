@@ -175,7 +175,7 @@
     aiml: {
       idx: 'TRACK 01 · 1-PAGE PDF',
       title: 'AI / ML & GenAI Engineer',
-      desc: 'Fraud Detection FastAPI MLOps (0.9581 PR-AUC, Docker CI), Manufacturing Defect Vision (ResNet18, Grad-CAM, 0.9912 PR-AUC, ONNX 22.66ms), HealthGuard Claim Triage (LangGraph HITL + BM25/Chroma), Campus RAG (9 pytest), and Prodigy 500K EDA.',
+      desc: 'Multi-Domain Defect Vision (PyTorch ResNet18, Grad-CAM, 0.9912 PR-AUC, ONNX 22.66ms), Fraud Detection FastAPI MLOps (0.9581 PR-AUC, Docker CI), HealthGuard Claim Triage (LangGraph HITL + BM25/Chroma), Campus RAG (9 pytest), and Prodigy 500K EDA.',
       tags: ['PyTorch & ONNX', 'LangGraph HITL', 'FastAPI MLOps', 'ChromaDB & RAG', 'Docker · CI'],
       url: 'assets/resumes/Dev_Patel_AI_ML_Resume.pdf',
       file: 'Dev_Patel_AI_ML_Resume.pdf'
@@ -183,16 +183,16 @@
     ds: {
       idx: 'TRACK 02 · 1-PAGE PDF',
       title: 'Data Scientist',
-      desc: 'Credit Card Fraud Detection (60/20/20 leak-free split, 0.9581 PR-AUC, 89.5% recall), 500K-row US Accidents + 4 Kaggle datasets EDA (~121K rows) at Prodigy InfoTech, plus 22-class Crop ML.',
-      tags: ['Scikit-learn', 'Pandas & NumPy', '60/20/20 Split', '5-Set EDA', 'MySQL'],
+      desc: 'Multi-Domain Defect Vision (224-tile leak-free split, 0.9912 PR-AUC), Credit Card Fraud Detection (60/20/20 split, 0.9581 PR-AUC, 89.5% recall), 500K-row US Accidents + 4 Kaggle datasets EDA (~121K rows) at Prodigy InfoTech, and 22-class Crop ML (99.45% CV).',
+      tags: ['Scikit-learn', 'PyTorch & ONNX', '60/20/20 Split', '5-Set EDA', 'MySQL 3NF'],
       url: 'assets/resumes/Dev_Patel_Data_Scientist_Resume.pdf',
       file: 'Dev_Patel_Data_Scientist_Resume.pdf'
     },
     analyst: {
       idx: 'TRACK 03 · 1-PAGE PDF',
       title: 'Data Analyst & BI',
-      desc: 'Power BI Star Schema (4 report views) with DAX YoY time-intelligence, normalized MySQL queries & TATA/Deloitte simulations.',
-      tags: ['Power BI', 'DAX', 'MySQL 3NF', 'Window Functions', 'Python EDA'],
+      desc: '4-page Crop Executive Power BI (crop_executive.pbix, AVERAGE() DAX, Temp What-If) & Retail Sales Star Schema (844.02K sales, 253.21K profit, 1K orders), 6-table 3NF MySQL queries, Prodigy 500K EDA & TATA/Deloitte simulations.',
+      tags: ['Power BI (.pbix)', 'AVERAGE() & YoY DAX', 'MySQL 3NF', 'Window Functions', 'Python EDA'],
       url: 'assets/resumes/Dev_Patel_Data_Analyst_Resume.pdf',
       file: 'Dev_Patel_Data_Analyst_Resume.pdf'
     }
