@@ -65,12 +65,12 @@
   /* ---------- One-Click Architecture Diagram & Live Metrics Modal ---------- */
   const ARCH_SPECS = {
     powerbi: {
-      eyebrow: 'DOOR 01 · CROP EXECUTIVE PBIX & SALES STAR SCHEMA',
+      eyebrow: 'ROOM 04 · CROP EXECUTIVE PBIX & SALES STAR SCHEMA',
       title: 'Crop Executive BI (4 Pages) & Sales DAX Engine',
       steps: [
         ['01 / Crop Ingestion', 'crop_executive.pbix · 2,200 Rows (22 Balanced Crops)'],
         ['02 / DAX Repair', 'AVERAGE() Measures Replacing Raw SUM() Distortions'],
-        ['03 / What-If & Tooltip', 'Temp Input Parameter · 7 Slicers · Report Tooltip'],
+        ['03 / Crop Finder', '7-Slider Suitability Explorer & Hover Crop Tooltip'],
         ['04 / Retail Sales', 'power_bi_final_project_.pbix · 844.02K Sales / 1K Orders']
       ],
       metrics: [
@@ -81,39 +81,39 @@
       ]
     },
     sql: {
-      eyebrow: 'DOOR 02 · RELATIONAL & MULTI-DATASET EDA',
-      title: 'Normalized MySQL Schema & 5-Dataset Audit',
+      eyebrow: 'ROOM 03 · RELATIONAL & MULTI-DATASET EDA',
+      title: 'Normalized 7-Table MySQL Schema & 5-Dataset Audit',
       steps: [
-        ['01 / Raw Datasets', '500K-Row Accidents + 4 Kaggle Sets'],
+        ['01 / Raw Datasets', '500K-Row Accidents + 4 Datasets (~121K Rows)'],
         ['02 / Pandas Audit', 'Headers, Medians & IQR Bounds'],
-        ['03 / InnoDB 3NF', 'Normalized Tables + Foreign Keys'],
+        ['03 / InnoDB 3NF', '7 Normalized Tables + Foreign Keys'],
         ['04 / SQL Queries', 'JOINs, Subqueries, CASE & Window Rank']
       ],
       metrics: [
         ['500K + 4', 'US Accidents + 4 Sets'],
         ['5 Notebooks', 'Prodigy-InfoTech Repo'],
-        ['InnoDB 3NF', 'Normalized MySQL'],
+        ['7 Tables', 'InnoDB 3NF MySQL'],
         ['Outstanding', 'Prodigy Evaluation']
       ]
     },
     ml: {
-      eyebrow: 'DOOR 03 · FRAUD MLOPS & SUPERVISED ML',
+      eyebrow: 'ROOM 01 · FRAUD MLOPS & SUPERVISED ML',
       title: 'Credit Card Fraud Detection API & Crop ML',
       steps: [
         ['01 / Plain Inputs', '6 Fields (Amount, Category, Hour, Dist, Pop, Gender)'],
         ['02 / 60/20/20 Split', 'ColumnTransformer Fit on Train Split Only'],
         ['03 / Model Selection', 'HistGB Val PR-AUC 0.9569 (Test 0.9581, Recall 89.5%)'],
-        ['04 / Production Serve', 'FastAPI (/predict, /batch-score), 5 pytest, CI & Docker']
+        ['04 / Production Serve', 'FastAPI (/predict, /batch-score), 6 pytest, CI & Docker']
       ],
       metrics: [
         ['0.9581 PR-AUC', '0.9930 ROC-AUC (Test)'],
         ['179 / 200', 'Frauds Caught (18 FP)'],
         ['7.5 ms', 'Warm FastAPI Latency'],
-        ['5 / 5 pytest', 'Green GitHub Actions CI']
+        ['6 / 6 pytest', 'Green GitHub Actions CI']
       ]
     },
     rag: {
-      eyebrow: 'DOOR 04 · GENAI & VECTOR RAG',
+      eyebrow: 'ROOM 02 · GENAI & VECTOR RAG',
       title: 'Multi-PDF Vector RAG & Tool-Calling Agent',
       steps: [
         ['01 / Document Split', 'Recursive Chunker (1000 / 200)'],
@@ -598,7 +598,7 @@
     const sets = {
       accidents: { rows: '350,000+', fix: 'Timestamp + Geo', note: '# Task 05 · US Accidents EDA\ndf.dropna(subset=[\'City\', \'Weather_Condition\'])\n-> Standardized timestamps, severity & hotspot geo-bins' },
       bank:      { rows: '45,211',    fix: 'Decision Tree',   note: '# Task 03 · Bank Marketing Classification\nDecisionTreeClassifier(max_depth=5)\n-> Audited unknown-category bias & term-deposit subscription segments' },
-      pop:       { rows: '266 Sets',  fix: 'IQR & Reshape',   note: '# Task 01 · World Bank Population EDA\ndf.melt(id_vars=[\'Country Name\'])\n-> Cleaned missing census decades & plotted distribution bins' },
+      pop:       { rows: '234 Rows',  fix: 'IQR & Reshape',   note: '# Task 01 · World Population EDA (234 × 17)\ndf = pd.read_csv("world_population.csv")\n-> Cleaned nulls, continent growth & ranking distributions' },
       titanic:   { rows: '891 Audited',fix: 'Age Imputation', note: '# Task 02 · Titanic Survival EDA\ndf[\'Age\'] = df.groupby(\'Pclass\')[\'Age\'].transform(median)\n-> Quantified survival lift across class, fare & embarkation port' },
       sent:      { rows: '74,682',    fix: 'Regex + Token',   note: '# Task 04 · Twitter Entity Sentiment EDA\ndf[\'clean_text\'] = df[\'text\'].str.replace(r\'http\\S+\', \'\')\n-> Normalized noisy tweets and mapped positive/neutral/negative shares' }
     };

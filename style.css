@@ -365,9 +365,11 @@ html[data-mode="dark"] .hdr.stuck {
 @media (min-width: 1200px) { .menu-btn { display: none; } }
 
 /* ---------- Pull Cord & Ambient Lamp Lighting (Mobile, Tablet & Desktop) ---------- */
+@media (max-width: 1023.98px) {
+  .hdr.stuck ~ .cord { opacity: 0; pointer-events: none; }
+}
 @media (max-width: 767.98px) {
   .cord { left: 0; right: auto; }
-  .hdr.stuck ~ .cord { opacity: 0; pointer-events: none; }
   .hero { padding-top: 6.8rem; }
 }
 .lamp-ambient {
@@ -606,7 +608,7 @@ body.ready .h1 .line > span { transform: none; }
 .h1 .soft { color: rgba(var(--fg-rgb), .66); font-weight: 600; }
 
 /* ---------- 3D Tilted Spiral-Bound Desk Calendar ---------- */
-.cal-line { display: block; margin-top: .22em; }
+.cal-line { display: block; margin-top: .34em; }
 @media (max-width: 639.98px) { .cal-line { margin-top: .32em; } }
 
 .cal {
@@ -907,6 +909,10 @@ body.has-totop .ai-fab {
 @media (max-width: 639.98px) {
   .ai-fab { height: 2.45rem; padding: 0 .92rem; font-size: .74rem; right: max(1rem, env(safe-area-inset-right)); bottom: max(.95rem, env(safe-area-inset-bottom)); }
   body.has-totop .ai-fab { right: max(5.25rem, calc(1.25rem + env(safe-area-inset-right) + 4rem)); }
+}
+html:not([data-mode="dark"]) .ai-fab {
+  border-color: rgba(26, 24, 24, .28);
+  box-shadow: inset 0 1px 0 var(--apl-prim-rim), 0 12px 28px -8px rgba(26, 24, 24, .42), 0 0 0 2px rgba(255, 255, 255, .72);
 }
 .ai-fab.show { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 body.has-overlay .ai-fab { opacity: 0 !important; visibility: hidden !important; pointer-events: none; }
@@ -1438,7 +1444,7 @@ html[data-mode="dark"] .wb {
   border: 1px solid rgba(232, 228, 224, .18); background: rgba(0, 0, 0, .35);
   color: #E8E4E0; font: 500 12px/1 'JetBrains Mono', monospace;
 }
-.wb-iform input:focus { outline: none; border-color: #DFBA74; }
+.wb-iform input:focus { outline: none; border-color: #DFBA74; box-shadow: var(--apl-focus); }
 .wb-iform button {
   height: 32px; padding: 0 13px; border-radius: 999px; border: 1px solid #DFBA74;
   background: rgba(223, 186, 116, .18); color: #DFBA74; cursor: pointer;
@@ -1502,7 +1508,7 @@ html:not([data-mode="dark"]) .wb-srow__t b,
 html:not([data-mode="dark"]) .wb-mini-tab.is-on,
 html:not([data-mode="dark"]) .wb-node.is-lit,
 html:not([data-mode="dark"]) .wb-iform button {
-  color: #8E6424;
+  color: #6F4B12;
 }
 html:not([data-mode="dark"]) .wb-schema__row,
 html:not([data-mode="dark"]) .wb-node {
@@ -1526,7 +1532,7 @@ html:not([data-mode="dark"]) .wb-mini-readout {
 }
 html:not([data-mode="dark"]) .wb-bar { color: #1A1818; }
 html:not([data-mode="dark"]) .wb-winbar { border-bottom-color: rgba(26, 24, 24, .1); color: #5C534A; }
-html:not([data-mode="dark"]) .wb-winbar__r { background: rgba(166, 123, 56, .14); color: #8E6424; }
+html:not([data-mode="dark"]) .wb-winbar__r { background: rgba(166, 123, 56, .14); color: #6F4B12; }
 html:not([data-mode="dark"]) .wb-verdict.is-ok { color: #16794B !important; }
 html:not([data-mode="dark"]) .wb-verdict.is-warn { color: #9A6408 !important; }
 html:not([data-mode="dark"]) .wb-verdict.is-bad { color: #B42323 !important; }
@@ -2515,7 +2521,7 @@ html[data-mode="dark"] .sf { --sf-bg: #0F0E0E; box-shadow: inset 0 1px 0 rgba(23
   transition: border-color .2s, background .2s;
 }
 .mform input:focus, .mform textarea:focus, .mform select:focus {
-  border-color: rgba(var(--fg-rgb), .35); background: var(--panel);
+  border-color: rgba(var(--fg-rgb), .38); background: var(--panel); box-shadow: var(--apl-focus);
 }
 .mform__row { display: grid; grid-template-columns: 1fr; gap: .95rem; }
 @media (min-width: 640px) { .mform__row { grid-template-columns: 1fr 1fr; } }
@@ -2701,7 +2707,9 @@ html[data-mode="dark"] .cp-modal {
 .cp__audio-btn:active { transform: scale(.96); transition-duration: .08s; }
 .cp__audio-btn.playing { background: rgba(197, 160, 89, .22); border-color: var(--cp-brass); color: var(--cp-brass); }
 .audio-wave { display: inline-flex; align-items: center; gap: 2px; height: 10px; }
-.audio-wave span { width: 2px; height: 3px; background: currentColor; border-radius: 1px; transition: height .15s ease; }
+.audio-wave span { width: 2px; height: 5px; background: currentColor; border-radius: 1px; transition: height .15s ease; }
+.audio-wave span:nth-child(2) { height: 9px; }
+.audio-wave span:nth-child(3) { height: 6px; }
 .cp__audio-btn.playing .audio-wave span:nth-child(1) { animation: wave 0.8s ease-in-out infinite; }
 .cp__audio-btn.playing .audio-wave span:nth-child(2) { animation: wave 0.8s ease-in-out infinite .2s; }
 .cp__audio-btn.playing .audio-wave span:nth-child(3) { animation: wave 0.8s ease-in-out infinite .4s; }

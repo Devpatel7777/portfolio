@@ -628,18 +628,18 @@ html, body {
     order: 3;
     flex-basis: 100%;
     display: flex;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    flex-wrap: wrap;
+    overflow: visible;
     gap: 6px;
     padding: 4px 0 2px;
   }
-  .rn__rooms::-webkit-scrollbar { display: none; }
   .rn__pill {
-    flex: none;
-    min-height: 44px;
-    padding: 8px 13px;
-    font-size: .76rem;
+    flex: 1 1 auto;
+    min-height: 40px;
+    padding: 6px 11px;
+    font-size: .74rem;
+    text-align: center;
+    justify-content: center;
   }
   .intro {
     padding: 18px 0 16px;

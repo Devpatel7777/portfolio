@@ -191,7 +191,7 @@
     analyst: {
       idx: 'TRACK 03 · 1-PAGE PDF',
       title: 'Data Analyst & BI',
-      desc: '4-page Crop Executive Power BI (crop_executive.pbix, AVERAGE() DAX, Temp What-If) & Retail Sales Star Schema (844.02K sales, 253.21K profit, 1K orders), 6-table 3NF MySQL queries, Prodigy 500K EDA & TATA/Deloitte simulations.',
+      desc: '4-page Crop Executive Power BI (crop_executive.pbix, AVERAGE() DAX, 7-slider Crop Finder) & 8-table Sales Star Schema (844.02K sales, 253.21K profit, 1K orders), 7-table 3NF MySQL queries, Prodigy 500K EDA & TATA/Deloitte simulations.',
       tags: ['Power BI (.pbix)', 'AVERAGE() & YoY DAX', 'MySQL 3NF', 'Window Functions', 'Python EDA'],
       url: 'assets/resumes/Dev_Patel_Data_Analyst_Resume.pdf',
       file: 'Dev_Patel_Data_Analyst_Resume.pdf'
@@ -1136,7 +1136,7 @@
         title: 'Fraud Detection MLOps API',
         sub: 'HistGB (0.9581 PR-AUC) · 60/20/20 Split · Docker',
         repo: 'https://github.com/Devpatel7777/fraud-detection-mlops',
-        ladder: ['6 Plain Transaction Features', 'Leak-Free 60/20/20 Split', 'HistGB (0.9581 PR-AUC) · RF · LR', 'FastAPI · 5 pytest · Docker · CI'],
+        ladder: ['6 Plain Transaction Features', 'Leak-Free 60/20/20 Split', 'HistGB (0.9581 PR-AUC) · RF · LR', 'FastAPI · 6 pytest · Docker · CI'],
         kpis: [['0.9581', 'TEST PR-AUC'], ['0.0%', 'FRAUD RISK'], ['7.5ms', 'FASTAPI API']],
         plotTop: ['FRAUD RISK SCORING // HISTGRADIENTBOOSTING', '60/20/20 SPLIT · 0.9930 ROC-AUC'],
         tiles: [
@@ -1178,7 +1178,7 @@
         title: 'MySQL 3NF & 5-Set EDA',
         sub: 'Prodigy InfoTech · Normalized Relational Store',
         repo: 'https://github.com/Devpatel7777/ecommerce-sql-analysis',
-        ladder: ['Audit 500K Accidents + 4 Sets', 'Normalize Headers & Medians', 'Design 6-Table 3NF InnoDB', 'Run Window & CASE Queries'],
+        ladder: ['Audit 500K Accidents + 4 Sets', 'Normalize Headers & Medians', 'Design 7-Table 3NF InnoDB', 'Run Window & CASE Queries'],
         kpis: [['500K+4', 'US ACCIDENT+4 SETS'], ['5 NB', 'PRODIGY REPO'], ['InnoDB', 'FOREIGN KEYS']],
         plotTop: ['SCHEMA TOPOLOGY // ECOMMERCE_3NF', 'PRODIGY RATING: OUTSTANDING'],
         tiles: [
@@ -1192,7 +1192,7 @@
         title: 'Crop Executive BI & Star Schema',
         sub: 'crop_executive.pbix · 4 Pages · AVERAGE() DAX',
         repo: 'https://github.com/Devpatel7777/power-bi-final',
-        ladder: ['Ingest 2,200 Balanced Rows (22 Crops)', 'Replace SUM() Errors with AVERAGE() DAX', 'Build 4 Pages: Overview · NPK · Finder', 'Add What-If Parameter & Report Tooltip'],
+        ladder: ['Ingest 2,200 Balanced Rows (22 Crops)', 'Replace SUM() Errors with AVERAGE() DAX', 'Build Overview · NPK · 7-Slider Finder', 'Add Crop Tooltip & Agronomic Profiles'],
         kpis: [['2,200', 'SAMPLES · 22 CROPS'], ['6.47 pH', 'AVG SOIL PH'], ['103.5mm', 'AVG RAINFALL']],
         plotTop: ['CROP EXECUTIVE // PBIX SNAPSHOT', 'AVERAGE() DAX · 4 PAGES'],
         tiles: [
@@ -1245,15 +1245,15 @@
     };
     const pick = i => { cur = i; frame = frames[i]; frameReady = !!ready[i]; frames.forEach((f, k) => f && f.classList.toggle('cur', k === i)); };
 
-    if ('IntersectionObserver' in window) {
-      const obs = new IntersectionObserver(es => {
-        if (es.some(e => e.isIntersecting)) {
-          obs.disconnect();
-          if (!MOB.matches) setTimeout(() => [0, 1, 2, 3].forEach(warm), 450);
-        }
-      }, { rootMargin: '200px' });
-      obs.observe(sec);
-    }
+    // Warm room iframes on pointer hover / focus rather than preloading 4 hidden sub-pages on initial scroll
+    document.addEventListener('pointerenter', e => {
+      const trigger = e.target.closest?.('[data-door]');
+      if (trigger && !MOB.matches) warm(Number(trigger.dataset.door));
+    }, true);
+    document.addEventListener('focusin', e => {
+      const trigger = e.target.closest?.('[data-door]');
+      if (trigger && !MOB.matches) warm(Number(trigger.dataset.door));
+    });
 
     function renderKpis(kpisEl, items) {
       if (!kpisEl) return;
@@ -1472,7 +1472,7 @@
       if (st.kind === 'sql') {
         const sqlSets = {
           ltv: {
-            kpis: [['6 Tables', '3NF INNODB'], ['FK Index', 'NORMALIZED'], ['Gold/Silv', 'CASE TIERS']],
+            kpis: [['7 Tables', '3NF INNODB'], ['FK Index', 'NORMALIZED'], ['Gold/Silv', 'CASE TIERS']],
             sql: "SELECT customer_id, CASE WHEN SUM(total_amount) > 250000 THEN 'Gold' WHEN SUM(total_amount) BETWEEN 20000 AND 250000 THEN 'Silver' ELSE 'Bronze' END AS tier FROM Orders GROUP BY customer_id;",
             head: ['Customer', 'Spend', 'Tier'],
             rows: [['C-104 (Sample)', '₹2,84,000', 'Gold'], ['C-109 (Sample)', '₹44,200', 'Silver'], ['C-112 (Sample)', '₹12,900', 'Bronze']]
@@ -1487,7 +1487,7 @@
             kpis: [['500K + 4', 'ACCIDENT+4 SETS'], ['5 NB', 'CLEANED EDA'], ['IQR 1.5x', 'OUTLIER GUARD']],
             sql: "# Prodigy Internship — 500K Accidents Sample + 4 Kaggle Sets (~121K)\ndf = df.drop_duplicates().dropna(subset=['City','Severity'])\n# Verified null % drop & outlier quantiles",
             head: ['Dataset', 'Rows', 'Fix Applied'],
-            rows: [['US Accidents (Sample)', '500K Sample', 'Geo-bin & Time'], ['Bank Data', '45,211', 'Tree Split 89.4%'], ['World Pop', '266 Sets', 'Melt & 1.5× IQR']]
+            rows: [['US Accidents (Sample)', '500K Sample', 'Geo-bin & Time'], ['Bank Data', '45,211', 'Tree Split 89.35%'], ['World Pop', '234 Rows', '17 Cols · 1.5× IQR']]
           }
         };
         const pre = document.createElement('pre'); pre.className = 'wb-sql__code';
@@ -2815,7 +2815,7 @@
         kpis: [['0.9912 PR-AUC', '652 Test Parts'], ['94.1% Recall', '97.3% Precision'], ['22.66ms ONNX', 'Tri-Gate OOD']],
         skills: ['PyTorch ResNet18', 'Grad-CAM Heatmap', 'ONNX Runtime', 'Tri-Gate OOD'],
         followups: [['genai-claim', 'HealthGuard HITL Agent'], ['ml', 'Fraud Detection MLOps']],
-        text: 'Dev built **Multi-Domain Defect Vision** (`manufacturing-defect-vision`), a **PyTorch ResNet18 Dual Avg+Max Pooling** + **Grad-CAM** + **ONNX Runtime** industrial surface QA inspector trained across **3,043 parts** (KolektorSDD, `224`-tile grouped Magnetic-Tile, and Metal Casting) with `320×320` letterboxing and Tri-Gate OOD filtering (`0.9912` Test PR-AUC, `97.3%` precision, `94.1%` recall across `652` test images, `22.66 ms` ONNX latency, `2.34×` speedup, `4` pytest passing).',
+        text: 'Dev built **Multi-Domain Defect Vision** (`manufacturing-defect-vision`), a **PyTorch ResNet18 Dual Avg+Max Pooling** + **Grad-CAM** + **ONNX Runtime** industrial surface QA inspector trained across **3,043 parts** (KolektorSDD, `224`-tile grouped Magnetic-Tile, and Metal Casting) with `320×320` letterboxing and Tri-Gate OOD filtering (`0.9912` Test PR-AUC, `97.3%` precision, `94.1%` recall across `652` test images, `22.66 ms` ONNX latency, `2.34×` speedup, `5` pytest passing).',
         bullets: ['**Aspect-Preserving Letterbox (`320×320`):** Prevents stretching circular cracks across heterogeneous factory cameras', '**Tri-Gate OOD Guardrail:** Rejects out-of-domain photos before scoring defect confidence']
       },
       {
@@ -2830,10 +2830,10 @@
       {
         id: 'ml-crop', title: 'Flagship MLOps · Fraud Detection API & Crop ML', door: 2, resume: 'ds',
         tags: ['fraud', 'detection', 'mlops', 'fastapi', 'docker', 'ci', 'pytest', 'ml', 'scikit', 'sklearn', 'histgradientboosting', 'gaussian', 'knn', 'classification', 'crop', 'minmax', 'scaler', 'validation', 'pr-auc', 'roc-auc', 'scientist', 'ds', 'model', 'python'],
-        kpis: [['0.9581 PR-AUC', 'Fraud Test Set'], ['89.5% Recall', '179 / 200 Caught'], ['5 pytest · CI', 'FastAPI + Docker']],
-        skills: ['FastAPI + Docker', 'HistGradientBoosting', '60/20/20 Split', 'Crop ML (99.5%)'],
+        kpis: [['0.9581 PR-AUC', 'Fraud Test Set'], ['89.5% Recall', '179 / 200 Caught'], ['6 pytest · CI', 'FastAPI + Docker']],
+        skills: ['FastAPI + Docker', 'HistGradientBoosting', '60/20/20 Split', 'Crop ML (99.55%)'],
         followups: [['rag', 'Inspect Multi-PDF RAG stack'], ['eda', 'View Prodigy internship EDA']],
-        text: 'Dev’s flagship ML project is a **Credit Card Fraud Detection FastAPI service** (`fraud-detection-mlops`) trained on 15,000 Kaggle/Sparkov benchmark rows using 6 readable inputs and a leak-free 60/20/20 split (`HistGradientBoosting` `0.9581` Test PR-AUC, `0.9930` ROC-AUC, `89.5%` recall, `7.5 ms` warm serving, 5 pytest checks, green CI, Docker) — alongside a **22-class Crop Recommendation** Scikit-learn pipeline (`99.5%` holdout & 5-fold CV).',
+        text: 'Dev’s flagship ML project is a **Credit Card Fraud Detection FastAPI service** (`fraud-detection-mlops`) trained on 15,000 Kaggle/Sparkov benchmark rows using 6 readable inputs and a leak-free 60/20/20 split (`HistGradientBoosting` `0.9581` Test PR-AUC, `0.9930` ROC-AUC, `89.5%` recall, `7.5 ms` warm serving, 6 pytest checks, green CI, Docker) — alongside a **22-class Crop Recommendation** Scikit-learn pipeline (`99.55%` holdout, `99.45%` 5-fold CV).',
         bullets: ['**Leakage-Free Selection:** Selected `HistGradientBoosting` by Validation PR-AUC (`0.9569`) and 5-Fold CV (`0.9560`), with 3 decision tiers (`APPROVE`, `REVIEW` OTP, `BLOCK`)', '**Crop Recommendation:** 2,200 rows, 7 soil/climate features, `MinMaxScaler` inside Scikit-learn `Pipeline`']
       },
       {
@@ -2847,12 +2847,12 @@
       },
       {
         id: 'bi-powerbi', title: 'Crop Executive BI & Sales Star Schema (.pbix)', door: 0, resume: 'analyst',
-        tags: ['powerbi', 'power', 'bi', 'dax', 'star', 'schema', 'dashboard', 'kpi', 'yoy', 'revenue', 'ecommerce', 'crop', 'crop_executive', 'what-if', 'npk', 'analyst', 'tata', 'deloitte', 'visual'],
+        tags: ['powerbi', 'power', 'bi', 'dax', 'star', 'schema', 'dashboard', 'kpi', 'yoy', 'revenue', 'ecommerce', 'crop', 'crop_executive', 'npk', 'analyst', 'tata', 'deloitte', 'visual'],
         kpis: [['4-Page Crop BI', 'crop_executive.pbix'], ['4 Sales Views', '844.02K · 1K Orders'], ['AVERAGE() / YoY', 'Fixed DAX']],
-        skills: ['Power BI', 'AVERAGE() & YoY DAX', 'What-If Sliders', 'Star Schema'],
+        skills: ['Power BI', 'AVERAGE() & YoY DAX', '7-Slider Finder', 'Star Schema'],
         followups: [['role:analyst', 'Analyst fit breakdown'], ['eda', 'SQL & Prodigy EDA proof']],
-        text: 'Dev builds **executive Power BI dashboards**: his featured **`crop_executive.pbix`** (Precision Agronomy Studio Dark) spans 4 pages (`Overview`, `NPK & Soil`, `Crop Finder`, `Crop Tooltip`) with 7 numeric parameter slicers, a `Temp Input` What-If table, Potassium Treemap, and `AVERAGE()` DAX fixes across 2,200 rows — alongside his **`power_bi_final_project_.pbix`** Sales Dashboard (`844.02K` sales, `253.21K` profit, `20.27` YoY growth).',
-        bullets: ['**Decision-Grade Modeling:** Fixed `SUM()` temperature/pH distortions with `AVERAGE()` DAX, What-If parameters & Custom Report Page Tooltips', '**Retail + Simulation Proof:** Star Schema Sales report (`power_bi_final_project_.pbix`, 4 views) + TATA & Deloitte verified analytics sims']
+        text: 'Dev builds **executive Power BI dashboards**: his featured **`crop_executive.pbix`** (Precision Agronomy Studio Dark) spans 4 pages (`Overview`, `NPK & Soil`, `Crop Finder`, `Crop Tooltip`) with 7 agronomic parameter slicers, Potassium Treemap, and `AVERAGE()` DAX fixes across 2,200 rows — alongside his **`power_bi_final_project_.pbix`** 8-table Sales Dashboard (`844.02K` sales, `253.21K` profit, `20.27` YoY growth).',
+        bullets: ['**Decision-Grade Modeling:** Fixed `SUM()` temperature/pH distortions with `AVERAGE()` DAX & Custom Report Page Tooltips', '**Retail + Simulation Proof:** 8-table Star Schema Sales report (`power_bi_final_project_.pbix`, 4 views) + TATA & Deloitte analytics sims']
       },
       {
         id: 'sql-3nf', title: 'MySQL E-Commerce Schema & Query Engine', door: 1, resume: 'analyst',
@@ -2869,7 +2869,7 @@
         kpis: [['Immediate', 'Notice Period'], ['B.Tech ’25', 'Parul Univ. CSE'], ['13 Public', 'GitHub Repos']],
         skills: ['Immediate Joiner', 'Ahmedabad / Remote', 'Relocation Ready'],
         followups: [['whyhire', 'Why hire Dev over other grads?'], ['rag', 'Inspect GenAI & RAG stack']],
-        text: 'Dev Patel holds a **B.Tech in CSE (2022–2025, Parul University)** after a Diploma in CE (Growmore, 2019–2022). He is an **immediate joiner (0-day notice)** based in Ahmedabad/Gandhinagar, open to relocate across India or work remotely, with **13 public GitHub repositories**.',
+        text: 'Dev Patel holds a **B.Tech in CSE (2022–2025, Parul University)** after a Diploma in CE (Growmore Engineering College, 2019–2022). He is an **immediate joiner (0-day notice)** based in Ahmedabad/Gandhinagar, open to relocate across India or work remotely, with **13 public GitHub repositories**.',
         bullets: ['**Direct Channel:** `+91 93289 77322` · `devpatel846211@gmail.com`', '**Credentials:** Prodigy InfoTech Intern (Outstanding Remarks) · TATA · Deloitte · Nasscom thingQbator']
       }
     ];
@@ -2881,8 +2881,8 @@
         intent: 'role_fit: genai_aiml',
         score: 98,
         text: '🚀 **Strong Fit for AI / ML & GenAI Roles** — Ships **Fraud Detection FastAPI MLOps** (`0.9581` Test PR-AUC, pytest CI, Docker), **Multi-Domain Defect Vision** (`ResNet18`, `Grad-CAM`, `ONNX Runtime`), and **HealthGuard Claim Triage** (`LangGraph HITL`, `BM25 + Chroma RRF` `17.57 ms`, deterministic INR math).',
-        bullets: ['**DL & MLOps:** Leak-free `60/20/20` Fraud API (`5` pytest, CI, Docker) + Multi-Domain `320×320` Defect Vision (`4` pytest, Tri-Gate OOD)', '**Agentic RAG:** HealthGuard Claim Triage (`6/6` synthetic INR claims, `7` pytest) + Campus Multi-PDF RAG (`9` pytest)'],
-        kpis: [['0.9581 PR-AUC', 'Fraud MLOps API'], ['17.57 ms RRF', 'LangGraph HITL'], ['25+ pytest', 'Green CI Tests']],
+        bullets: ['**DL & MLOps:** Leak-free `60/20/20` Fraud API (`6` pytest, CI, Docker) + Multi-Domain `320×320` Defect Vision (`5` pytest, Tri-Gate OOD)', '**Agentic RAG:** HealthGuard Claim Triage (`6/6` synthetic INR claims, `8` pytest) + Campus Multi-PDF RAG (`9` pytest)'],
+        kpis: [['0.9581 PR-AUC', 'Fraud MLOps API'], ['17.57 ms RRF', 'LangGraph HITL'], ['28+ pytest', 'Green CI Tests']],
         skills: ['PyTorch & ONNX', 'LangGraph HITL', 'ChromaDB & BM25', 'FastAPI & Docker', 'HistGradientBoosting'],
         followups: [['rag', 'Agentic RAG & HITL flow'], ['ml', 'Fraud API & Crop ML'], ['hiring', 'Availability & notice']],
         resumes: ['aiml'],
@@ -2906,8 +2906,8 @@
         userLabel: 'Evaluate Dev for Data Analyst & BI',
         intent: 'role_fit: data_analyst',
         score: 97,
-        text: '📈 **Strong Fit for Data Analyst & BI Roles** — Builds Power BI Star Schemas (4 report views) with DAX time-intelligence, normalized MySQL queries (`JOIN`s, `CASE`, `RANK()` windows), and TATA/Deloitte analytics simulations.',
-        bullets: ['**SQL Depth:** Normalized InnoDB e-commerce schema with running totals, loyalty segmentation & shipping alerts', '**EDA Scale:** Audited 500K US Accidents sample + 4 public datasets (~121K rows) in Python & Pandas'],
+        text: '📈 **Strong Fit for Data Analyst & BI Roles** — Builds Power BI Star Schemas (4-page Crop Exec + 8-table Sales) with DAX time-intelligence, 7-table 3NF MySQL queries (`JOIN`s, `CASE`, `RANK()` windows), and TATA/Deloitte analytics simulations.',
+        bullets: ['**SQL Depth:** 7-table normalized InnoDB e-commerce schema with running totals, loyalty segmentation & shipping alerts', '**EDA Scale:** Audited 500K US Accidents sample + 4 public datasets (~121K rows) in Python & Pandas'],
         kpis: KB_MAP['bi-powerbi'].kpis,
         skills: ['Power BI', 'DAX YoY', 'MySQL 3NF', 'Python EDA'],
         followups: KB_MAP['bi-powerbi'].followups,
@@ -2920,7 +2920,7 @@
         intent: 'executive_brief',
         score: 98,
         text: '👋 **Dev Patel — Technical Overview:** B.Tech CSE (`Parul ’25`) & Prodigy InfoTech Data Science Intern (*Outstanding Remarks*, 500K Accidents + 4 datasets). Builds **Multi-Domain Defect Vision** (`0.9912 PR-AUC`, PyTorch/Grad-CAM/ONNX), **HealthGuard Claim Triage** (`LangGraph HITL + ChromaDB RRF`), **Fraud MLOps FastAPI** (`0.9581 PR-AUC`), and **Crop Executive BI (`crop_executive.pbix`) + 3NF MySQL**.',
-        bullets: ['**DL & Computer Vision:** ResNet18 + Grad-CAM + ONNX Runtime (`22.66 ms`, `94.1%` recall / `97.3%` precision across 652 test parts) & Tri-Gate OOD', '**Agentic RAG & MLOps:** LangGraph HITL claim triage (`6/6` exact INR) + Fraud FastAPI (`5` pytest, CI, Docker) + Multi-PDF RAG', '**BI & SQL:** 4-page `crop_executive.pbix` + Sales Star Schema (`power_bi_final_project_.pbix`) + 3NF MySQL analytics'],
+        bullets: ['**DL & Computer Vision:** ResNet18 + Grad-CAM + ONNX Runtime (`22.66 ms`, `94.1%` recall / `97.3%` precision across 652 test parts) & Tri-Gate OOD', '**Agentic RAG & MLOps:** LangGraph HITL claim triage (`6/6` exact INR) + Fraud FastAPI (`6` pytest, CI, Docker) + Multi-PDF RAG', '**BI & SQL:** 4-page `crop_executive.pbix` + Sales Star Schema (`power_bi_final_project_.pbix`) + 7-table 3NF MySQL analytics'],
         kpis: [['Immediate', 'Notice Period'], ['0.9581 PR-AUC', 'Fraud MLOps API'], ['13 Public', 'GitHub Repos']],
         skills: ['PyTorch & ONNX', 'LangGraph HITL', 'FastAPI & Docker', 'Power BI / DAX', 'MySQL'],
         followups: [['whyhire', 'Why hire Dev?'], ['rag', 'Inspect Agentic RAG & HITL'], ['hiring', 'Notice period & contact']],
@@ -2934,7 +2934,7 @@
         score: 99,
         text: '🔥 **3 concrete proofs Dev Patel contributes fast from Day 1:**\n1. **MLOps & Deep Learning:** Built **Fraud Detection FastAPI** (`0.9581` Test PR-AUC, Docker + pytest CI) and **Multi-Domain Defect Vision** (PyTorch `ResNet18`, `Grad-CAM`, `ONNX Runtime`).\n2. **Guardrailed Agentic RAG:** Ships **HealthGuard Claim Triage** (`LangGraph HITL` + `BM25/Chroma RRF` `17.57 ms` + `6/6` deterministic synthetic INR cases) and **Campus Knowledge RAG** (`9` pytest).\n3. **Data Analytics at Scale:** Audited **500K US Accidents + 4 Kaggle datasets** (*Outstanding Remarks*), Power BI Star Schemas, and 3NF MySQL.',
         bullets: ['**Zero Notice:** Available immediately in Ahmedabad / remote / relocation across India', '**Full-Stack Proof:** Interactive live sandboxes in Systems Workbench + passing pytest suites across repos'],
-        kpis: [['Immediate', '0-Day Notice'], ['25+ pytest', 'Passing Tests'], ['500k+ Rows', 'Prodigy + ML']],
+        kpis: [['Immediate', '0-Day Notice'], ['28+ pytest', 'Passing Tests'], ['500k+ Rows', 'Prodigy + ML']],
         skills: ['PyTorch & ONNX', 'LangGraph HITL', 'FastAPI + Docker', 'Clean SQL & DAX'],
         followups: [['rag', 'Inspect Agentic RAG stack'], ['ml', 'Fraud API & Crop ML'], ['hiring', 'Notice & Contact Dev']],
         resumes: ['aiml', 'ds', 'analyst'],
@@ -3634,7 +3634,7 @@
         flow: [
           'Problem: Single-machine CV models overfit backgrounds; exposure-level splits leak identical Magnetic-Tiles across Train/Test.',
           'Approach: Grouped Magnetic-Tile into 224 physical tiles via Union-Find and trained Dual Avg+Max ResNet18 on 320×320 letterboxed images.',
-          'Result: 0.9912 PR-AUC, 97.3% precision, 94.1% recall (87.0% MagTile prec), 22.66 ms ONNX (2.34x speedup), 4 pytest passing.'
+          'Result: 0.9912 PR-AUC, 97.3% precision, 94.1% recall (87.0% MagTile prec), 22.66 ms ONNX (2.34x speedup), 5 pytest passing.'
         ]
       },
       {
@@ -3647,7 +3647,7 @@
         flow: [
           'Problem: Opaque PCA features hinder readable bank alerts; thresholded scores miss rare frauds.',
           'Approach: Trained HistGB on 15,000 Sparkov sample rows (6.67% sample rate vs ~0.57% full) using 6 plain inputs & validation-tuned cutoff.',
-          'Result: 0.9581 Test PR-AUC, 0.9930 ROC-AUC, ~7.5 ms serving, 5 pytest checks passing, green CI & Dockerfile.'
+          'Result: 0.9581 Test PR-AUC, 0.9930 ROC-AUC, ~7.5 ms serving, 6 pytest checks passing, green CI & Dockerfile.'
         ]
       },
       {
@@ -3660,7 +3660,7 @@
         flow: [
           'Problem: LLMs cannot safely perform financial claim math, cite clauses reliably, or auto-approve medical payouts.',
           'Approach: Combined BM25 + ChromaDB RRF retrieval with rule-based IRDAI/room-cap math pausing before human signoff.',
-          'Result: Grounded page citations & refusal on 12 eval queries + 6/6 exact synthetic INR payouts (7 pytest CI passing).'
+          'Result: Grounded page citations & refusal on 12 eval queries + 6/6 exact synthetic INR payouts (8 pytest CI passing).'
         ]
       },
       {
@@ -3673,7 +3673,7 @@
         flow: [
           'Problem: Students struggle to locate policies across dense multi-page academic PDFs without hallucinated answers.',
           'Approach: Indexed 800-char PDF chunks in ChromaDB via MiniLM embeddings and enforced source-grounded prompting.',
-          'Result: Sub-second Groq answers citing exact source pages with 9 pytest checks and 10-query benchmark suite.'
+          'Result: Sub-second Groq answers citing exact source pages with 9 pytest checks and 12-query benchmark suite.'
         ]
       },
       {
@@ -3692,26 +3692,26 @@
       {
         id: 'sql-ecom', cat: 'data', label: 'MYSQL 8.0 · 3NF SCHEMA', door: 1,
         title: 'E-Commerce 3NF MySQL Analytics',
-        summary: '6-table normalized InnoDB schema with gap-free CASE loyalty tiers, CategoryRevenue & CustomerSpend CTEs, and window rankings.',
-        metrics: [['6 Tables', 'InnoDB 3NF'], ['CTEs + Windows', 'RANK() / SUM() OVER']],
+        summary: '7-table normalized InnoDB schema with gap-free CASE loyalty tiers, CategoryRevenue & CustomerSpend CTEs, and window rankings.',
+        metrics: [['7 Tables', 'InnoDB 3NF'], ['CTEs + Windows', 'RANK() / SUM() OVER']],
         tags: ['MySQL 8.0', '3NF Foreign Keys', 'CTEs', 'Window Functions'],
         repo: 'https://github.com/Devpatel7777/ecommerce-sql-analysis',
         flow: [
           'Problem: Unnormalized tables and overlapping BETWEEN ranges misclassified ₹50K–₹250K Silver buyers.',
-          'Approach: Modeled 6 InnoDB tables with FK constraints and wrote 15+ queries including CTEs & window functions.',
+          'Approach: Modeled 7 InnoDB tables with FK constraints and wrote 15+ queries including CTEs & window functions.',
           'Result: Gap-free Gold/Silver/Bronze loyalty segmentation, cumulative revenue totals, and cohort queries.'
         ]
       },
       {
         id: 'powerbi-exec', cat: 'data', label: 'BI · CROP EXEC PBIX · DAX', door: 0,
         title: 'Crop Executive & Sales Power BI',
-        summary: '4-page Crop Executive Intelligence (crop_executive.pbix) with AVERAGE() DAX, 7 NPK/climate slicers, Temp What-If & Report Tooltip + 4 Sales views.',
-        metrics: [['4 Crop Pages', 'What-If + Tooltip'], ['844K / 1K', 'Real Sales .pbix']],
-        tags: ['crop_executive.pbix', 'AVERAGE() DAX', 'What-If Sliders', 'Star Schema'],
+        summary: '4-page Crop Executive Intelligence (crop_executive.pbix) with AVERAGE() DAX, 7 NPK/climate slicers & Crop Tooltip + 8-table Sales Star Schema.',
+        metrics: [['4 Crop Pages', 'Crop Finder + Tooltip'], ['844K / 1K', 'Real Sales .pbix']],
+        tags: ['crop_executive.pbix', 'AVERAGE() DAX', '7-Slider Finder', 'Star Schema'],
         repo: 'https://github.com/Devpatel7777/power-bi-final',
         flow: [
           'Problem: Raw tables summed temperature/pH values into impossible totals and disconnected retail tables broke YoY DAX.',
-          'Approach: Engineered crop_executive.pbix (Overview, NPK & Soil, 7-slider Crop Finder, Tooltip) plus 4-page Sales Star Schema.',
+          'Approach: Engineered crop_executive.pbix (Overview, NPK & Soil, 7-slider Crop Finder, Crop Tooltip) plus 4-page Sales Star Schema.',
           'Result: Accurate AVERAGE() agronomic KPIs (6.47 pH, 103.5mm rain) & SAMEPERIODLASTYEAR Sales analytics.'
         ]
       },
@@ -3719,13 +3719,13 @@
         id: 'crop-ml', cat: 'mlops', label: 'SUPERVISED ML · PIPELINE', door: 2,
         title: '22-Class Crop Recommendation ML',
         summary: 'Soil/climate crop classifier comparing GaussianNB, KNN, and Logistic Regression inside fold-isolated Scikit-learn Pipelines.',
-        metrics: [['99.5%', 'GaussianNB Holdout'], ['99.45%', '5-Fold Stratified CV']],
+        metrics: [['99.55%', 'GaussianNB Holdout'], ['99.45%', '5-Fold Stratified CV']],
         tags: ['Scikit-learn', 'MinMaxScaler Pipeline', '5-Fold CV', 'Streamlit', 'unittest'],
         repo: 'https://github.com/Devpatel7777/ML-Crop-Recommendation',
         flow: [
           'Problem: Global scaler fitting leaks validation statistics and inflates agricultural model accuracy.',
           'Approach: Wrapped MinMaxScaler inside Scikit-learn Pipeline on 2,200 rows (N, P, K, Temp, Humidity, pH, Rain).',
-          'Result: GaussianNB scored 99.5% holdout & 99.45% 5-Fold CV (vs KNN 97.82% CV, LogReg 94.09% CV) + tests.'
+          'Result: GaussianNB scored 99.55% holdout & 99.45% 5-Fold CV (vs KNN 97.86% CV, LogReg 94.09% CV) + tests.'
         ]
       },
       {

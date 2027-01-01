@@ -1,58 +1,42 @@
-# Dev Patel — Data & AI Portfolio
+# Dev Patel — AI/ML Engineer, Data Scientist & Data Analyst Portfolio
 
-A responsive, dark-only static portfolio built with HTML, CSS and vanilla JavaScript. It includes the three resume PDFs provided for this project and can be deployed on Netlify without a build step.
+Live interactive architectural portfolio showcasing live **Systems Workbench** sandboxes, **9 Featured Repositories**, **4 Discipline Rooms**, **Dev-AI Concierge**, and **3 Role-Targeted 1-Page ATS Resumes**.
 
-## Run locally
+🌐 **Live Site:** [dev-7-patel-portfolio.vercel.app](https://dev-7-patel-portfolio.vercel.app/)
 
-1. Extract the ZIP.
-2. Open `index.html` in a browser, or run a local HTTP server from this folder:
+---
 
-   ```bash
-   python -m http.server 8000
-   ```
+## Architecture & Interactive Rooms
 
-3. Visit `http://localhost:8000`.
+| Surface | Route | Highlights |
+| :--- | :--- | :--- |
+| **Main Workbench & Story** | `/` | Pull-cord Light/Dark switch, 6-stage interactive Workbench (`CV`, `ML`, `Agent`, `RAG`, `SQL`, `BI`), Projects filter grid, Resume Vault, `Ctrl+K` Dev-AI Concierge |
+| **ML Models & Fraud MLOps** | `/machine-learning/` | Live 22-Class Crop ML simulator + Fraud MLOps benchmark console |
+| **GenAI & Vector RAG** | `/genai-agents/` | Grounded RAG query runner & Travel Planner preview |
+| **SQL & 5-Set EDA** | `/sql-analytics/` | Interactive 7-table MySQL query runner + Prodigy 5-dataset EDA browser |
+| **Power BI & Crop BI** | `/power-bi/` | Interactive 22-crop executive simulator + 4 exported `.pbix` screenshots |
 
-## Deploy on Netlify
+## Tech Stack
 
-1. Import this folder from a GitHub repository, or upload it using Netlify's manual deploy flow.
-2. No build command is required. Set the publish directory to `.` if prompted.
-3. Keep `netlify.toml` at the site root. It configures the response security headers.
-4. After deployment, verify that HTTPS works and review the response headers on the live site.
+- **Frontend:** Semantic HTML5, Vanilla CSS3 (`style.css`, `rooms/room.css`), Vanilla JavaScript (`main.js`, `rooms/room.js`)
+- **Backend / Serverless (Vercel):** `/api/chat.js` (Groq / Gemini grounded career concierge with local fallback) and `/api/contact.js` (optional Telegram / Resend lead dispatch)
+- **Security Headers:** Strict CSP, HSTS, `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff` (`vercel.json`)
 
-## Deploy on GitHub Pages
+## Featured Repositories
 
-GitHub Pages serves static assets, but it does not apply the security headers from `netlify.toml` or `_headers`. Use a host or supported edge/CDN configuration that applies response headers if you need the configured CSP, HSTS, and related headers.
+- [manufacturing-defect-vision](https://github.com/Devpatel7777/manufacturing-defect-vision) — PyTorch ResNet18, Grad-CAM & ONNX Runtime surface QA (`0.9912` Test PR-AUC, 5 pytest CI)
+- [fraud-detection-mlops](https://github.com/Devpatel7777/fraud-detection-mlops) — Credit Card Fraud Detection FastAPI service (`0.9581` Test PR-AUC, 6 pytest CI, Docker)
+- [insurance-claim-agent](https://github.com/Devpatel7777/insurance-claim-agent) — HealthGuard LangGraph HITL claim adjudicator + BM25/Chroma RRF (8 pytest CI)
+- [Campus_knowledge_Ai](https://github.com/Devpatel7777/Campus_knowledge_Ai) — Multi-PDF ChromaDB + Groq RAG with distance-cutoff guardrails (9 pytest CI)
+- [Prodigy-InfoTech](https://github.com/Devpatel7777/Prodigy-InfoTech) — Data Science Internship 5-dataset EDA (`500K` US Accidents sample + 4 Kaggle/UCI datasets)
+- [ecommerce-sql-analysis](https://github.com/Devpatel7777/ecommerce-sql-analysis) — Normalized 7-table 3NF MySQL InnoDB analytics queries
+- [power-bi-final](https://github.com/Devpatel7777/power-bi-final) — `crop_executive.pbix` (4 pages, `AVERAGE()` DAX) & `power_bi_final_project_.pbix` (8 tables, `844.02K` sales)
+- [ML-Crop-Recommendation](https://github.com/Devpatel7777/ML-Crop-Recommendation) — 22-class Crop classifier (`99.55%` holdout / `99.45%` 5-fold CV)
+- [AI-Travel-Planner](https://github.com/Devpatel7777/AI-Travel-Planner) — LangChain tool-calling agent + Groq + Serper Search
 
-## Security choices
+## Local Preview
 
-- No backend, login system, database, analytics tracker, external fonts, third-party JavaScript, or contact form storage.
-- No API keys or `.env` files are needed by this static portfolio. Do not place private keys in browser JavaScript or commit secrets to Git.
-- External links opened in new tabs use `rel="noopener noreferrer"`.
-- Contact controls use `mailto:` and `tel:` links. The call link targets `+91 93289 77322`; on a phone it should open the device's call flow, while desktop behavior depends on installed calling applications.
-- Netlify headers include Content Security Policy and additional security headers. They only take effect if the hosting provider sends them.
-- Project buttons link to individual public repositories, rather than the GitHub profile landing page.
-
-## Project repositories linked
-
-- Sales Analytics Dashboard: https://github.com/Devpatel7777/power-bi-final
-- E-Commerce Sales & Customer Analysis: https://github.com/Devpatel7777/ecommerce-sql-analysis
-- Crop Recommendation System: https://github.com/Devpatel7777/ML-Crop-Recommendation
-- GenAI Application Suite: https://github.com/Devpatel7777/Gen_AI
-- AI Travel Planner: https://github.com/Devpatel7777/AI-Travel-Planner
-
-## Before publishing
-
-- Test every repository link and resume link from the deployed HTTPS domain.
-- Add certificate verification links only when the actual public URLs or certificate files are available.
-- The phone number and email are public because they appear in the resume. Consider whether you are comfortable publishing them, since public contact details can attract spam.
-- Configure a custom domain only after checking DNS and HTTPS settings.
-- Security headers have not been independently penetration-tested. This is a static portfolio starter, not a security-audited production application.
-
-## Included resume PDFs
-
-- `assets/resumes/Dev_Patel_Data_Analyst_Resume.pdf`
-- `assets/resumes/Dev_Patel_Data_Scientist_Resume.pdf`
-- `assets/resumes/Dev_Patel_AI_ML_Resume.pdf`
-
-Resume facts and project metrics are reproduced from the supplied documents and have not been independently audited.
+```bash
+python -m http.server 8000
+```
+Open `http://localhost:8000`.

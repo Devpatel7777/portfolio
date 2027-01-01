@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#1A1818">
-  <meta name="description" content="Dev Patel — AI/ML Engineer: Computer Vision, GenAI Agents & ML APIs. Fraud Detection FastAPI MLOps (PR-AUC 0.9581), Multi-Domain Defect Vision (ResNet18, Grad-CAM, ONNX 0.9912 PR-AUC), HealthGuard Claim Triage (LangGraph HITL + ChromaDB), Power BI & MySQL 3NF.">
+  <meta name="description" content="Dev Patel — AI/ML Engineer: Defect Vision (0.9912 PR-AUC), Fraud FastAPI (0.9581 PR-AUC), HealthGuard LangGraph RAG, Power BI &amp; MySQL.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://dev-7-patel-portfolio.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dev-7-patel-portfolio.vercel.app/">
-  <meta property="og:title" content="Dev Patel — AI / ML Engineer · Computer Vision, GenAI Agents &amp; ML APIs">
-  <meta property="og:description" content="Interactive portfolio &amp; live AI/ML systems by Dev Patel: Fraud Detection FastAPI MLOps, Multi-Domain Defect Vision (ONNX/Grad-CAM), HealthGuard LangGraph HITL Agent, Power BI &amp; MySQL 3NF.">
+  <meta property="og:title" content="Dev Patel — AI/ML Engineer | CV, GenAI Agents &amp; ML APIs">
+  <meta property="og:description" content="Interactive portfolio &amp; live AI/ML systems by Dev Patel: Defect Vision (ONNX/Grad-CAM), Fraud FastAPI MLOps, HealthGuard LangGraph RAG, Power BI &amp; MySQL.">
   <meta property="og:image" content="https://dev-7-patel-portfolio.vercel.app/assets/og-banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Dev Patel — AI / ML Engineer · Computer Vision, GenAI Agents &amp; ML APIs">
+  <meta name="twitter:title" content="Dev Patel — AI/ML Engineer | CV, GenAI Agents &amp; ML APIs">
   <meta name="twitter:description" content="Interactive portfolio with live MLOps, Computer Vision, Agentic RAG &amp; BI sandboxes by Dev Patel. Immediate joiner.">
   <meta name="twitter:image" content="https://dev-7-patel-portfolio.vercel.app/assets/og-banner.png">
-  <title>Dev Patel — AI / ML Engineer · Computer Vision, GenAI Agents &amp; ML APIs</title>
+  <title>Dev Patel — AI/ML Engineer | CV, GenAI Agents &amp; ML APIs</title>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="rooms/prepaint.js"></script>
-  <link rel="stylesheet" href="style.css?v=6.1">
+  <link rel="stylesheet" href="style.css?v=6.2">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -305,7 +305,7 @@
               <p class="ch__org">Ahmedabad / Gandhinagar · Full-time &amp; Remote Ready</p>
               <ul class="ch__b">
                 <li>Built and tested 3 flagship AI/ML projects: Credit Card Fraud Detection FastAPI (0.9581 Test PR-AUC, Docker), Multi-Domain Defect Vision (PyTorch ResNet18, Grad-CAM, ONNX Runtime), and HealthGuard Claim Triage (LangGraph HITL + ChromaDB).</li>
-                <li>Maintains public GitHub builds across Multi-PDF Campus RAG, Power BI star schemas, and 3NF MySQL analytical queries.</li>
+                <li>Maintains public GitHub builds across Multi-PDF Campus RAG, Power BI star schemas, and 7-table 3NF MySQL analytical queries.</li>
               </ul>
             </li>
             <li class="ch" data-when="May 2026 — Jun 2026" data-y="2026">
@@ -703,27 +703,27 @@
         <form class="mform" id="reqForm">
           <input name="company_site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;pointer-events:none">
           <div class="mform__row">
-            <label>
+            <label for="cfName">
               <span>Recruiter / Hiring name</span>
-              <input name="name" type="text" required placeholder="e.g. Aarav Shah">
+              <input id="cfName" name="name" type="text" required placeholder="e.g. Aarav Shah">
             </label>
-            <label>
+            <label for="cfEmail">
               <span>Company email</span>
-              <input name="email" type="email" required placeholder="hr@company.com">
+              <input id="cfEmail" name="email" type="email" required placeholder="hr@company.com">
             </label>
           </div>
-          <label>
+          <label for="cfRole">
             <span>Target role track</span>
-            <select name="role">
+            <select id="cfRole" name="role">
               <option value="Data Analyst / BI Role">Data Analyst / Power BI Role</option>
               <option value="Data Scientist Role">Data Scientist Role</option>
               <option value="ML / AI Engineering Role">ML / AI Engineering Role</option>
               <option value="Data Analytics Internship / Trainee">Data Analytics Internship / Trainee</option>
             </select>
           </label>
-          <label>
+          <label for="cfMsg">
             <span>Interview or role details</span>
-            <textarea name="message" rows="3" required placeholder="Share company name, role description, or interview timing..."></textarea>
+            <textarea id="cfMsg" name="message" rows="3" required placeholder="Share company name, role description, or interview timing..."></textarea>
           </label>
           <div class="mform__bot">
             <small id="eqStatus" style="opacity:.6">Replies within 24 hours</small>
@@ -851,7 +851,7 @@
     </div>
   </div>
 
-  <script src="main.js?v=6.4"></script>
+  <script src="main.js?v=6.5"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
