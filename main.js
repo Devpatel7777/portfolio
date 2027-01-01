@@ -1165,7 +1165,7 @@
         sub: 'ResNet18 + Grad-CAM + ONNX · Tri-Gate OOD',
         repo: 'https://github.com/Devpatel7777/manufacturing-defect-vision',
         ladder: ['3,043 Multi-Domain Surface Parts', '320×320 Letterbox Aspect Preserve', 'ResNet18 + Grad-CAM (87.1% Hit)', 'ONNX 25.27ms + Tri-Gate OOD'],
-        kpis: [['0.9893', 'TEST PR-AUC'], ['99.6%', 'DEFECT PROB'], ['24.8ms', 'ONNX RUNTIME']],
+        kpis: [['0.9893', 'TEST PR-AUC'], ['100.0%', 'DEFECT PROB'], ['22.6ms', 'ONNX RUNTIME']],
         plotTop: ['SURFACE INSPECTOR // RESNET18 + GRAD-CAM', 'MULTI-DOMAIN + TRI-GATE OOD'],
         tiles: [
           { lbl: 'DOMAIN PR-AUC', type: 'eq', vals: [99, 97, 94, 88, 92, 98, 86, 95, 99, 91, 89, 96] },
@@ -1449,17 +1449,19 @@
       }
 
       if (st.kind === 'vision') {
+        const SVER = '?v=6.0';
         const samples = {
-          cast: { label: 'Cast-Def', surface: 'casting', p: 0.996, hx: 0.66, hy: 0.54, zone: 'CENTER-RIGHT', lat: '24.8ms', ood: false },
-          mag:  { label: 'Mag-Crack', surface: 'ferrite', p: 0.984, hx: 0.34, hy: 0.38, zone: 'UPPER-LEFT', lat: '25.3ms', ood: false },
-          kol:  { label: 'Kolektor', surface: 'copper', p: 0.941, hx: 0.52, hy: 0.68, zone: 'LOWER-CENTER', lat: '25.9ms', ood: false },
-          ok:   { label: 'Clean OK', surface: 'clean', p: 0.032, hx: 0.50, hy: 0.50, zone: 'CLEAR', lat: '23.4ms', ood: false },
-          ood:  { label: 'OOD Guard', surface: 'ood', p: 0.0, hx: 0.50, hy: 0.50, zone: 'QUARANTINED', lat: '6.2ms', ood: true }
+          cast: { label: 'Cast-Def', part: 'cast_def_0_100', orig: `assets/defect-samples/cast_orig.webp${SVER}`, cam: `assets/defect-samples/cast_cam.webp${SVER}`, p: 1.0, hx: 0.87, hy: 0.44, bbox: [0.738, 0.266, 0.997, 0.619], zone: 'MIDDLE-RIGHT', lat: '22.6ms', ood: false },
+          mag:  { label: 'Mag-Crack', part: 'exp4_num_28453', orig: `assets/defect-samples/mag_orig.webp${SVER}`, cam: `assets/defect-samples/mag_cam.webp${SVER}`, p: 0.8182, hx: 0.33, hy: 0.66, bbox: [0.166, 0.325, 0.497, 0.997], zone: 'LOWER-LEFT', lat: '22.3ms', ood: false },
+          kol:  { label: 'Kolektor', part: 'kos48_Part5', orig: `assets/defect-samples/kol_orig.webp${SVER}`, cam: `assets/defect-samples/kol_cam.webp${SVER}`, p: 1.0, hx: 0.64, hy: 0.65, bbox: [0.519, 0.531, 0.756, 0.759], zone: 'MIDDLE-CENTER', lat: '21.5ms', ood: false },
+          ok:   { label: 'Clean OK', part: 'cast_ok_0_1018', orig: `assets/defect-samples/ok_orig.webp${SVER}`, cam: `assets/defect-samples/ok_cam.webp${SVER}`, p: 0.0036, hx: 0.47, hy: 0.34, bbox: null, zone: 'CLEAR', lat: '21.6ms', ood: false },
+          ood:  { label: 'OOD Guard', part: 'non_metal_pcb', orig: `assets/defect-samples/ood_orig.webp${SVER}`, cam: null, p: 0.0, hx: 0.50, hy: 0.50, bbox: null, zone: 'QUARANTINED', lat: '6.2ms', ood: true, oodReason: 'Sim 0.757 < 0.864 · Sat 126.5 > 38' }
         };
         let activeSample = 'cast', thr = 0.60, showCam = true, customImg = null, customStats = null;
+        const imgCache = new Map();
 
-        const cOrig = document.createElement('canvas'); cOrig.width = 176; cOrig.height = 96;
-        const cCam = document.createElement('canvas'); cCam.width = 176; cCam.height = 96;
+        const cOrig = document.createElement('canvas'); cOrig.width = 320; cOrig.height = 320;
+        const cCam = document.createElement('canvas'); cCam.width = 320; cCam.height = 320;
         const capZone = document.createElement('b');
 
         const f1 = document.createElement('div'); f1.className = 'wb-cv__frame';
@@ -1497,82 +1499,52 @@
         upLbl.appendChild(upInp);
         ctrlBar.append(thrLbl, camLbl, upLbl);
 
-        const drawSurface = (ctx, key, W, H) => {
-          if (key === 'custom' && customImg) {
-            ctx.fillStyle = '#0F1218'; ctx.fillRect(0, 0, W, H);
-            const scale = Math.min(W / customImg.width, H / customImg.height);
-            const dw = customImg.width * scale, dh = customImg.height * scale;
-            ctx.drawImage(customImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
-            return;
+        const getAssetImg = url => {
+          if (!url) return null;
+          if (!imgCache.has(url)) {
+            const im = new Image();
+            im.decoding = 'async';
+            im.onload = () => syncVision();
+            im.src = url;
+            imgCache.set(url, im);
           }
-          if (key === 'ood') {
-            const g = ctx.createLinearGradient(0, 0, W, H);
-            g.addColorStop(0, '#ff6b4a'); g.addColorStop(0.5, '#f5d042'); g.addColorStop(1, '#34d399');
-            ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-            ctx.fillStyle = 'rgba(20,24,34,.7)'; ctx.font = 'bold 10px JetBrains Mono, monospace';
-            ctx.fillText('NON-INDUSTRIAL OOD SAMPLE', 12, H / 2 + 3);
-            return;
-          }
-          ctx.fillStyle = key === 'copper' ? '#2c221b' : '#1b1f26';
-          ctx.fillRect(0, 0, W, H);
-          if (key === 'casting' || key === 'clean') {
-            const g = ctx.createRadialGradient(W * 0.5, H * 0.5, 6, W * 0.5, H * 0.5, 44);
-            g.addColorStop(0, '#101216'); g.addColorStop(0.32, '#5c6470'); g.addColorStop(0.62, '#2d333d'); g.addColorStop(0.86, '#76808f'); g.addColorStop(1, '#181c22');
-            ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W * 0.5, H * 0.5, 43, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = 'rgba(255,255,255,.12)';
-            for (let rad = 16; rad < 42; rad += 5) { ctx.beginPath(); ctx.arc(W * 0.5, H * 0.5, rad, 0, Math.PI * 2); ctx.stroke(); }
-          } else if (key === 'ferrite') {
-            ctx.fillStyle = '#25282e'; ctx.fillRect(10, 8, W - 20, H - 16);
-            ctx.strokeStyle = 'rgba(255,255,255,.07)';
-            for (let x = 14; x < W - 14; x += 9) { ctx.beginPath(); ctx.moveTo(x, 8); ctx.lineTo(x, H - 8); ctx.stroke(); }
-          } else if (key === 'copper') {
-            ctx.fillStyle = '#3c2a1e'; ctx.fillRect(8, 8, W - 16, H - 16);
-            ctx.strokeStyle = 'rgba(223,186,116,.14)';
-            for (let x = 12; x < W - 12; x += 7) { ctx.beginPath(); ctx.moveTo(x, 8); ctx.lineTo(x, H - 8); ctx.stroke(); }
-          }
-          if (key === 'casting') {
-            ctx.fillStyle = '#07080a';
-            [[0.66, 0.54, 4.5], [0.69, 0.49, 2.6], [0.63, 0.58, 2.2]].forEach(([fx, fy, r0]) => {
-              ctx.beginPath(); ctx.arc(W * fx, H * fy, r0, 0, Math.PI * 2); ctx.fill();
-            });
-          } else if (key === 'ferrite') {
-            ctx.strokeStyle = '#090b0f'; ctx.lineWidth = 2.4;
-            ctx.beginPath(); ctx.moveTo(W * 0.25, H * 0.26); ctx.lineTo(W * 0.34, H * 0.38); ctx.lineTo(W * 0.43, H * 0.47); ctx.stroke();
-          } else if (key === 'copper') {
-            ctx.strokeStyle = '#120d09'; ctx.lineWidth = 1.8;
-            ctx.beginPath(); ctx.moveTo(W * 0.46, H * 0.62); ctx.bezierCurveTo(W * 0.51, H * 0.67, W * 0.54, H * 0.72, W * 0.60, H * 0.71); ctx.stroke();
-          }
+          const im = imgCache.get(url);
+          return im.complete && im.naturalWidth > 0 ? im : null;
         };
 
-        const getSurfaceBox = (key, W, H) => {
-          if (key === 'custom' && customImg) {
-            const scale = Math.min(W / customImg.width, H / customImg.height);
-            const dw = customImg.width * scale, dh = customImg.height * scale;
-            return { x: (W - dw) / 2, y: (H - dh) / 2, w: dw, h: dh };
-          }
-          return { x: 0, y: 0, w: W, h: H };
+        const drawImgFrame = (ctx, imgObj, W, H) => {
+          ctx.fillStyle = '#0F1218';
+          ctx.fillRect(0, 0, W, H);
+          if (!imgObj) return null;
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          const scale = Math.min(W / imgObj.width, H / imgObj.height);
+          const dw = imgObj.width * scale, dh = imgObj.height * scale;
+          const dx = (W - dw) / 2, dy = (H - dh) / 2;
+          ctx.drawImage(imgObj, dx, dy, dw, dh);
+          return { x: dx, y: dy, w: dw, h: dh };
         };
 
         const syncVision = () => {
-          const info = activeSample === 'custom' && customStats ? customStats : samples[activeSample];
-          const surfKey = activeSample === 'custom' ? 'custom' : info.surface;
+          const isCustom = activeSample === 'custom';
+          const info = isCustom && customStats ? customStats : samples[activeSample];
+          const origImg = isCustom ? customImg : getAssetImg(info.orig);
+          const camImg = isCustom ? customImg : ((showCam && info.cam) ? getAssetImg(info.cam) : origImg);
           const W = cOrig.width, H = cOrig.height;
           const octx = cOrig.getContext('2d'), hctx = cCam.getContext('2d');
-          drawSurface(octx, surfKey, W, H);
-          drawSurface(hctx, surfKey, W, H);
+          drawImgFrame(octx, origImg, W, H);
+          const box = drawImgFrame(hctx, camImg, W, H);
 
-          const box = getSurfaceBox(surfKey, W, H);
           const rejected = !info.ood && info.p >= thr;
-          if (showCam && !info.ood && (info.p >= 0.25 || activeSample !== 'custom')) {
+          if (box && showCam && !info.ood) {
             hctx.save();
             hctx.beginPath();
             hctx.rect(box.x, box.y, box.w, box.h);
             hctx.clip();
-            const x = box.x + info.hx * box.w;
-            const y = box.y + info.hy * box.h;
-            const r0 = Math.max(11, Math.min(box.w, box.h) * (0.28 + 0.16 * info.p));
-            if (info.p >= 0.25) {
-              const jet = hctx.createRadialGradient(x, y, 1.5, x, y, r0);
+            if (isCustom && info.p >= 0.25) {
+              const x = box.x + info.hx * box.w, y = box.y + info.hy * box.h;
+              const r0 = Math.max(14, Math.min(box.w, box.h) * (0.28 + 0.16 * info.p));
+              const jet = hctx.createRadialGradient(x, y, 2, x, y, r0);
               jet.addColorStop(0, rejected ? 'rgba(239,68,68,.90)' : 'rgba(34,211,238,.55)');
               jet.addColorStop(0.45, rejected ? 'rgba(245,158,11,.65)' : 'rgba(16,185,129,.28)');
               jet.addColorStop(0.80, 'rgba(34,211,238,.30)');
@@ -1581,41 +1553,49 @@
               hctx.fillRect(box.x, box.y, box.w, box.h);
             }
             if (rejected) {
-              const hw = Math.max(6, Math.min(13, box.w * 0.28));
-              const hh = Math.max(6, Math.min(11, box.h * 0.18));
-              const bx = Math.max(box.x + 1, Math.min(box.x + box.w - hw * 2 - 1, x - hw));
-              const by = Math.max(box.y + 1, Math.min(box.y + box.h - hh * 2 - 1, y - hh));
               hctx.strokeStyle = '#fef08a';
-              hctx.lineWidth = 1.2;
-              hctx.strokeRect(bx, by, hw * 2, hh * 2);
+              hctx.lineWidth = 4;
+              if (info.bbox) {
+                const [x1, y1, x2, y2] = info.bbox;
+                hctx.strokeRect(
+                  box.x + x1 * box.w + 1,
+                  box.y + y1 * box.h + 1,
+                  Math.max(8, (x2 - x1) * box.w - 2),
+                  Math.max(8, (y2 - y1) * box.h - 2)
+                );
+              } else {
+                const x = box.x + info.hx * box.w, y = box.y + info.hy * box.h;
+                const hw = Math.max(10, box.w * 0.24), hh = Math.max(8, box.h * 0.18);
+                const bx = Math.max(box.x + 1, Math.min(box.x + box.w - hw * 2 - 1, x - hw));
+                const by = Math.max(box.y + 1, Math.min(box.y + box.h - hh * 2 - 1, y - hh));
+                hctx.strokeRect(bx, by, hw * 2, hh * 2);
+              }
             }
             hctx.restore();
           }
 
-          if (showCam && info.ood && activeSample === 'custom') {
+          if (box && showCam && info.ood) {
             hctx.save();
             hctx.beginPath(); hctx.rect(box.x, box.y, box.w, box.h); hctx.clip();
-            hctx.fillStyle = 'rgba(229, 169, 60, .18)';
+            hctx.fillStyle = 'rgba(229, 169, 60, .20)';
             hctx.fillRect(box.x, box.y, box.w, box.h);
-            hctx.strokeStyle = 'rgba(229, 169, 60, .85)'; hctx.lineWidth = 1.5;
-            hctx.strokeRect(box.x + 1, box.y + 1, box.w - 2, box.h - 2);
+            hctx.strokeStyle = 'rgba(229, 169, 60, .92)'; hctx.lineWidth = 5;
+            hctx.strokeRect(box.x + 2.5, box.y + 2.5, box.w - 5, box.h - 5);
             hctx.restore();
           }
 
           capZone.textContent = info.ood ? 'QUARANTINED' : (rejected ? info.zone : 'CLEAR');
           if (info.ood) {
-            roL.textContent = activeSample === 'custom'
-              ? `[Tri-Gate OOD] ${info.label} blocked (${info.oodReason})`
-              : 'Tri-Gate OOD Blocked (Cosine/Entropy > τ)';
+            roL.textContent = `[Tri-Gate OOD] ${isCustom ? info.label : info.part} blocked (${info.oodReason})`;
             roR.textContent = 'OOD QUARANTINE';
             roR.className = 'wb-verdict is-warn';
             renderKpis(kpisEl, [['0.9893', 'TEST PR-AUC'], ['OOD FAIL', 'TRI-GATE GUARD'], [info.lat, 'GUARD LATENCY']]);
           } else {
-            const tagPrefix = activeSample === 'custom' ? '[Local Scan] ' : '';
-            roL.textContent = `${tagPrefix}${info.label} · p=${(info.p * 100).toFixed(1)}% vs Gate ${thr.toFixed(2)}`;
+            const nameTag = isCustom ? `[Local Scan] ${info.label}` : info.part;
+            roL.textContent = `${nameTag} · p=${(info.p * 100).toFixed(1)}% vs Gate ${thr.toFixed(2)}`;
             roR.textContent = rejected ? `REJECT · ${info.zone}` : 'PASS · CLEAN';
             roR.className = 'wb-verdict ' + (rejected ? 'is-bad' : 'is-ok');
-            renderKpis(kpisEl, [['0.9893', 'TEST PR-AUC'], [`${(info.p * 100).toFixed(1)}%`, 'DEFECT PROB'], [info.lat, activeSample === 'custom' ? 'BROWSER SCAN' : 'ONNX RUNTIME']]);
+            renderKpis(kpisEl, [['0.9893', 'TEST PR-AUC'], [`${(info.p * 100).toFixed(1)}%`, 'DEFECT PROB'], [info.lat, isCustom ? 'BROWSER SCAN' : 'ONNX RUNTIME']]);
           }
         };
 
