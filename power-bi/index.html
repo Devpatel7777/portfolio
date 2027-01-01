@@ -42,7 +42,7 @@
       <p class="eyebrow">Door 01 · Business Intelligence</p>
       <h1>Executive Power BI systems built on star schemas and clean DAX.</h1>
       <p>
-        Designed to replace spreadsheet guesswork with cross-filtered regional telemetry, cohort retention tracking, and clear YoY margin visibility.
+        Featuring the 4-page Precision Agronomy &amp; Crop Executive dashboard (<code>crop_executive.pbix</code>) with <code>AVERAGE()</code> DAX &amp; What-If parameters, alongside the 4-view Retail Star Schema Sales report (<code>power_bi_final_project_.pbix</code>).
       </p>
       <div class="intro__acts">
         <button type="button" class="rbtn" data-arch="powerbi">Architecture &amp; Metrics ↗</button>
@@ -52,128 +52,20 @@
     <section class="stack">
       <article class="card on">
         <div class="card__body">
-          <span class="card__kicker">01 / Featured Dashboard</span>
-          <h2>Sales Analytics Dashboard (10,000+ Rows)</h2>
+          <span class="card__kicker">01 / Featured PBIX · crop_executive.pbix</span>
+          <h2>Precision Agronomy &amp; Crop Intelligence (4 Pages)</h2>
           <p class="card__desc">
-            <strong>Problem → Approach → Result:</strong> Replaced manual spreadsheet tracking by modeling 10,000+ sales rows via Power Query into a Star Schema (Sales Fact + Customer, Product &amp; Region dimensions), cutting manual reporting effort and surfacing 8 regional/retention KPIs.
+            <strong>Problem → Approach → Result:</strong> Raw crop spreadsheets often sum temperatures (<code>55,153°C</code>) or soil pH (<code>13,965</code>) in default visuals. Built the 4-page <strong>crop_executive.pbix</strong> report (<em>Overview</em>, <em>NPK &amp; Soil</em>, <em>7-Slider Crop Finder</em>, and <em>Custom Crop Tooltip</em>) in Precision Agronomy Studio Dark over 2,200 balanced rows using <code>AVERAGE()</code> DAX and a <code>Temp Input</code> What-If parameter.
           </p>
           <div class="tags">
-            <span class="tag">Power BI</span>
-            <span class="tag">DAX</span>
-            <span class="tag">Power Query</span>
-            <span class="tag">Star Schema</span>
-            <span class="tag">10K+ Sample Rows</span>
-          </div>
-          <div class="card__actions">
-            <a class="rbtn" href="https://github.com/Devpatel7777/power-bi-final" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
-            <a class="rbtn rbtn--ghost" href="../assets/resumes/Dev_Patel_Data_Analyst_Resume.pdf" target="_blank" rel="noopener noreferrer">Data Analyst Resume</a>
-          </div>
-        </div>
-
-        <div class="mon">
-          <div class="mon__bezel">
-            <div class="mon__bar">
-              <div class="mon__dots"><i></i><i></i><i></i></div>
-              <span class="mon__path">powerbi://sales-star-schema.pbix · interactive slicers</span>
-            </div>
-            <div class="mon__screen">
-              <div class="w-tabs" id="biFilter">
-                <button type="button" class="w-tab on" data-reg="ALL">All Regions</button>
-                <button type="button" class="w-tab" data-reg="WEST">West Zone</button>
-                <button type="button" class="w-tab" data-reg="SOUTH">South Zone</button>
-                <button type="button" class="w-tab" data-reg="EAST">East Zone</button>
-              </div>
-              <div class="w-tabs" id="biCatFilter" aria-label="Filter category">
-                <button type="button" class="w-tab on" data-cat="ALL">All Categories</button>
-                <button type="button" class="w-tab" data-cat="TECH">Technology</button>
-                <button type="button" class="w-tab" data-cat="FURN">Furniture</button>
-                <button type="button" class="w-tab" data-cat="OFFICE">Office Supplies</button>
-              </div>
-              <div class="w-kpis">
-                <div class="w-kpi"><span>Net Revenue</span><strong id="biRev">₹48.6L</strong></div>
-                <div class="w-kpi"><span>Orders</span><strong id="biOrd">10,420</strong></div>
-                <div class="w-kpi"><span>Gross Margin</span><strong id="biMgn">31.4%</strong></div>
-              </div>
-              <div class="w-tabs" id="biViewTabs">
-                <button type="button" class="w-tab on" data-bv="dash">Interactive Charts</button>
-                <button type="button" class="w-tab" data-bv="dax">DAX Measures</button>
-              </div>
-              <div class="pbi-viz" id="biDashPane">
-                <div class="pbi-box">
-                  <div class="pbi-box__lbl"><span>QUARTERLY TREND (Q1–Q4)</span><b id="biYoy">+18.4% YoY</b></div>
-                  <svg id="biTrendSvg" viewBox="0 0 240 88" fill="none"></svg>
-                </div>
-                <div class="pbi-box">
-                  <div class="pbi-box__lbl"><span>SUB-CATEGORY MIX</span><b>STAR SCHEMA</b></div>
-                  <div class="pbi-bars" id="biCats"></div>
-                </div>
-              </div>
-              <pre class="w-pre" id="biDax" hidden>Net Revenue := SUM(FactSales[NetAmount])
-
-YoY % :=
-VAR Prev = CALCULATE([Net Revenue], SAMEPERIODLASTYEAR(DimDate[Date]))
-RETURN DIVIDE([Net Revenue] - Prev, Prev)</pre>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="card flip">
-        <div class="card__body">
-          <span class="card__kicker">02 / Data Storytelling</span>
-          <h2>TATA Visualisation &amp; Executive KPI Design</h2>
-          <p class="card__desc">
-            Applied executive framing principles from the TATA Data Visualisation simulation: eliminating visual clutter, pairing high-contrast KPI cards with variance annotations, and formatting reports directly for C-suite decision cadence.
-          </p>
-          <div class="tags">
-            <span class="tag">TATA Data Vis</span>
-            <span class="tag">Deloitte Simulation</span>
-            <span class="tag">KPI Framing</span>
-            <span class="tag">Time Intelligence</span>
-          </div>
-          <div class="card__actions">
-            <a class="rbtn" href="../assets/certificates/TATA_Data_Visualisation.pdf" target="_blank" rel="noopener noreferrer">TATA Vis Cert ↗</a>
-            <a class="rbtn rbtn--ghost" href="../assets/certificates/Deloitte_Data_Analytics.pdf" target="_blank" rel="noopener noreferrer">Deloitte Cert ↗</a>
-            <a class="rbtn rbtn--ghost" href="../assets/certificates/TechTip24_PowerBI_Workshop.webp" target="_blank" rel="noopener noreferrer">Power BI Workshop ↗</a>
-          </div>
-        </div>
-
-        <div class="mon">
-          <div class="mon__bezel">
-            <div class="mon__bar">
-              <div class="mon__dots"><i></i><i></i><i></i></div>
-              <span class="mon__path" id="pbiShotPath">powerbi://power_bi_final_project_.pbix · Main Page</span>
-            </div>
-            <div class="mon__screen">
-              <div class="w-tabs" id="pbiShotTabs" aria-label="Switch real Power BI report page">
-                <button type="button" class="w-tab on" data-shot="main">Main Page</button>
-                <button type="button" class="w-tab" data-shot="region">Region Sales</button>
-                <button type="button" class="w-tab" data-shot="sales">Sales Report</button>
-                <button type="button" class="w-tab" data-shot="customer">Customer Analysis</button>
-              </div>
-              <img class="w-shot" id="pbiShotImg" src="../assets/pbi-main.webp" alt="Dev Patel Power BI Sales Analytics Dashboard Main Page screenshot" loading="lazy" />
-              <p class="w-shot-cap" id="pbiShotCap">Main Executive Page — 4 real report screenshots exported directly from Dev's power-bi-final .pbix file.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="card on">
-        <div class="card__body">
-          <span class="card__kicker">03 / Agronomic BI · crop.pbix Upgrade</span>
-          <h2>Crop Soil, Climate &amp; NPK Explorer (2,200 Rows)</h2>
-          <p class="card__desc">
-            <strong>Problem → Approach → Result:</strong> Raw crop spreadsheets often sum temperatures (<code>55,153°C</code>) or soil pH (<code>13,965</code>) in default tables and clip axis labels. Rebuilt into an executive dashboard over 2,200 samples across 22 balanced crops (100 rows each) using <code>AVERAGE()</code> DAX measures, climate biome clustering, and live rainfall/pH slicers feeding the 99.5% Crop ML model.
-          </p>
-          <div class="tags">
-            <span class="tag">crop.pbix</span>
-            <span class="tag">2,200 Rows · 22 Crops</span>
+            <span class="tag">crop_executive.pbix</span>
+            <span class="tag">4 Report Pages</span>
             <span class="tag">AVERAGE() DAX Fix</span>
-            <span class="tag">N · P · K Profiling</span>
-            <span class="tag">Climate Scatter</span>
+            <span class="tag">Temp What-If · 7 Sliders</span>
+            <span class="tag">Custom Tooltip</span>
           </div>
           <div class="card__actions">
-            <a class="rbtn" href="https://github.com/Devpatel7777/ML-Crop-Recommendation" target="_blank" rel="noopener noreferrer">Crop ML Repo ↗</a>
+            <a class="rbtn" href="https://github.com/Devpatel7777/power-bi-final" target="_blank" rel="noopener noreferrer">Download .pbix on GitHub ↗</a>
             <a class="rbtn rbtn--ghost" href="../machine-learning/" data-door="2">Open ML Model Room →</a>
           </div>
         </div>
@@ -182,7 +74,7 @@ RETURN DIVIDE([Net Revenue] - Prev, Prev)</pre>
           <div class="mon__bezel">
             <div class="mon__bar">
               <div class="mon__dots"><i></i><i></i><i></i></div>
-              <span class="mon__path" id="cropBiPath">powerbi://crop.pbix · 2,200 balanced rows · 22 crops</span>
+              <span class="mon__path" id="cropBiPath">powerbi://crop_executive.pbix · 4 pages · 2,200 rows</span>
             </div>
             <div class="mon__screen">
               <div class="w-tabs" id="cropBiomeTabs" aria-label="Filter crops by climate biome">
@@ -229,12 +121,12 @@ RETURN DIVIDE([Net Revenue] - Prev, Prev)</pre>
               <div class="crop-tbl-wrap" id="cropTblPane" hidden>
                 <table class="w-table" id="cropTable"></table>
               </div>
-              <pre class="w-pre w-pre--wrap" id="cropDax" hidden>// Exact AVERAGE() fixes replacing raw SUM() in crop.pbix
-Total Samples := COUNTROWS(Crop_recommendation)
+              <pre class="w-pre w-pre--wrap" id="cropDax" hidden>// Exact AVERAGE() fixes inside crop_executive.pbix
+Total Crops := DISTINCTCOUNT(Crop_recommendation[label])
 
 Avg Soil pH := AVERAGE(Crop_recommendation[ph])
 
-Avg Temperature °C := AVERAGE(Crop_recommendation[temperature])
+Avg Temp °C := AVERAGE(Crop_recommendation[temperature])
 
 Avg Rainfall mm := AVERAGE(Crop_recommendation[rainfall])
 
@@ -242,7 +134,115 @@ NPK Dominant Macro :=
 VAR n = AVERAGE(Crop_recommendation[N])
 VAR p = AVERAGE(Crop_recommendation[P])
 VAR k = AVERAGE(Crop_recommendation[K])
-RETURN IF(k >= n && k >= p, "Potassium (K)", IF(p >= n, "Phosphorus (P)", "Nitrogen (N)"))</pre>
+RETURN IF(k &gt;= n &amp;&amp; k &gt;= p, "Potassium (K)", IF(p &gt;= n, "Phosphorus (P)", "Nitrogen (N)"))</pre>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card flip">
+        <div class="card__body">
+          <span class="card__kicker">02 / Real Sales .pbix Screenshots</span>
+          <h2>Retail Sales Executive Dashboard (844.02K Sales)</h2>
+          <p class="card__desc">
+            Four report views exported directly from <code>power_bi_final_project_.pbix</code> tracking <code>844.02K</code> total sales, <code>253.21K</code> profit, <code>1K</code> orders, and <code>20.27</code> YoY growth across TATA &amp; Deloitte visual framing benchmarks.
+          </p>
+          <div class="tags">
+            <span class="tag">844.02K Sales · 1K Orders</span>
+            <span class="tag">TATA Data Vis</span>
+            <span class="tag">Deloitte Simulation</span>
+            <span class="tag">Time Intelligence</span>
+          </div>
+          <div class="card__actions">
+            <a class="rbtn" href="https://github.com/Devpatel7777/power-bi-final" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+            <a class="rbtn rbtn--ghost" href="../assets/certificates/TATA_Data_Visualisation.pdf" target="_blank" rel="noopener noreferrer">TATA Vis Cert ↗</a>
+            <a class="rbtn rbtn--ghost" href="../assets/certificates/Deloitte_Data_Analytics.pdf" target="_blank" rel="noopener noreferrer">Deloitte Cert ↗</a>
+          </div>
+        </div>
+
+        <div class="mon">
+          <div class="mon__bezel">
+            <div class="mon__bar">
+              <div class="mon__dots"><i></i><i></i><i></i></div>
+              <span class="mon__path" id="pbiShotPath">powerbi://power_bi_final_project_.pbix · Main Page</span>
+            </div>
+            <div class="mon__screen">
+              <div class="w-tabs" id="pbiShotTabs" aria-label="Switch real Power BI report page">
+                <button type="button" class="w-tab on" data-shot="main">Main Page</button>
+                <button type="button" class="w-tab" data-shot="region">Region Sales</button>
+                <button type="button" class="w-tab" data-shot="sales">Sales Report</button>
+                <button type="button" class="w-tab" data-shot="customer">Customer Analysis</button>
+              </div>
+              <img class="w-shot" id="pbiShotImg" src="../assets/pbi-main.webp" alt="Dev Patel Power BI Sales Analytics Dashboard Main Page screenshot" loading="lazy" />
+              <p class="w-shot-cap" id="pbiShotCap">Main Executive Page (844.02K sales, 253.21K profit, 1K orders) — exported from power_bi_final_project_.pbix.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card on">
+        <div class="card__body">
+          <span class="card__kicker">03 / Interactive DAX Pattern Sandbox</span>
+          <h2>Star Schema &amp; SAMEPERIODLASTYEAR Pattern</h2>
+          <p class="card__desc">
+            <strong>Problem → Approach → Result:</strong> Interactive slicer sandbox demonstrating regional cross-filtering across FactSales + Date/Product/Region dimension tables and how wrapping <code>[Net Revenue]</code> avoids outer scalar VAR freeze in <code>SAMEPERIODLASTYEAR</code> YoY DAX.
+          </p>
+          <div class="tags">
+            <span class="tag">Power BI</span>
+            <span class="tag">DAX YoY Fix</span>
+            <span class="tag">Power Query</span>
+            <span class="tag">Star Schema</span>
+            <span class="tag">Sample Telemetry</span>
+          </div>
+          <div class="card__actions">
+            <a class="rbtn" href="https://github.com/Devpatel7777/power-bi-final" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+            <a class="rbtn rbtn--ghost" href="../assets/resumes/Dev_Patel_Data_Analyst_Resume.pdf" target="_blank" rel="noopener noreferrer">Data Analyst Resume</a>
+          </div>
+        </div>
+
+        <div class="mon">
+          <div class="mon__bezel">
+            <div class="mon__bar">
+              <div class="mon__dots"><i></i><i></i><i></i></div>
+              <span class="mon__path">powerbi://sales-star-schema-sandbox · interactive slicers</span>
+            </div>
+            <div class="mon__screen">
+              <div class="w-tabs" id="biFilter">
+                <button type="button" class="w-tab on" data-reg="ALL">All Regions</button>
+                <button type="button" class="w-tab" data-reg="WEST">West Zone</button>
+                <button type="button" class="w-tab" data-reg="SOUTH">South Zone</button>
+                <button type="button" class="w-tab" data-reg="EAST">East Zone</button>
+              </div>
+              <div class="w-tabs" id="biCatFilter" aria-label="Filter category">
+                <button type="button" class="w-tab on" data-cat="ALL">All Categories</button>
+                <button type="button" class="w-tab" data-cat="TECH">Technology</button>
+                <button type="button" class="w-tab" data-cat="FURN">Furniture</button>
+                <button type="button" class="w-tab" data-cat="OFFICE">Office Supplies</button>
+              </div>
+              <div class="w-kpis">
+                <div class="w-kpi"><span>Net Revenue</span><strong id="biRev">₹48.6L</strong></div>
+                <div class="w-kpi"><span>Orders</span><strong id="biOrd">10,420</strong></div>
+                <div class="w-kpi"><span>Gross Margin</span><strong id="biMgn">31.4%</strong></div>
+              </div>
+              <div class="w-tabs" id="biViewTabs">
+                <button type="button" class="w-tab on" data-bv="dash">Interactive Charts</button>
+                <button type="button" class="w-tab" data-bv="dax">DAX Measures</button>
+              </div>
+              <div class="pbi-viz" id="biDashPane">
+                <div class="pbi-box">
+                  <div class="pbi-box__lbl"><span>QUARTERLY TREND (Q1–Q4)</span><b id="biYoy">+18.4% YoY</b></div>
+                  <svg id="biTrendSvg" viewBox="0 0 240 88" fill="none"></svg>
+                </div>
+                <div class="pbi-box">
+                  <div class="pbi-box__lbl"><span>SUB-CATEGORY MIX</span><b>STAR SCHEMA</b></div>
+                  <div class="pbi-bars" id="biCats"></div>
+                </div>
+              </div>
+              <pre class="w-pre" id="biDax" hidden>Net Revenue := SUM(FactSales[NetAmount])
+
+YoY % :=
+VAR Prev = CALCULATE([Net Revenue], SAMEPERIODLASTYEAR(DimDate[Date]))
+RETURN DIVIDE([Net Revenue] - Prev, Prev)</pre>
             </div>
           </div>
         </div>
@@ -250,7 +250,7 @@ RETURN IF(k >= n && k >= p, "Potassium (K)", IF(p >= n, "Phosphorus (P)", "Nitro
     </section>
   </main>
 
-  <script src="../rooms/room.js?v=3.5"></script>
+  <script src="../rooms/room.js?v=3.6"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

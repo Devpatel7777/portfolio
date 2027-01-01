@@ -65,19 +65,19 @@
   /* ---------- One-Click Architecture Diagram & Live Metrics Modal ---------- */
   const ARCH_SPECS = {
     powerbi: {
-      eyebrow: 'DOOR 01 · STAR SCHEMA PIPELINE',
-      title: 'Power BI Semantic Model & DAX Engine',
+      eyebrow: 'DOOR 01 · CROP EXECUTIVE PBIX & SALES STAR SCHEMA',
+      title: 'Crop Executive BI (4 Pages) & Sales DAX Engine',
       steps: [
-        ['01 / Ingestion', '10,420+ Sales Rows (CSV / ERP)'],
-        ['02 / Power Query', 'Typed Schemas & Null Guards'],
-        ['03 / Star Schema', 'FactSales + Date / Product / Region'],
-        ['04 / DAX Engine', 'YoY Growth %, Margin & Retention']
+        ['01 / Crop Ingestion', 'crop_executive.pbix · 2,200 Rows (22 Balanced Crops)'],
+        ['02 / DAX Repair', 'AVERAGE() Measures Replacing Raw SUM() Distortions'],
+        ['03 / What-If & Tooltip', 'Temp Input Parameter · 7 Slicers · Report Tooltip'],
+        ['04 / Retail Sales', 'power_bi_final_project_.pbix · 844.02K Sales / 1K Orders']
       ],
       metrics: [
-        ['10,420+', 'Orders Modeled'],
-        ['₹48.6L', 'Tracked Revenue'],
-        ['31.4%', 'Average Margin'],
-        ['4 Zones', 'Star-Schema Slices']
+        ['4 + 4 Pages', 'Crop Exec + Sales PBIX'],
+        ['6.47 pH', '103.5 mm Avg Rain'],
+        ['844.02K', 'Sales Report Total'],
+        ['20.27', 'Sales YoY Growth']
       ]
     },
     sql: {

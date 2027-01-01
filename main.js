@@ -1118,20 +1118,6 @@
 
     const STAGES = [
       {
-        kind: 'gaussian', door: 2,
-        title: 'Fraud Detection MLOps API',
-        sub: 'HistGB (0.9581 PR-AUC) · 60/20/20 Split · Docker',
-        repo: 'https://github.com/Devpatel7777/fraud-detection-mlops',
-        ladder: ['6 Plain Transaction Features', 'Leak-Free 60/20/20 Split', 'HistGB (0.9581 PR-AUC) · RF · LR', 'FastAPI · 5 pytest · Docker · CI'],
-        kpis: [['0.9581', 'TEST PR-AUC'], ['0.0%', 'FRAUD RISK'], ['7.5ms', 'FASTAPI API']],
-        plotTop: ['FRAUD RISK SCORING // HISTGRADIENTBOOSTING', '60/20/20 SPLIT · 0.9930 ROC-AUC'],
-        tiles: [
-          { lbl: 'MODEL PR-AUC', type: 'eq', vals: [96, 95, 60, 99, 91, 90, 88, 74, 96, 95, 73, 90] },
-          { lbl: 'FEATURE DRIVERS', type: 'hb', vals: [86, 40, 10] },
-          { lbl: 'THRESHOLD F1', type: 'spark', pts: '2,24 24,19 46,12 68,6 90,8 114,5' }
-        ]
-      },
-      {
         kind: 'vision', door: null, projId: 'defect-vision',
         title: 'Multi-Domain Defect Vision',
         sub: 'ResNet18 + Grad-CAM + ONNX · 224-Tile Leak-Free',
@@ -1143,6 +1129,20 @@
           { lbl: 'DOMAIN PR-AUC', type: 'eq', vals: [99, 97, 94, 88, 92, 98, 86, 95, 99, 91, 89, 96] },
           { lbl: 'ONNX SPEEDUP', type: 'hb', vals: [92, 68, 42] },
           { lbl: 'RECALL @THR', type: 'spark', pts: '2,24 24,18 46,14 68,9 90,6 114,4' }
+        ]
+      },
+      {
+        kind: 'gaussian', door: 2,
+        title: 'Fraud Detection MLOps API',
+        sub: 'HistGB (0.9581 PR-AUC) · 60/20/20 Split · Docker',
+        repo: 'https://github.com/Devpatel7777/fraud-detection-mlops',
+        ladder: ['6 Plain Transaction Features', 'Leak-Free 60/20/20 Split', 'HistGB (0.9581 PR-AUC) · RF · LR', 'FastAPI · 5 pytest · Docker · CI'],
+        kpis: [['0.9581', 'TEST PR-AUC'], ['0.0%', 'FRAUD RISK'], ['7.5ms', 'FASTAPI API']],
+        plotTop: ['FRAUD RISK SCORING // HISTGRADIENTBOOSTING', '60/20/20 SPLIT · 0.9930 ROC-AUC'],
+        tiles: [
+          { lbl: 'MODEL PR-AUC', type: 'eq', vals: [96, 95, 60, 99, 91, 90, 88, 74, 96, 95, 73, 90] },
+          { lbl: 'FEATURE DRIVERS', type: 'hb', vals: [86, 40, 10] },
+          { lbl: 'THRESHOLD F1', type: 'spark', pts: '2,24 24,19 46,12 68,6 90,8 114,5' }
         ]
       },
       {
@@ -1174,20 +1174,6 @@
         ]
       },
       {
-        kind: 'bi', door: 0,
-        title: 'Power BI & Executive BI',
-        sub: 'Star Schema · Fixed YoY DAX Telemetry',
-        repo: 'https://github.com/Devpatel7777/power-bi-final',
-        ladder: ['Ingest 10,420+ Sales Rows', 'Clean Schemas in Power Query', 'Model FactSales + Dim Tables', 'Evaluate YoY Time-Intelligence'],
-        kpis: [['10,420+', 'SALES ROWS'], ['₹48.6L', 'MODELED REVENUE'], ['31.4%', 'AVG MARGIN']],
-        plotTop: ['EXECUTIVE BI // PBIX SNAPSHOT', 'YOY FIXED: SAMEPERIODLASTYEAR'],
-        tiles: [
-          { lbl: 'REGION Q1–Q4', type: 'eq', vals: [35, 58, 42, 75, 68, 92, 60, 84, 52, 88, 95, 72] },
-          { lbl: 'DAX SIGNAL', type: 'hb', vals: [92, 78, 64] },
-          { lbl: 'MARGIN TREND', type: 'spark', pts: '2,22 24,17 46,19 68,11 90,13 114,5' }
-        ]
-      },
-      {
         kind: 'sql', door: 1,
         title: 'MySQL 3NF & 5-Set EDA',
         sub: 'Prodigy InfoTech · Normalized Relational Store',
@@ -1199,6 +1185,20 @@
           { lbl: '5-REPO VOLUME', type: 'eq', vals: [48, 86, 64, 94, 72, 58, 90, 62, 78, 84, 68, 76] },
           { lbl: 'QUERY SHARE', type: 'hb', vals: [88, 66, 48] },
           { lbl: 'NULL DROP', type: 'spark', pts: '2,6 24,8 46,14 68,18 90,22 114,25' }
+        ]
+      },
+      {
+        kind: 'bi', door: 0,
+        title: 'Crop Executive BI & Star Schema',
+        sub: 'crop_executive.pbix · 4 Pages · AVERAGE() DAX',
+        repo: 'https://github.com/Devpatel7777/power-bi-final',
+        ladder: ['Ingest 2,200 Balanced Rows (22 Crops)', 'Replace SUM() Errors with AVERAGE() DAX', 'Build 4 Pages: Overview · NPK · Finder', 'Add What-If Parameter & Report Tooltip'],
+        kpis: [['2,200', 'SAMPLES · 22 CROPS'], ['6.47 pH', 'AVG SOIL PH'], ['103.5mm', 'AVG RAINFALL']],
+        plotTop: ['CROP EXECUTIVE // PBIX SNAPSHOT', 'AVERAGE() DAX · 4 PAGES'],
+        tiles: [
+          { lbl: '22-CROP RAINFALL', type: 'eq', vals: [96, 74, 72, 68, 62, 48, 46, 42, 36, 34, 24, 18] },
+          { lbl: 'NPK BALANCE', type: 'hb', vals: [51, 53, 48] },
+          { lbl: 'PH ENVELOPE', type: 'spark', pts: '2,20 24,14 46,17 68,11 90,13 114,8' }
         ]
       }
     ];
@@ -1217,7 +1217,7 @@
     if (!deck || !stage) return;
 
     const urlRole = new URLSearchParams(location.search).get('role');
-    let activeIdx = (urlRole === 'analyst' || urlRole === 'bi') ? 4 : (urlRole === 'genai' ? 2 : 0);
+    let activeIdx = (urlRole === 'analyst' || urlRole === 'bi') ? 5 : (urlRole === 'ds' ? 1 : (urlRole === 'genai' ? 2 : 0));
     let busy = false;
 
     const SAME_ORIGIN = location.origin === 'null' ? '*' : location.origin;
@@ -1311,7 +1311,7 @@
 
     function buildPlot(st, plotEl, kpisEl) {
       const winRoutes = {
-        bi: 'pbix://executive-bi/yoy-dax',
+        bi: 'pbix://crop_executive.pbix/overview-npk-finder',
         sql: 'mysql://ecommerce_3nf/prodigy-eda',
         gaussian: 'fastapi://fraud-scoring/predict',
         vision: 'onnx://defect-vision/gradcam',
@@ -1333,23 +1333,60 @@
 
       const NS = 'http://www.w3.org/2000/svg';
       if (st.kind === 'bi') {
-        const regData = {
-          ALL:   { ord: 10420, rev: 48.6, mgn: 31.4, yoy: '+18.4% YoY', q: [48, 64, 78, 96] },
-          WEST:  { ord: 4110,  rev: 19.2, mgn: 33.8, yoy: '+22.1% YoY', q: [52, 70, 82, 98] },
-          SOUTH: { ord: 3590,  rev: 16.8, mgn: 30.9, yoy: '+16.2% YoY', q: [44, 58, 74, 88] },
-          EAST:  { ord: 2720,  rev: 12.6, mgn: 28.5, yoy: '+14.0% YoY', q: [38, 52, 66, 76] }
+        const CROPS = [
+          { id: 'rice', b: 'MONSOON', n: 100, N: 79.9, P: 47.6, K: 39.9, temp: 23.7, hum: 82.3, ph: 6.43, rain: 236.2 },
+          { id: 'coconut', b: 'MONSOON', n: 100, N: 22.0, P: 16.9, K: 30.6, temp: 27.4, hum: 94.8, ph: 5.98, rain: 175.7 },
+          { id: 'jute', b: 'MONSOON', n: 100, N: 78.4, P: 46.9, K: 40.0, temp: 25.0, hum: 79.6, ph: 6.73, rain: 174.8 },
+          { id: 'coffee', b: 'MONSOON', n: 100, N: 101.2, P: 28.7, K: 29.9, temp: 25.5, hum: 58.9, ph: 6.79, rain: 158.1 },
+          { id: 'pigeonpeas', b: 'PULSE', n: 100, N: 20.7, P: 67.7, K: 20.3, temp: 27.7, hum: 48.1, ph: 5.79, rain: 149.5 },
+          { id: 'papaya', b: 'ORCHARD', n: 100, N: 49.9, P: 59.0, K: 50.0, temp: 33.7, hum: 92.4, ph: 6.74, rain: 142.6 },
+          { id: 'apple', b: 'ORCHARD', n: 100, N: 20.8, P: 134.2, K: 199.9, temp: 22.6, hum: 92.3, ph: 5.93, rain: 112.7 },
+          { id: 'orange', b: 'ORCHARD', n: 100, N: 19.6, P: 16.6, K: 10.0, temp: 22.8, hum: 92.2, ph: 7.02, rain: 110.5 },
+          { id: 'pomegranate', b: 'ORCHARD', n: 100, N: 18.9, P: 18.8, K: 40.2, temp: 21.8, hum: 90.1, ph: 6.43, rain: 107.5 },
+          { id: 'kidneybeans', b: 'PULSE', n: 100, N: 20.8, P: 67.5, K: 20.1, temp: 20.1, hum: 21.6, ph: 5.75, rain: 105.9 },
+          { id: 'banana', b: 'ORCHARD', n: 100, N: 100.2, P: 82.0, K: 50.0, temp: 27.4, hum: 80.4, ph: 5.98, rain: 104.6 },
+          { id: 'mango', b: 'ORCHARD', n: 100, N: 20.1, P: 27.2, K: 29.9, temp: 31.2, hum: 50.2, ph: 5.77, rain: 94.7 },
+          { id: 'maize', b: 'MELON', n: 100, N: 77.8, P: 48.4, K: 19.8, temp: 22.4, hum: 65.1, ph: 6.25, rain: 84.8 },
+          { id: 'cotton', b: 'MELON', n: 100, N: 117.8, P: 46.2, K: 19.6, temp: 24.0, hum: 79.8, ph: 6.91, rain: 80.4 },
+          { id: 'chickpea', b: 'PULSE', n: 100, N: 40.1, P: 67.8, K: 79.9, temp: 18.9, hum: 16.9, ph: 7.34, rain: 80.1 },
+          { id: 'grapes', b: 'ORCHARD', n: 100, N: 23.2, P: 132.5, K: 200.1, temp: 23.8, hum: 81.9, ph: 6.03, rain: 69.6 },
+          { id: 'blackgram', b: 'PULSE', n: 100, N: 40.0, P: 67.5, K: 19.2, temp: 30.0, hum: 65.1, ph: 7.13, rain: 67.9 },
+          { id: 'mothbeans', b: 'PULSE', n: 100, N: 21.4, P: 48.0, K: 20.2, temp: 28.2, hum: 53.2, ph: 6.83, rain: 51.2 },
+          { id: 'watermelon', b: 'MELON', n: 100, N: 99.4, P: 17.0, K: 50.2, temp: 25.6, hum: 85.2, ph: 6.5, rain: 50.8 },
+          { id: 'mungbean', b: 'PULSE', n: 100, N: 21.0, P: 47.3, K: 19.9, temp: 28.5, hum: 85.5, ph: 6.72, rain: 48.4 },
+          { id: 'lentil', b: 'PULSE', n: 100, N: 18.8, P: 68.4, K: 19.4, temp: 24.5, hum: 64.8, ph: 6.93, rain: 45.7 },
+          { id: 'muskmelon', b: 'MELON', n: 100, N: 100.3, P: 17.7, K: 50.1, temp: 28.7, hum: 92.3, ph: 6.36, rain: 24.7 }
+        ];
+        let curBiome = 'ALL', rainMin = 20, phMax = 7.5;
+        const avgOf = (arr, k) => arr.length ? arr.reduce((s, c) => s + c[k], 0) / arr.length : 0;
+
+        const slidersWrap = document.createElement('div'); slidersWrap.className = 'wb-ml__sliders';
+        slidersWrap.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
+        const makeCropSlider = (lblText, min, max, step, val, fmt, onChange) => {
+          const row = document.createElement('label'); row.className = 'wb-srow';
+          const topR = document.createElement('span'); topR.className = 'wb-srow__t';
+          const nEl = document.createElement('span'); nEl.textContent = lblText;
+          const vEl = document.createElement('b'); vEl.textContent = fmt(val);
+          topR.append(nEl, vEl);
+          const inp = document.createElement('input');
+          inp.type = 'range'; inp.min = min; inp.max = max; inp.step = step; inp.value = val;
+          inp.addEventListener('input', () => {
+            const v = Number(inp.value);
+            vEl.textContent = fmt(v);
+            onChange(v);
+          });
+          row.append(topR, inp);
+          return row;
         };
-        const catData = {
-          ALL:    { share: 1.0, off: 0,    bars: [['Phones', 92], ['Chairs', 76], ['Storage', 64], ['Binders', 52]] },
-          TECH:   { share: .44, off: 2.8,  bars: [['Phones', 96], ['Machines', 78], ['Copiers', 68], ['Accessory', 58]] },
-          FURN:   { share: .32, off: -1.6, bars: [['Chairs', 94], ['Tables', 72], ['Bookcase', 56], ['Furnish', 44]] },
-          OFFICE: { share: .24, off: 1.4,  bars: [['Storage', 90], ['Binders', 79], ['Paper', 62], ['Appliance', 48]] }
-        };
-        let curReg = 'ALL', curCat = 'ALL';
+
+        const ro = document.createElement('div'); ro.className = 'wb-mini-readout';
+        const roL = document.createElement('span'); const roR = document.createElement('strong');
+        ro.append(roL, roR);
+
         const svg = document.createElementNS(NS, 'svg');
         svg.setAttribute('viewBox', '0 0 220 94'); svg.setAttribute('fill', 'none');
         const chartHead = document.createElement('div'); chartHead.className = 'wb-wbox__h';
-        const chL = document.createElement('span'); chL.textContent = 'QUARTERLY Q1–Q4';
+        const chL = document.createElement('span'); chL.textContent = 'TOP RAINFALL CROPS';
         const chR = document.createElement('b');
         chartHead.append(chL, chR);
         const boxL = document.createElement('div'); boxL.className = 'wb-wbox';
@@ -1358,8 +1395,8 @@
         const barsWrap = document.createElement('div'); barsWrap.className = 'wb-bars';
         const boxR = document.createElement('div'); boxR.className = 'wb-wbox';
         const mixHead = document.createElement('div'); mixHead.className = 'wb-wbox__h';
-        const mxL = document.createElement('span'); mxL.textContent = 'SUB-CATEGORY MIX';
-        const mxR = document.createElement('b'); mxR.textContent = 'LIVE DAX';
+        const mxL = document.createElement('span'); mxL.textContent = 'NPK & HUMIDITY';
+        const mxR = document.createElement('b'); mxR.textContent = 'AVERAGE() DAX';
         mixHead.append(mxL, mxR);
         boxR.append(mixHead, barsWrap);
 
@@ -1367,38 +1404,68 @@
         grid.append(boxL, boxR);
 
         const syncBi = () => {
-          const rd = regData[curReg], cd = catData[curCat];
-          const ord = Math.round(rd.ord * cd.share).toLocaleString('en-IN');
-          const rev = `₹${(rd.rev * cd.share).toFixed(1)}L`;
-          const mgn = `${(rd.mgn + cd.off).toFixed(1)}%`;
-          r.textContent = `${rd.yoy} · ${curReg} / ${curCat}`;
-          chR.textContent = rd.yoy;
-          renderKpis(kpisEl, [[ord, 'SALES ROWS'], [rev, 'MODELED REVENUE'], [mgn, 'AVG MARGIN']]);
+          const list = CROPS.filter(c => (curBiome === 'ALL' || c.b === curBiome) && c.rain >= rainMin && c.ph <= phMax);
+          const samples = list.reduce((s, c) => s + c.n, 0).toLocaleString('en-IN');
+          const avgPh = list.length ? `${avgOf(list, 'ph').toFixed(2)} pH` : '—';
+          const avgRain = list.length ? `${avgOf(list, 'rain').toFixed(1)}mm` : '—';
+          const avgTemp = list.length ? `${avgOf(list, 'temp').toFixed(1)}°C` : '—';
 
-          const els = [], pts = [];
-          rd.q.forEach((v, idx) => {
-            const h = Math.round(v * (0.46 + 0.54 * cd.share) * 0.66);
-            const x = 18 + idx * 50, y = 74 - h;
-            const rect = document.createElementNS(NS, 'rect');
-            rect.setAttribute('x', x); rect.setAttribute('y', y); rect.setAttribute('width', '28'); rect.setAttribute('height', h);
-            rect.setAttribute('rx', '4'); rect.setAttribute('fill', idx === 3 ? '#DFBA74' : 'rgba(232,228,224,.26)');
-            const lbl = document.createElementNS(NS, 'text');
-            lbl.setAttribute('x', x + 14); lbl.setAttribute('y', '87'); lbl.setAttribute('text-anchor', 'middle');
-            lbl.setAttribute('fill', '#C4B0B0'); lbl.setAttribute('font-size', '9'); lbl.setAttribute('font-family', 'JetBrains Mono, monospace');
-            lbl.textContent = `Q${idx + 1}`;
-            els.push(rect, lbl);
-            pts.push(`${x + 14},${Math.max(8, y - 4)}`);
-          });
-          const line = document.createElementNS(NS, 'polyline');
-          line.setAttribute('points', pts.join(' ')); line.setAttribute('stroke', '#DFBA74'); line.setAttribute('stroke-width', '1.8');
-          els.push(line);
-          svg.replaceChildren(...els);
-          renderBars(barsWrap, cd.bars.map(([k, w]) => [k, Math.min(98, Math.max(24, Math.round(w * (0.85 + rd.mgn / 220))))]));
+          r.textContent = `${list.length} / 22 CROPS · ${curBiome}`;
+          chR.textContent = avgTemp;
+          renderKpis(kpisEl, [[samples, `SAMPLES · ${list.length} CROPS`], [avgPh, 'AVG SOIL PH'], [avgRain, 'AVG RAINFALL']]);
+
+          if (list.length) {
+            const top4 = [...list].sort((a, b) => b.rain - a.rain).slice(0, 4);
+            roL.textContent = `4 Pages: Overview · NPK · Finder · Tooltip`;
+            roR.textContent = `Top: ${top4[0].id} (${Math.round(top4[0].rain)}mm)`;
+
+            const maxR = Math.max(120, top4[0].rain);
+            const els = [];
+            top4.forEach((c, idx) => {
+              const h = Math.max(10, Math.round((c.rain / maxR) * 58));
+              const x = 18 + idx * 50, y = 74 - h;
+              const rect = document.createElementNS(NS, 'rect');
+              rect.setAttribute('x', x); rect.setAttribute('y', y); rect.setAttribute('width', '28'); rect.setAttribute('height', h);
+              rect.setAttribute('rx', '4'); rect.setAttribute('fill', idx === 0 ? '#DFBA74' : 'rgba(232,228,224,.26)');
+              const valTxt = document.createElementNS(NS, 'text');
+              valTxt.setAttribute('x', x + 14); valTxt.setAttribute('y', Math.max(9, y - 3)); valTxt.setAttribute('text-anchor', 'middle');
+              valTxt.setAttribute('fill', idx === 0 ? '#DFBA74' : '#C4B0B0'); valTxt.setAttribute('font-size', '7.5'); valTxt.setAttribute('font-family', 'JetBrains Mono, monospace');
+              valTxt.textContent = `${Math.round(c.rain)}mm`;
+              const lbl = document.createElementNS(NS, 'text');
+              lbl.setAttribute('x', x + 14); lbl.setAttribute('y', '87'); lbl.setAttribute('text-anchor', 'middle');
+              lbl.setAttribute('fill', '#C4B0B0'); lbl.setAttribute('font-size', '7.5'); lbl.setAttribute('font-family', 'JetBrains Mono, monospace');
+              lbl.textContent = c.id.slice(0, 7);
+              els.push(rect, valTxt, lbl);
+            });
+            svg.replaceChildren(...els);
+
+            const mN = avgOf(list, 'N'), mP = avgOf(list, 'P'), mK = avgOf(list, 'K'), mH = avgOf(list, 'hum');
+            const mMax = Math.max(100, mN, mP, mK);
+            renderBars(barsWrap, [
+              [`Nitrogen ${mN.toFixed(0)}`, Math.min(98, Math.round((mN / mMax) * 95))],
+              [`Phosphor ${mP.toFixed(0)}`, Math.min(98, Math.round((mP / mMax) * 95))],
+              [`Potassm ${mK.toFixed(0)}`, Math.min(98, Math.round((mK / mMax) * 95))],
+              [`Humidity`, Math.min(98, Math.round(mH))]
+            ]);
+          } else {
+            roL.textContent = 'No crop matches bounds — relax Rain/pH filter';
+            roR.textContent = '0 / 22';
+            const emptyTxt = document.createElementNS(NS, 'text');
+            emptyTxt.setAttribute('x', '110'); emptyTxt.setAttribute('y', '50'); emptyTxt.setAttribute('text-anchor', 'middle');
+            emptyTxt.setAttribute('fill', '#C4B0B0'); emptyTxt.setAttribute('font-size', '9'); emptyTxt.setAttribute('font-family', 'JetBrains Mono, monospace');
+            emptyTxt.textContent = '0 matching crops';
+            svg.replaceChildren(emptyTxt);
+            renderBars(barsWrap, [['Nitrogen', 0], ['Phosphor', 0], ['Potassm', 0], ['Humidity', 0]]);
+          }
         };
-        const rTabs = makeMiniTabs([['ALL', 'All Regions'], ['WEST', 'West'], ['SOUTH', 'South'], ['EAST', 'East']], id => { curReg = id; syncBi(); });
-        const cTabs = makeMiniTabs([['ALL', 'All Categories'], ['TECH', 'Tech'], ['FURN', 'Furniture'], ['OFFICE', 'Office']], id => { curCat = id; syncBi(); });
+
+        const bTabs = makeMiniTabs([['ALL', 'All (22)'], ['MONSOON', 'Monsoon'], ['ORCHARD', 'Orchard'], ['PULSE', 'Pulse'], ['MELON', 'Melon']], id => { curBiome = id; syncBi(); });
+        slidersWrap.append(
+          makeCropSlider('Min Rainfall', 20, 220, 10, rainMin, v => `${v}mm`, v => { rainMin = v; syncBi(); }),
+          makeCropSlider('Max Soil pH', 5.8, 7.5, 0.1, phMax, v => `${v.toFixed(1)} pH`, v => { phMax = v; syncBi(); })
+        );
         syncBi();
-        plotEl.replaceChildren(win, top, rTabs, cTabs, grid);
+        plotEl.replaceChildren(win, top, bTabs, slidersWrap, ro, grid);
         return;
       }
 
@@ -2779,13 +2846,13 @@
         bullets: ['**Schema & Null Audits:** Standardized headers, checked missingness, and handled IQR outliers in Pandas', '**Visual Briefings:** Built clear Seaborn, Matplotlib & Folium risk-hotspot reports for stakeholders']
       },
       {
-        id: 'bi-powerbi', title: 'Power BI Star Schema & DAX Engine', door: 0, resume: 'analyst',
-        tags: ['powerbi', 'power', 'bi', 'dax', 'star', 'schema', 'dashboard', 'kpi', 'yoy', 'revenue', 'ecommerce', '10k', 'analyst', 'tata', 'deloitte', 'visual'],
-        kpis: [['4 Report Views', 'Real .pbix Shots'], ['8 KPIs', 'Regional & Cohort'], ['TATA / Deloitte', 'Verified Sims']],
-        skills: ['Power BI', 'DAX YoY', 'Star Schema', 'Power Query ETL'],
+        id: 'bi-powerbi', title: 'Crop Executive BI & Sales Star Schema (.pbix)', door: 0, resume: 'analyst',
+        tags: ['powerbi', 'power', 'bi', 'dax', 'star', 'schema', 'dashboard', 'kpi', 'yoy', 'revenue', 'ecommerce', 'crop', 'crop_executive', 'what-if', 'npk', 'analyst', 'tata', 'deloitte', 'visual'],
+        kpis: [['4-Page Crop BI', 'crop_executive.pbix'], ['4 Sales Views', '844.02K · 1K Orders'], ['AVERAGE() / YoY', 'Fixed DAX']],
+        skills: ['Power BI', 'AVERAGE() & YoY DAX', 'What-If Sliders', 'Star Schema'],
         followups: [['role:analyst', 'Analyst fit breakdown'], ['eda', 'SQL & Prodigy EDA proof']],
-        text: 'Dev designs **executive BI dashboards** built on clean star schemas. His **Sales Analytics Dashboard** includes 4 full Power BI Desktop views (Main Page, Region Sales, Sales Report, Customer Analysis) with DAX time-intelligence (`[Net Revenue]` + `SAMEPERIODLASTYEAR`) alongside TATA and Deloitte analytics simulations.',
-        bullets: ['**Star Architecture:** FactSales linked cleanly to Customer, Product & Region dimensions', '**Decision Framing:** Designed clear YoY variance and regional margin tracking for stakeholder cadence']
+        text: 'Dev builds **executive Power BI dashboards**: his featured **`crop_executive.pbix`** (Precision Agronomy Studio Dark) spans 4 pages (`Overview`, `NPK & Soil`, `Crop Finder`, `Crop Tooltip`) with 7 numeric parameter slicers, a `Temp Input` What-If table, Potassium Treemap, and `AVERAGE()` DAX fixes across 2,200 rows — alongside his **`power_bi_final_project_.pbix`** Sales Dashboard (`844.02K` sales, `253.21K` profit, `20.27` YoY growth).',
+        bullets: ['**Decision-Grade Modeling:** Fixed `SUM()` temperature/pH distortions with `AVERAGE()` DAX, What-If parameters & Custom Report Page Tooltips', '**Retail + Simulation Proof:** Star Schema Sales report (`power_bi_final_project_.pbix`, 4 views) + TATA & Deloitte verified analytics sims']
       },
       {
         id: 'sql-3nf', title: 'MySQL E-Commerce Schema & Query Engine', door: 1, resume: 'analyst',
@@ -2827,7 +2894,7 @@
         intent: 'role_fit: data_scientist',
         score: 96,
         text: '📊 **Strong Fit for Data Scientist Roles** — Proven at scale auditing a **500K-row US Accidents sample + 4 Kaggle datasets (~121K rows)** during his Prodigy InfoTech internship (*Outstanding Remarks*), paired with Scikit-learn modeling (99.5% holdout) and RAG workflows.',
-        bullets: ['**Flagship ML & MLOps:** Credit Card Fraud Detection API (`0.9581` Test PR-AUC, `89.5%` recall, 60/20/20 leak-free split, `pytest` + Docker) + 22-class Crop ML (`99.5%`)', '**DL & GenAI Edge:** Multi-Domain Defect Vision (`0.9893 PR-AUC`, ONNX) & HealthGuard Agentic RAG'],
+        bullets: ['**Flagship ML & MLOps:** Credit Card Fraud Detection API (`0.9581` Test PR-AUC, `89.5%` recall, 60/20/20 leak-free split, `pytest` + Docker) + 22-class Crop ML (`99.5%`)', '**DL & GenAI Edge:** Multi-Domain Defect Vision (`0.9912 PR-AUC`, `22.66 ms` ONNX) & HealthGuard Agentic RAG'],
         kpis: KB_MAP['eda-prodigy'].kpis,
         skills: ['5-Set Python EDA', 'Scikit-learn', 'Pandas & NumPy', 'MySQL', 'Python'],
         followups: KB_MAP['eda-prodigy'].followups,
@@ -2852,8 +2919,8 @@
         userLabel: null,
         intent: 'executive_brief',
         score: 98,
-        text: '👋 **Dev Patel — Technical Overview:** B.Tech CSE (`Parul ’25`) & Prodigy InfoTech Data Science Intern (*Outstanding Remarks*, 500K Accidents + 4 datasets). Builds **Multi-Domain Defect Vision** (`0.9893 PR-AUC`, PyTorch/Grad-CAM/ONNX), **HealthGuard Claim Triage** (`LangGraph HITL + ChromaDB RRF`), **Fraud MLOps FastAPI** (`0.9581 PR-AUC`), and **Power BI + 3NF MySQL analytics**.',
-        bullets: ['**DL & Computer Vision:** ResNet18 + Grad-CAM + ONNX Runtime (`25.27 ms`, `97.0%` recall across 3,043 parts) & Tri-Gate OOD', '**Agentic RAG & MLOps:** LangGraph HITL claim triage (`6/6` exact INR) + Fraud FastAPI (`5` pytest, CI, Docker) + Multi-PDF RAG', '**BI & SQL:** Power BI Star Schema (4 views) + normalized MySQL `ecommerce_management` analytics'],
+        text: '👋 **Dev Patel — Technical Overview:** B.Tech CSE (`Parul ’25`) & Prodigy InfoTech Data Science Intern (*Outstanding Remarks*, 500K Accidents + 4 datasets). Builds **Multi-Domain Defect Vision** (`0.9912 PR-AUC`, PyTorch/Grad-CAM/ONNX), **HealthGuard Claim Triage** (`LangGraph HITL + ChromaDB RRF`), **Fraud MLOps FastAPI** (`0.9581 PR-AUC`), and **Crop Executive BI (`crop_executive.pbix`) + 3NF MySQL**.',
+        bullets: ['**DL & Computer Vision:** ResNet18 + Grad-CAM + ONNX Runtime (`22.66 ms`, `94.1%` recall / `97.3%` precision across 652 test parts) & Tri-Gate OOD', '**Agentic RAG & MLOps:** LangGraph HITL claim triage (`6/6` exact INR) + Fraud FastAPI (`5` pytest, CI, Docker) + Multi-PDF RAG', '**BI & SQL:** 4-page `crop_executive.pbix` + Sales Star Schema (`power_bi_final_project_.pbix`) + 3NF MySQL analytics'],
         kpis: [['Immediate', 'Notice Period'], ['0.9581 PR-AUC', 'Fraud MLOps API'], ['13 Public', 'GitHub Repos']],
         skills: ['PyTorch & ONNX', 'LangGraph HITL', 'FastAPI & Docker', 'Power BI / DAX', 'MySQL'],
         followups: [['whyhire', 'Why hire Dev?'], ['rag', 'Inspect Agentic RAG & HITL'], ['hiring', 'Notice period & contact']],
@@ -3557,6 +3624,19 @@
 
     const PROJECTS = [
       {
+        id: 'defect-vision', cat: 'mlops', label: 'DEEP LEARNING · GRAD-CAM · ONNX', workStage: 0,
+        title: 'Multi-Domain Defect Vision',
+        summary: 'ResNet18 + Grad-CAM + ONNX Runtime QA inspector across 3,043 parts using leak-free 224-tile burst & commutator group splits with Tri-Gate OOD guardrail.',
+        metrics: [['0.9912', 'Test PR-AUC (652 parts)'], ['94.1% / 97.3%', 'Recall / Prec · 22.66ms']],
+        tags: ['PyTorch ResNet18', 'Grad-CAM', 'ONNX Runtime', 'Tri-Gate OOD', 'FastAPI'],
+        repo: 'https://github.com/Devpatel7777/manufacturing-defect-vision',
+        flow: [
+          'Problem: Single-machine CV models overfit backgrounds; exposure-level splits leak identical Magnetic-Tiles across Train/Test.',
+          'Approach: Grouped Magnetic-Tile into 224 physical tiles via Union-Find and trained Dual Avg+Max ResNet18 on 320×320 letterboxed images.',
+          'Result: 0.9912 PR-AUC, 97.3% precision, 94.1% recall (87.0% MagTile prec), 22.66 ms ONNX (2.34x speedup), 4 pytest passing.'
+        ]
+      },
+      {
         id: 'fraud-mlops', cat: 'mlops', label: 'MLOPS · FASTAPI · DOCKER', door: 2,
         title: 'Credit Card Fraud Detection API',
         summary: 'Real-time payment risk tiering (APPROVE / REVIEW / BLOCK) from 6 plain inputs with leak-free 60/20/20 split, pytest CI, and Docker.',
@@ -3567,19 +3647,6 @@
           'Problem: Opaque PCA features hinder readable bank alerts; thresholded scores miss rare frauds.',
           'Approach: Trained HistGB on 15,000 Sparkov sample rows (6.67% sample rate vs ~0.57% full) using 6 plain inputs & validation-tuned cutoff.',
           'Result: 0.9581 Test PR-AUC, 0.9930 ROC-AUC, ~7.5 ms serving, 5 pytest checks passing, green CI & Dockerfile.'
-        ]
-      },
-      {
-        id: 'defect-vision', cat: 'mlops', label: 'DEEP LEARNING · GRAD-CAM · ONNX', workStage: 1,
-        title: 'Multi-Domain Defect Vision',
-        summary: 'ResNet18 + Grad-CAM + ONNX Runtime QA inspector across 3,043 parts using leak-free 224-tile burst & commutator group splits with Tri-Gate OOD guardrail.',
-        metrics: [['0.9912', 'Test PR-AUC (652 parts)'], ['94.1% / 97.3%', 'Recall / Prec · 22.66ms']],
-        tags: ['PyTorch ResNet18', 'Grad-CAM', 'ONNX Runtime', 'Tri-Gate OOD', 'FastAPI'],
-        repo: 'https://github.com/Devpatel7777/manufacturing-defect-vision',
-        flow: [
-          'Problem: Single-machine CV models overfit backgrounds; exposure-level splits leak identical Magnetic-Tiles across Train/Test.',
-          'Approach: Grouped Magnetic-Tile into 224 physical tiles via Union-Find and trained Dual Avg+Max ResNet18 on 320×320 letterboxed images.',
-          'Result: 0.9912 PR-AUC, 97.3% precision, 94.1% recall (87.0% MagTile prec), 22.66 ms ONNX (2.34x speedup), 4 pytest passing.'
         ]
       },
       {
@@ -3609,6 +3676,45 @@
         ]
       },
       {
+        id: 'prodigy-eda', cat: 'data', label: 'DATA SCIENCE · INTERNSHIP', door: 1,
+        title: 'Prodigy InfoTech EDA Suite',
+        summary: 'Awarded "Outstanding Remarks": audited 500K US Accidents rows + 4 Kaggle datasets (~121K rows) across 5 reproducible notebooks.',
+        metrics: [['500K + 121K', 'Rows Audited'], ['5 Notebooks', 'Outstanding Remarks']],
+        tags: ['Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Folium'],
+        repo: 'https://github.com/Devpatel7777/Prodigy-InfoTech',
+        flow: [
+          'Problem: Raw public transportation, demographic, and social datasets contain missing schema fields and outliers.',
+          'Approach: Standardized cleaning, missing-value audits, and IQR checks across 5 reproducible Jupyter notebooks.',
+          'Result: Earned Outstanding Remarks certificate with executive visual insights and geospatial hotspot maps.'
+        ]
+      },
+      {
+        id: 'sql-ecom', cat: 'data', label: 'MYSQL 8.0 · 3NF SCHEMA', door: 1,
+        title: 'E-Commerce 3NF MySQL Analytics',
+        summary: '6-table normalized InnoDB schema with gap-free CASE loyalty tiers, CategoryRevenue & CustomerSpend CTEs, and window rankings.',
+        metrics: [['6 Tables', 'InnoDB 3NF'], ['CTEs + Windows', 'RANK() / SUM() OVER']],
+        tags: ['MySQL 8.0', '3NF Foreign Keys', 'CTEs', 'Window Functions'],
+        repo: 'https://github.com/Devpatel7777/ecommerce-sql-analysis',
+        flow: [
+          'Problem: Unnormalized tables and overlapping BETWEEN ranges misclassified ₹50K–₹250K Silver buyers.',
+          'Approach: Modeled 6 InnoDB tables with FK constraints and wrote 15+ queries including CTEs & window functions.',
+          'Result: Gap-free Gold/Silver/Bronze loyalty segmentation, cumulative revenue totals, and cohort queries.'
+        ]
+      },
+      {
+        id: 'powerbi-exec', cat: 'data', label: 'BI · CROP EXEC PBIX · DAX', door: 0,
+        title: 'Crop Executive & Sales Power BI',
+        summary: '4-page Crop Executive Intelligence (crop_executive.pbix) with AVERAGE() DAX, 7 NPK/climate slicers, Temp What-If & Report Tooltip + 4 Sales views.',
+        metrics: [['4 Crop Pages', 'What-If + Tooltip'], ['844K / 1K', 'Real Sales .pbix']],
+        tags: ['crop_executive.pbix', 'AVERAGE() DAX', 'What-If Sliders', 'Star Schema'],
+        repo: 'https://github.com/Devpatel7777/power-bi-final',
+        flow: [
+          'Problem: Raw tables summed temperature/pH values into impossible totals and disconnected retail tables broke YoY DAX.',
+          'Approach: Engineered crop_executive.pbix (Overview, NPK & Soil, 7-slider Crop Finder, Tooltip) plus 4-page Sales Star Schema.',
+          'Result: Accurate AVERAGE() agronomic KPIs (6.47 pH, 103.5mm rain) & SAMEPERIODLASTYEAR Sales analytics.'
+        ]
+      },
+      {
         id: 'crop-ml', cat: 'mlops', label: 'SUPERVISED ML · PIPELINE', door: 2,
         title: '22-Class Crop Recommendation ML',
         summary: 'Soil/climate crop classifier comparing GaussianNB, KNN, and Logistic Regression inside fold-isolated Scikit-learn Pipelines.',
@@ -3632,45 +3738,6 @@
           'Problem: Static LLM itineraries quote stale prices, closed venues, and outdated transit routes.',
           'Approach: Equipped ChatGroq (Llama-3.1-8B) with GoogleSerperAPIWrapper live search verification.',
           'Result: Produces structured multi-day schedules backed by real-time venue and travel search.'
-        ]
-      },
-      {
-        id: 'powerbi-exec', cat: 'data', label: 'BI · POWER BI · DAX', door: 0,
-        title: 'Power BI Star Schema Dashboard',
-        summary: 'Four real .pbix report views (Main, Region, Sales, Customer) solving broken YoY DAX calculations with clean Star Schema.',
-        metrics: [['4 Report Views', 'Real .pbix Shots'], ['SAMEPERIOD', 'YoY DAX Fix']],
-        tags: ['Power BI', 'Star Schema', 'DAX', 'Power Query'],
-        repo: 'https://github.com/Devpatel7777/power-bi-final',
-        flow: [
-          'Problem: Disconnected date/fact tables caused broken Year-over-Year revenue comparisons across regions.',
-          'Approach: Modeled clean Star Schema linking FactSales with Customer, Product, Region, and Calendar dims.',
-          'Result: Fixed [Net Revenue] + SAMEPERIODLASTYEAR measures across 4 interactive executive report pages.'
-        ]
-      },
-      {
-        id: 'sql-ecom', cat: 'data', label: 'MYSQL 8.0 · 3NF SCHEMA', door: 1,
-        title: 'E-Commerce 3NF MySQL Analytics',
-        summary: '6-table normalized InnoDB schema with gap-free CASE loyalty tiers, CategoryRevenue & CustomerSpend CTEs, and window rankings.',
-        metrics: [['6 Tables', 'InnoDB 3NF'], ['CTEs + Windows', 'RANK() / SUM() OVER']],
-        tags: ['MySQL 8.0', '3NF Foreign Keys', 'CTEs', 'Window Functions'],
-        repo: 'https://github.com/Devpatel7777/ecommerce-sql-analysis',
-        flow: [
-          'Problem: Unnormalized tables and overlapping BETWEEN ranges misclassified ₹50K–₹250K Silver buyers.',
-          'Approach: Modeled 6 InnoDB tables with FK constraints and wrote 15+ queries including CTEs & window functions.',
-          'Result: Gap-free Gold/Silver/Bronze loyalty segmentation, cumulative revenue totals, and cohort queries.'
-        ]
-      },
-      {
-        id: 'prodigy-eda', cat: 'data', label: 'DATA SCIENCE · INTERNSHIP', door: 1,
-        title: 'Prodigy InfoTech EDA Suite',
-        summary: 'Awarded "Outstanding Remarks": audited 500K US Accidents rows + 4 Kaggle datasets (~121K rows) across 5 reproducible notebooks.',
-        metrics: [['500K + 121K', 'Rows Audited'], ['5 Notebooks', 'Outstanding Remarks']],
-        tags: ['Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Folium'],
-        repo: 'https://github.com/Devpatel7777/Prodigy-InfoTech',
-        flow: [
-          'Problem: Raw public transportation, demographic, and social datasets contain missing schema fields and outliers.',
-          'Approach: Standardized cleaning, missing-value audits, and IQR checks across 5 reproducible Jupyter notebooks.',
-          'Result: Earned Outstanding Remarks certificate with executive visual insights and geospatial hotspot maps.'
         ]
       }
     ];
