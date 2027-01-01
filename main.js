@@ -3075,7 +3075,7 @@
       if (out.has('who') || out.has('about') || out.has('dev') || out.has('patel') || out.has('intro') || out.has('introduction') || out.has('tell') || out.has('background') || out.has('degree') || out.has('college') || out.has('university')) { out.add('who'); out.add('btech'); out.add('parul'); out.add('dev'); }
       if (out.has('why') || out.has('hire') || out.has('strength') || out.has('strengths') || out.has('value') || out.has('standout') || out.has('skill') || out.has('skills')) { out.add('hire'); out.add('why'); }
       if (out.has('intern') || out.has('internship') || out.has('experience') || out.has('prodigy') || out.has('work') || out.has('company')) { out.add('prodigy'); out.add('internship'); out.add('500k'); out.add('eda'); }
-      if (out.has('project') || out.has('projects') || out.has('github') || out.has('repo') || out.has('repos') || out.has('code')) { out.add('repos'); out.add('github'); out.add('34'); }
+      if (out.has('project') || out.has('projects') || out.has('github') || out.has('repo') || out.has('repos') || out.has('code')) { out.add('repos'); out.add('github'); out.add('13'); }
       if (out.has('ml') || out.has('machine') || out.has('model') || out.has('models') || out.has('crop') || out.has('accuracy')) { out.add('ml'); out.add('crop'); out.add('holdout'); }
       if (out.has('sql') || out.has('query') || out.has('database') || out.has('mysql') || out.has('postgres')) { out.add('sql'); out.add('3nf'); out.add('cte'); }
       return [...out];
@@ -3104,11 +3104,11 @@
           intent: 'executive_overview',
           score: 95,
           tokens: toks,
-          text: '👋 **Here is the executive takeaway on Dev Patel:** Immediate-joining CSE graduate who audited a **500K US Accidents sample + 4 datasets (~121K rows)** at Prodigy InfoTech (*Outstanding Remarks*), builds **Multi-PDF LangGraph RAG** apps, **Power BI Star Schemas**, and **Scikit-learn pipelines (99.5% holdout)**. Open his 1-page resumes or inspect the interactive rooms!',
+          text: '👋 **Here is the executive takeaway on Dev Patel:** Immediate-joining CSE graduate who built **Multi-Domain Defect Vision** (`0.9912 PR-AUC`, PyTorch/ONNX), **Fraud Detection FastAPI MLOps** (`0.9581 PR-AUC`), **HealthGuard Claim Triage** (`LangGraph HITL` + `BM25/Chroma`), **Prodigy InfoTech 500K+ EDA** (*Outstanding Remarks*), and **Crop Executive BI** (`crop_executive.pbix`). Open his 1-page resumes or test the live sandboxes!',
           bullets: PRESETS.summary.bullets,
           kpis: PRESETS.summary.kpis,
           skills: matchedSkills.length ? matchedSkills : PRESETS.summary.skills,
-          followups: [['whyhire', 'Why hire Dev?'], ['rag', 'Multi-PDF RAG stack'], ['ml', 'Crop ML pipeline'], ['hiring', 'Notice & Contact Dev']],
+          followups: [['whyhire', 'Why hire Dev?'], ['cv-defect', 'Defect Vision CV'], ['ml', 'Fraud API & Crop ML'], ['hiring', 'Notice & Contact Dev']],
           resumes: ['aiml', 'ds', 'analyst'],
           door: 3,
           chunks: ranked.slice(0, 2).map(r => ({ id: r.chunk.id, score: .85 }))
@@ -3134,17 +3134,18 @@
       };
     }
 
-    function buildFormattedFragment(str) {
+    function buildFormattedFragment(str, nested = false) {
       const frag = document.createDocumentFragment();
-      const parts = String(str || '').split(/(\*\*[^*]+?\*\*|\*[^*\n]+?\*|`[^`]+?`)/g);
+      const re = nested ? /(`[^`]+?`)/g : /(\*\*[^*]+?\*\*|\*[^*\n]+?\*|`[^`]+?`)/g;
+      const parts = String(str || '').split(re);
       for (const part of parts) {
-        if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+        if (!nested && part.startsWith('**') && part.endsWith('**') && part.length > 4) {
           const b = document.createElement('strong');
-          b.textContent = part.slice(2, -2);
+          b.appendChild(buildFormattedFragment(part.slice(2, -2), true));
           frag.appendChild(b);
-        } else if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+        } else if (!nested && part.startsWith('*') && part.endsWith('*') && part.length > 2) {
           const em = document.createElement('em');
-          em.textContent = part.slice(1, -1);
+          em.appendChild(buildFormattedFragment(part.slice(1, -1), true));
           frag.appendChild(em);
         } else if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
           const c = document.createElement('code');
@@ -3426,7 +3427,7 @@
         return;
       }
       window.speechSynthesis.cancel();
-      const pitchText = "Dev Patel is an AI, ML, and Data Engineer based in Ahmedabad, graduating with B.Tech CSE from Parul University. His flagship systems include Fraud Detection FastAPI MLOps with 0.9581 Test PR-AUC and Docker CI, Multi-Domain Defect Vision using PyTorch ResNet18, Grad-CAM, and ONNX Runtime achieving 0.9912 Test PR-AUC at 97.3 percent precision and 94.1 percent recall, and HealthGuard Claim Triage using LangGraph human-in-the-loop and BM25 plus ChromaDB retrieval. He also brings a 500K-row Data Science internship at Prodigy InfoTech, Power BI star schemas, and 3NF MySQL analytics, available immediately with zero notice.";
+      const pitchText = "Dev Patel is an AI, ML, and Data Engineer based in Ahmedabad, graduating with B.Tech CSE from Parul University. His flagship systems include Multi-Domain Defect Vision using PyTorch ResNet18, Grad-CAM, and ONNX Runtime achieving 0.9912 Test PR-AUC at 97.3 percent precision and 94.1 percent recall, Fraud Detection FastAPI MLOps with 0.9581 Test PR-AUC and Docker CI, and HealthGuard Claim Triage using LangGraph human-in-the-loop and BM25 plus ChromaDB retrieval. He also brings a 500K-row Data Science internship at Prodigy InfoTech, 4-page Crop Executive Power BI, and 3NF MySQL analytics, available immediately with zero notice.";
       const utter = new SpeechSynthesisUtterance(pitchText);
       utter.rate = 1.04;
       utter.pitch = 1.0;
@@ -3489,11 +3490,11 @@
 
     copyBriefBtn?.addEventListener('click', () => {
       const brief = [
-        'DEV PATEL — Data Analyst | Data Scientist | AI/ML Engineer',
+        'DEV PATEL — AI/ML Engineer | Data Scientist | Data Analyst',
         'Education: B.Tech CSE (Parul University, 2022–2025) | Diploma CE (Growmore, 2019–2022)',
         'Experience: Data Science Intern @ Prodigy InfoTech (May–Jun 2026 · 500K US Accidents sample + 4 Kaggle datasets · Outstanding Remarks)',
-        'Highlights: Fraud FastAPI MLOps (0.9581 PR-AUC, Docker CI), Defect Vision CV (ResNet18/ONNX 0.9912 PR-AUC, 97.3% Prec), HealthGuard Claim Agent (LangGraph HITL + ChromaDB), Campus RAG (9 pytest), Power BI & 3NF MySQL',
-        'Credentials: Prodigy InfoTech Intern | Nasscom thingQbator | TATA GenAI | Deloitte | TechWar 2026 Python Analyzers',
+        'Highlights: Defect Vision CV (ResNet18/ONNX 0.9912 PR-AUC, 97.3% Prec), Fraud FastAPI MLOps (0.9581 PR-AUC, Docker CI), HealthGuard Claim Agent (LangGraph HITL + ChromaDB), Campus RAG (9 pytest), Crop Executive Power BI & 3NF MySQL',
+        'Credentials: Prodigy InfoTech Intern | Nasscom thingQbator | TATA GenAI | Deloitte',
         'Availability: Immediate Joiner (Ahmedabad / Relocation Ready / Remote)',
         'Contact: devpatel846211@gmail.com | +91 93289 77322 | github.com/Devpatel7777',
         `Portfolio & PDFs: ${location.origin && location.origin !== 'null' ? location.origin : ''}/?role=aiml`
