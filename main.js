@@ -1450,7 +1450,7 @@
       const dot = document.createElement('i'); dot.className = 'wb-winbar__dot';
       const uri = document.createElement('span'); uri.textContent = winRoutes[st.kind] || 'console://workbench';
       winL.append(dot, uri);
-      const winR = document.createElement('span'); winR.className = 'wb-winbar__r'; winR.textContent = 'LIVE SANDBOX';
+      const winR = document.createElement('span'); winR.className = 'wb-winbar__r'; winR.textContent = 'UI SIMULATION';
       win.append(winL, winR);
 
       const top = document.createElement('div'); top.className = 'wb-plot__top';
@@ -3237,7 +3237,7 @@ RETURN IF(k >= n, "Potassium (K)", "Nitrogen (N)")`;
         intent: 'candidate_value_proposition',
         score: 99,
         text: '🔥 **3 concrete proofs Dev Patel contributes fast from Day 1:**\n1. **MLOps & Deep Learning:** Built **Fraud Detection FastAPI** (`0.9581` Test PR-AUC, Docker + pytest CI) and **Multi-Domain Defect Vision** (PyTorch `ResNet18`, `Grad-CAM`, `ONNX Runtime`).\n2. **Guardrailed Agentic RAG:** Ships **HealthGuard Claim Triage** (`LangGraph HITL` + `BM25/Chroma RRF` `17.57 ms` + `6/6` deterministic synthetic INR cases) and **Campus Knowledge RAG** (`9` pytest).\n3. **Data Analytics at Scale:** Audited **500K US Accidents + 4 Kaggle datasets** (*Outstanding Remarks*), Power BI Star Schemas, and 3NF MySQL.',
-        bullets: ['**Zero Notice:** Available immediately in Ahmedabad / remote / relocation across India', '**Full-Stack Proof:** Interactive live sandboxes in Systems Workbench + passing pytest suites across repos'],
+        bullets: ['**Zero Notice:** Available immediately in Ahmedabad / remote / relocation across India', '**Full-Stack Proof:** Interactive browser simulations in Systems Workbench + passing pytest suites across repos'],
         kpis: [['Immediate', '0-Day Notice'], ['28+ pytest', 'Passing Tests'], ['500k+ Rows', 'Prodigy + ML']],
         skills: ['PyTorch & ONNX', 'LangGraph HITL', 'FastAPI + Docker', 'Clean SQL & DAX'],
         followups: [['rag', 'Inspect Agentic RAG stack'], ['ml', 'Fraud API & Crop ML'], ['hiring', 'Notice & Contact Dev']],
@@ -3415,7 +3415,7 @@ RETURN IF(k >= n, "Potassium (K)", "Nitrogen (N)")`;
           intent: 'executive_overview',
           score: 95,
           tokens: toks,
-          text: '👋 **Here is the executive takeaway on Dev Patel:** Immediate-joining CSE graduate who built **Multi-Domain Defect Vision** (`0.9912 PR-AUC`, PyTorch/ONNX), **Fraud Detection FastAPI MLOps** (`0.9581 PR-AUC`), **HealthGuard Claim Triage** (`LangGraph HITL` + `BM25/Chroma`), **Prodigy InfoTech 500K+ EDA** (*Outstanding Remarks*), and **Crop Executive BI** (`crop_executive.pbix`). Open his 1-page resumes or test the live sandboxes!',
+          text: '👋 **Here is the executive takeaway on Dev Patel:** Immediate-joining CSE graduate who built **Multi-Domain Defect Vision** (`0.9912 PR-AUC`, PyTorch/ONNX), **Fraud Detection FastAPI MLOps** (`0.9581 PR-AUC`), **HealthGuard Claim Triage** (`LangGraph HITL` + `BM25/Chroma`), **Prodigy InfoTech 500K+ EDA** (*Outstanding Remarks*), and **Crop Executive BI** (`crop_executive.pbix`). Open his 1-page resumes or explore the interactive browser simulations!',
           bullets: PRESETS.summary.bullets,
           kpis: PRESETS.summary.kpis,
           skills: matchedSkills.length ? matchedSkills : PRESETS.summary.skills,
@@ -4149,7 +4149,7 @@ RETURN IF(k >= n, "Potassium (K)", "Nitrogen (N)")`;
         const hasDoor = typeof p.door === 'number';
         const hasStage = typeof p.workStage === 'number';
         roomBtn.hidden = !hasDoor && !hasStage;
-        roomBtn.textContent = hasDoor ? 'Open Interactive Room →' : 'Open Live Sandbox →';
+        roomBtn.textContent = hasDoor ? 'Open Interactive Room →' : 'Open Browser Simulation →';
         roomBtn.onclick = () => closeProjModal(() => hasDoor ? window.openDoor?.(p.door) : window.openWorkStage?.(p.workStage));
       }
       openLayer(pm, () => closeProjModal());
