@@ -576,11 +576,11 @@
       const vw = innerWidth, vh = innerHeight;
       let rL, rExt, bL, bExt, gap, ropeAx, bulbAx;
       if (vw < 768) {
-        rL = 38; rExt = 20; bL = 24; bExt = 16; gap = 32;
+        rL = 62; rExt = 18; bL = 28; bExt = 14; gap = 46;
         thick = 2.4; knobS = .86; bulbSc = .66; dir = 1;
-        W = 142;
-        H = Math.round(rL + rExt + 24);
-        ropeAx = Math.round(2.25 * rem);
+        W = 156;
+        H = Math.round(rL + rExt + 28);
+        ropeAx = 34;
         bulbAx = ropeAx + gap;
       } else if (vw < 1200) {
         rL = Math.min(185, Math.max(145, vh * .2)); rExt = 52;
@@ -1124,6 +1124,7 @@
         return;
       }
       flipping = true;
+      setTimeout(() => { if (flipping) updateArticle(next); }, Math.round(FLIP * .29));
       face.animate([{ opacity: 1 }, { opacity: 1, offset: .285 }, { opacity: 0, offset: .295 }, { opacity: 0 }], { duration: FLIP, easing: 'linear', fill: 'forwards' });
       $('.cal__rear', leaf)?.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(1.02)', offset: .29 }, { filter: 'brightness(.96)', offset: .45 }, { filter: 'brightness(.9)' }], { duration: FLIP, easing: 'linear', fill: 'forwards' });
       const a = leaf.animate([{ transform: 'translateZ(.004em) rotateX(0deg)' }, { transform: 'translateZ(.004em) rotateX(352deg)' }], { duration: FLIP, easing: 'cubic-bezier(.5,.05,.2,1)', fill: 'forwards' });

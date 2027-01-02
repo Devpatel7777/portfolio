@@ -430,6 +430,9 @@ html:not([data-mode="dark"]) .lamp-ambient.lit {
 }
 @media (max-width: 767.98px) {
   .cord { left: 0; right: auto; }
+  .cord__bulb,
+  .cord__hit { width: 44px; height: 44px; margin-left: -22px; margin-top: -22px; }
+  .cord__bulb { height: 48px; margin-top: -20px; }
   .hero { padding-top: 6.8rem; }
 }
 .cord.dragging .cord__hit,
@@ -977,8 +980,8 @@ body.has-overlay .totop { opacity: 0 !important; visibility: hidden !important; 
   --wb-chart-accent: #8E6424;
   --wb-chart-bar: rgba(26, 24, 24, .22);
   --wb-chart-lbl: #5C534A;
-  position: relative; z-index: 1; scroll-margin-top: 5rem;
-  padding: clamp(5rem, 6.5vw, 5.4rem) 0 clamp(2.6rem, 4.4vw, 3.8rem);
+  position: relative; z-index: 1; scroll-margin-top: 5.5rem;
+  padding: clamp(5.5rem, 7vw, 6rem) 0 clamp(2.6rem, 4.4vw, 3.8rem);
   background: linear-gradient(180deg, var(--wall-hi) 0%, var(--wall) 55%);
   overflow-x: clip;
   overscroll-behavior-x: contain;
@@ -2616,7 +2619,7 @@ html[data-mode="dark"] .sf { --sf-bg: #0F0E0E; box-shadow: inset 0 1px 0 rgba(23
   transition: background .22s ease, color .22s ease, box-shadow .22s ease, transform .14s var(--e-soft);
 }
 @media (max-width: 479.98px) {
-  .rvault__tab { padding: .48rem .28rem; font-size: .64rem; letter-spacing: -.01em; }
+  .rvault__tab { padding: .48rem .24rem; font-size: .62rem; letter-spacing: -.015em; }
 }
 .rvault__tab:hover { color: var(--foreground); }
 .rvault__tab:active { transform: scale(.97); transition-duration: .08s; }

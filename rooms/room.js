@@ -624,7 +624,7 @@
   const edaTabs = document.getElementById('edaTabs');
   if (edaTabs) {
     const sets = {
-      accidents: { rows: '500K Sample', fix: 'Timestamp + Geo', note: '# Task 05 · US Accidents EDA\ndf.dropna(subset=[\'City\', \'Weather_Condition\'])\n-> Standardized timestamps, severity & hotspot geo-bins' },
+      accidents: { rows: '500K Sample', fix: 'Geo & Time',      note: '# Task 05 · US Accidents EDA\ndf.dropna(subset=[\'City\', \'Weather_Condition\'])\n-> Standardized timestamps, severity & hotspot geo-bins' },
       bank:      { rows: '45,211',      fix: 'Decision Tree',   note: '# Task 03 · Bank Marketing Classification\nDecisionTreeClassifier(max_depth=5)\n-> Audited unknown-category bias & term-deposit subscription segments' },
       pop:       { rows: '234 Rows',    fix: 'IQR & Reshape',   note: '# Task 01 · World Population EDA (234 × 17)\ndf = pd.read_csv("world_population.csv")\n-> Cleaned nulls, continent growth & ranking distributions' },
       titanic:   { rows: '891 Audited', fix: 'Age Imputation',  note: '# Task 02 · Titanic Survival EDA\ndf[\'Age\'] = df.groupby(\'Pclass\')[\'Age\'].transform(median)\n-> Quantified survival lift across class, fare & embarkation port' },
