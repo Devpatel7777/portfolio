@@ -541,7 +541,7 @@
     if (!wrap || !cv || !hit) return;
     const ctx = cv.getContext('2d');
     const G = 4600, STEP = 1 / 120, ITER = 16;
-    let dpr = 1, W = 380, H = 420;
+    let dpr = 1, W = 380, H = 420, floorPad = 59, padX = 18;
     let thick = 3.7, knobS = 1.3, bulbSc = 1, dir = -1;
     let bulbLit = getMode() === 'light' ? 1 : 0, bulbTarget = bulbLit;
     let activeDrag = null, acc = 0, lastT = 0, t = 0, dropped = false, live = false;
@@ -557,9 +557,11 @@
     const cords = bulbBtn ? [ropeCord, bulbCord] : [ropeCord];
 
     function initOrShift(cr, newAx, newL, newMax) {
+      const oldL = cr.L;
       cr.L = newL; cr.maxExt = newMax; cr.hidden = newMax + 18;
       cr.seg = (cr.L + cr.hidden) / cr.N;
-      if (!cr.pts.length) {
+      if (!cr.pts.length || (dropped && Math.abs(oldL - newL) > 8)) {
+        cr.pts.length = 0; cr.ext = 0; cr.extV = 0;
         for (let i = 0; i <= cr.N; i++) {
           const x = newAx, y = -cr.hidden + i * cr.seg;
           cr.pts.push({ x, y, px: x, py: y, w: i === 0 ? 0 : i === cr.N ? .28 : 1 });
@@ -576,11 +578,11 @@
       const vw = innerWidth, vh = innerHeight;
       let rL, rExt, bL, bExt, gap, ropeAx, bulbAx;
       if (vw < 768) {
-        rL = 62; rExt = 18; bL = 28; bExt = 14; gap = 46;
+        rL = 62; rExt = 18; bL = 28; bExt = 14; gap = 44;
         thick = 2.4; knobS = .86; bulbSc = .66; dir = 1;
-        W = 156;
-        H = Math.round(rL + rExt + 28);
-        ropeAx = 34;
+        W = 160;
+        H = Math.round(rL + rExt + 82);
+        ropeAx = 38;
         bulbAx = ropeAx + gap;
       } else if (vw < 1200) {
         rL = Math.min(185, Math.max(145, vh * .2)); rExt = 52;
@@ -599,6 +601,8 @@
         ropeAx = Math.max(30, W - 2.35 * rem);
         bulbAx = ropeAx + dir * gap;
       }
+      floorPad = Math.ceil(36 * knobS) + 12;
+      padX = vw < 768 ? 20 : 18;
       wrap.style.width = W + 'px';
       wrap.style.height = H + 'px';
       dpr = Math.min(devicePixelRatio || 1, 2);
@@ -669,10 +673,11 @@
           p2.x -= dx * diff * w2; p2.y -= dy * diff * w2;
         }
       }
+      const maxY = H - floorPad;
       for (let i = 1; i <= cr.N; i++) {
         const p = cr.pts[i];
-        if (p.x < 16) p.x = 16; else if (p.x > W - 16) p.x = W - 16;
-        if (p.y > H - 46) p.y = H - 46;
+        if (p.x < padX) p.x = padX; else if (p.x > W - padX) p.x = W - padX;
+        if (p.y > maxY) p.y = maxY;
       }
     }
 
@@ -698,7 +703,7 @@
       const targetExt = Math.max(0, need), prevExt = cr.ext;
       cr.ext += (targetExt - cr.ext) * .55;
       cr.extV = (cr.ext - prevExt) * 60;
-      cr.target = { x: Math.max(16, Math.min(W - 16, tx)), y: Math.min(H - 46, ty) };
+      cr.target = { x: Math.max(padX, Math.min(W - padX, tx)), y: Math.min(H - floorPad, ty) };
     }
 
     const local = e => { const r = wrap.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
@@ -972,9 +977,9 @@
       const c = ctx;
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       c.clearRect(0, 0, W, H);
-      const rPs = ropeCord.pts, rLast = rPs[ropeCord.N], rPrev = rPs[ropeCord.N - 1];
+      const rPs = ropeCord.pts, rLast = rPs[ropeCord.N], rPrev = rPs[Math.max(0, ropeCord.N - 2)];
       const rAng = Math.atan2(rLast.y - rPrev.y, rLast.x - rPrev.x);
-      const bPs = bulbCord.pts, bLast = bPs[bulbCord.N], bPrev = bPs[bulbCord.N - 1];
+      const bPs = bulbCord.pts, bLast = bPs[bulbCord.N], bPrev = bPs[Math.max(0, bulbCord.N - 2)];
       const bAng = Math.atan2(bLast.y - bPrev.y, bLast.x - bPrev.x);
 
       // 1. Cast bulb wall/ceiling reflection beneath physical strands & caps
