@@ -464,12 +464,12 @@
 
   /* ---------- Role Preset Detection (?role=aiml | ds | analyst) ---------- */
   const ROLE_PRESETS = {
-    aiml: { key: 'role:aiml', calIdx: 0, badge: 'Matched Track · AI / ML Engineer', label: 'AI / ML PDF + 2 More', door: 2, pdf: 'assets/resumes/Dev_Patel_AI_ML_Resume.pdf' },
-    ml: { key: 'role:aiml', calIdx: 0, badge: 'Matched Track · AI / ML Engineer', label: 'AI / ML PDF + 2 More', door: 2, pdf: 'assets/resumes/Dev_Patel_AI_ML_Resume.pdf' },
-    genai: { key: 'role:aiml', calIdx: 1, badge: 'Matched Track · GenAI & RAG Engineer', label: 'AI / ML PDF + 2 More', door: 3, pdf: 'assets/resumes/Dev_Patel_AI_ML_Resume.pdf' },
-    ds: { key: 'role:ds', calIdx: 2, badge: 'Matched Track · Data Scientist', label: 'Data Sci PDF + 2 More', door: 2, pdf: 'assets/resumes/Dev_Patel_Data_Scientist_Resume.pdf' },
-    analyst: { key: 'role:analyst', calIdx: 3, badge: 'Matched Track · Data Analyst & BI', label: 'Analyst PDF + 2 More', door: 0, pdf: 'assets/resumes/Dev_Patel_Data_Analyst_Resume.pdf' },
-    bi: { key: 'role:analyst', calIdx: 3, badge: 'Matched Track · Power BI & SQL Analyst', label: 'Analyst PDF + 2 More', door: 0, pdf: 'assets/resumes/Dev_Patel_Data_Analyst_Resume.pdf' }
+    aiml: { key: 'role:aiml', calIdx: 0, badge: 'Matched Track · AI / ML Engineer', label: 'AI / ML PDF + 2 More', door: 2, pdf: 'assets/resumes/Dev_Patel_AI_ML_Resume.pdf?v=2' },
+    ml: { key: 'role:aiml', calIdx: 0, badge: 'Matched Track · AI / ML Engineer', label: 'AI / ML PDF + 2 More', door: 2, pdf: 'assets/resumes/Dev_Patel_AI_ML_Resume.pdf?v=2' },
+    genai: { key: 'role:aiml', calIdx: 1, badge: 'Matched Track · GenAI & RAG Engineer', label: 'AI / ML PDF + 2 More', door: 3, pdf: 'assets/resumes/Dev_Patel_AI_ML_Resume.pdf?v=2' },
+    ds: { key: 'role:ds', calIdx: 2, badge: 'Matched Track · Data Scientist', label: 'Data Sci PDF + 2 More', door: 2, pdf: 'assets/resumes/Dev_Patel_Data_Scientist_Resume.pdf?v=2' },
+    analyst: { key: 'role:analyst', calIdx: 3, badge: 'Matched Track · Data Analyst & BI', label: 'Analyst PDF + 2 More', door: 0, pdf: 'assets/resumes/Dev_Patel_Data_Analyst_Resume.pdf?v=3' },
+    bi: { key: 'role:analyst', calIdx: 3, badge: 'Matched Track · Power BI & SQL Analyst', label: 'Analyst PDF + 2 More', door: 0, pdf: 'assets/resumes/Dev_Patel_Data_Analyst_Resume.pdf?v=3' }
   };
   const roleParam = new URLSearchParams(location.search).get('role')?.toLowerCase().trim() || '';
   const activePreset = ROLE_PRESETS[roleParam] || null;
