@@ -1317,7 +1317,7 @@
       {
         kind: 'bi', door: 0,
         title: 'Crop Executive BI (Power BI)',
-        sub: 'crop_executive.pbix · 4 Pages · AVERAGE() DAX',
+        sub: 'crop_executive.pbix · 4 Pages · AVERAGE DAX',
         repo: 'https://github.com/Devpatel7777/crop-executive-powerbi',
         ladder: ['Ingest 2,200 Balanced Rows (22 Crops)', 'Replace SUM() Errors with AVERAGE() DAX', 'Build Overview · NPK · 7-Slider Finder', 'Add Crop Tooltip & Agronomic Profiles'],
         kpis: [['2,200', 'SAMPLES · 22 CROPS'], ['6.47 pH', 'AVG SOIL PH'], ['103.5mm', 'AVG RAINFALL']],
@@ -1561,6 +1561,7 @@
           daxTbl.appendChild(tr);
         });
         const daxPre = document.createElement('pre'); daxPre.className = 'wb-sql__code';
+        daxPre.style.maxHeight = 'none';
         daxPre.textContent =
 `Total Crops := DISTINCTCOUNT(Crop_recommendation[label])
 Avg Soil pH := AVERAGE(Crop_recommendation[ph])
@@ -1626,6 +1627,7 @@ RETURN IF(k >= n, "Potassium (K)", "Nitrogen (N)")`;
           const matchIds = new Set(list.map(c => c.id));
           const labelIds = new Set(pickedCrop ? [pickedCrop] : topSorted.slice(0, 3).map(c => c.id));
 
+          const placedLbls = [];
           CROPS.forEach(c => {
             const cx = Math.round(18 + ((c.rain - 20) / 225) * 188);
             const cy = Math.round(78 - ((c.temp - 18) / 17) * 58);
@@ -1647,14 +1649,22 @@ RETURN IF(k >= n, "Potassium (K)", "Nitrogen (N)")`;
             dot.addEventListener('click', () => { pickedCrop = pickedCrop === c.id ? null : c.id; syncBi(); });
             axisEls.push(dot);
             if (isMatch && labelIds.has(c.id)) {
-              const tx = document.createElementNS(NS, 'text');
-              tx.setAttribute('x', Math.min(206, Math.max(24, cx)));
-              tx.setAttribute('y', cy < 22 ? cy + 12 : cy - 7);
-              tx.setAttribute('text-anchor', cx > 185 ? 'end' : 'middle');
-              tx.setAttribute('fill', isSel ? 'var(--wb-chart-accent)' : 'var(--wb-chart-lbl)');
-              tx.setAttribute('font-size', '7.2'); tx.setAttribute('font-family', 'JetBrains Mono, monospace');
-              tx.textContent = c.id;
-              axisEls.push(tx);
+              const lx = Math.min(206, Math.max(24, cx));
+              let ly = cy < 22 ? cy + 12 : cy - 7;
+              if (placedLbls.some(([px, py]) => Math.abs(lx - px) < 32 && Math.abs(ly - py) < 11)) {
+                ly = cy + 12;
+              }
+              if (!placedLbls.some(([px, py]) => Math.abs(lx - px) < 28 && Math.abs(ly - py) < 10)) {
+                placedLbls.push([lx, ly]);
+                const tx = document.createElementNS(NS, 'text');
+                tx.setAttribute('x', lx);
+                tx.setAttribute('y', ly);
+                tx.setAttribute('text-anchor', cx > 185 ? 'end' : 'middle');
+                tx.setAttribute('fill', isSel ? 'var(--wb-chart-accent)' : 'var(--wb-chart-lbl)');
+                tx.setAttribute('font-size', '7.2'); tx.setAttribute('font-family', 'JetBrains Mono, monospace');
+                tx.textContent = c.id;
+                axisEls.push(tx);
+              }
             }
           });
           svg.replaceChildren(...axisEls);
