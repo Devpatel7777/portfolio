@@ -1,8 +1,8 @@
 # Dev Patel — AI/ML Engineer, Data Scientist & Data Analyst Portfolio
 
-Live interactive architectural portfolio showcasing live **Systems Workbench** sandboxes, **9 Featured Repositories**, **4 Discipline Rooms**, **Dev-AI Concierge**, and **3 Role-Targeted 1-Page ATS Resumes**.
+Live interactive architectural portfolio showcasing live **Systems Workbench** sandboxes, **10 Public Repositories**, **4 Discipline Rooms**, **Dev-AI Concierge**, and **3 Role-Targeted 1-Page ATS Resumes**.
 
-🌐 **Live Site:** [dev-7-patel-portfolio.vercel.app](https://dev-7-patel-portfolio.vercel.app/)
+**Live Site:** [dev-7-patel-portfolio.vercel.app](https://dev-7-patel-portfolio.vercel.app/)
 
 ---
 
@@ -30,7 +30,8 @@ Live interactive architectural portfolio showcasing live **Systems Workbench** s
 - [Campus_knowledge_Ai](https://github.com/Devpatel7777/Campus_knowledge_Ai) — Multi-PDF ChromaDB + Groq RAG with distance-cutoff guardrails (9 pytest CI)
 - [Prodigy-InfoTech](https://github.com/Devpatel7777/Prodigy-InfoTech) — Data Science Internship 5-dataset EDA (`500K` US Accidents sample + 4 Kaggle/UCI datasets)
 - [ecommerce-sql-analysis](https://github.com/Devpatel7777/ecommerce-sql-analysis) — Normalized 7-table 3NF MySQL InnoDB analytics queries
-- [power-bi-final](https://github.com/Devpatel7777/power-bi-final) — `crop_executive.pbix` (4 pages, `AVERAGE()` DAX) & `power_bi_final_project_.pbix` (8 tables, `844.02K` sales)
+- [crop-executive-powerbi](https://github.com/Devpatel7777/crop-executive-powerbi) — 4-page Precision Agronomy & Crop Intelligence BI (`crop_executive.pbix`, `AVERAGE()` DAX, 7-slider Crop Finder)
+- [power-bi-final](https://github.com/Devpatel7777/power-bi-final) — Retail Sales Star Schema dashboard (`power_bi_final_project_.pbix`, 8 tables, `844.02K` sales, `20.27` YoY growth)
 - [ML-Crop-Recommendation](https://github.com/Devpatel7777/ML-Crop-Recommendation) — 22-class Crop classifier (`99.55%` holdout / `99.45%` 5-fold CV)
 - [AI-Travel-Planner](https://github.com/Devpatel7777/AI-Travel-Planner) — LangChain tool-calling agent + Groq + Serper Search
 

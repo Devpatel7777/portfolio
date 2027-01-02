@@ -265,7 +265,7 @@
       title: 'Data Analyst & BI',
       desc: '4-page Crop Executive Power BI (crop_executive.pbix, AVERAGE() DAX, Power Query ETL) & 8-table Sales Star Schema, Excel (PivotTables, XLOOKUP, What-If), 7-table 3NF MySQL Windows (RANK, DENSE_RANK), Prodigy 500K EDA & TATA/Deloitte sims.',
       tags: ['Power BI (DAX / ETL)', 'Excel (XLOOKUP / Pivot)', 'MySQL 3NF · Windows', 'Statistical EDA', 'Python & Pandas'],
-      url: ROOT_BASE + 'assets/resumes/Dev_Patel_Data_Analyst_Resume.pdf?v=2',
+      url: ROOT_BASE + 'assets/resumes/Dev_Patel_Data_Analyst_Resume.pdf?v=3',
       file: 'Dev_Patel_Data_Analyst_Resume.pdf'
     }
   };
@@ -1316,9 +1316,9 @@
       },
       {
         kind: 'bi', door: 0,
-        title: 'Crop Executive BI & Star Schema',
+        title: 'Crop Executive BI (Power BI)',
         sub: 'crop_executive.pbix · 4 Pages · AVERAGE() DAX',
-        repo: 'https://github.com/Devpatel7777/power-bi-final',
+        repo: 'https://github.com/Devpatel7777/crop-executive-powerbi',
         ladder: ['Ingest 2,200 Balanced Rows (22 Crops)', 'Replace SUM() Errors with AVERAGE() DAX', 'Build Overview · NPK · 7-Slider Finder', 'Add Crop Tooltip & Agronomic Profiles'],
         kpis: [['2,200', 'SAMPLES · 22 CROPS'], ['6.47 pH', 'AVG SOIL PH'], ['103.5mm', 'AVG RAINFALL']],
         plotTop: ['CROP EXECUTIVE // PBIX SNAPSHOT', 'AVERAGE() DAX · 4 PAGES'],
@@ -3910,15 +3910,15 @@
       },
       {
         id: 'powerbi-exec', cat: 'data', label: 'BI · CROP EXEC PBIX · DAX', door: 0,
-        title: 'Crop Executive & Sales Power BI',
-        summary: '4-page Crop Executive Intelligence (crop_executive.pbix) with AVERAGE() DAX, 7 NPK/climate slicers & Crop Tooltip + 8-table Sales Star Schema.',
-        metrics: [['4 Crop Pages', 'Crop Finder + Tooltip'], ['844K / 1K', 'Real Sales .pbix']],
-        tags: ['crop_executive.pbix', 'AVERAGE() DAX', '7-Slider Finder', 'Star Schema'],
-        repo: 'https://github.com/Devpatel7777/power-bi-final',
+        title: 'Crop Executive Power BI',
+        summary: 'Dedicated 4-page Precision Agronomy BI (crop_executive.pbix) with AVERAGE() DAX, 7 NPK/climate slicers & Crop Tooltip (plus Sales Star Schema in power-bi-final).',
+        metrics: [['4 Crop Pages', 'Crop Finder + Tooltip'], ['2,200 Rows', '22 Crops · AVERAGE()']],
+        tags: ['crop_executive.pbix', 'AVERAGE() DAX', '7-Slider Finder', 'Power BI'],
+        repo: 'https://github.com/Devpatel7777/crop-executive-powerbi',
         flow: [
-          'Problem: Raw tables summed temperature/pH values into impossible totals and disconnected retail tables broke YoY DAX.',
-          'Approach: Engineered crop_executive.pbix (Overview, NPK & Soil, 7-slider Crop Finder, Crop Tooltip) plus 4-page Sales Star Schema.',
-          'Result: Accurate AVERAGE() agronomic KPIs (6.47 pH, 103.5mm rain) & SAMEPERIODLASTYEAR Sales analytics.'
+          'Problem: Raw agronomic tables summed temperature/pH columns into impossible totals (56,355°C / 14,232 pH).',
+          'Approach: Built crop_executive.pbix (Overview, NPK & Soil, 7-slider Crop Finder, Crop Tooltip) with AVERAGE() DAX, alongside Sales Star Schema in power-bi-final.',
+          'Result: Accurate agronomic KPIs (6.47 pH, 103.5mm rain) & dedicated interactive Power BI workbook.'
         ]
       },
       {
