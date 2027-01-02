@@ -1486,13 +1486,14 @@
         ];
         let curBiome = 'ALL', rainMin = 20, phMax = 7.5, pickedCrop = null;
         const avgOf = (arr, k) => arr.length ? arr.reduce((s, c) => s + c[k], 0) / arr.length : 0;
+        plotEl.classList.add('wb__plot--bi');
 
         const finderPane = document.createElement('div');
-        finderPane.style.display = 'grid'; finderPane.style.gap = '7px';
+        finderPane.style.display = 'grid'; finderPane.style.gap = '5px';
         const daxPane = document.createElement('div');
-        daxPane.style.display = 'grid'; daxPane.style.gap = '8px'; daxPane.hidden = true;
+        daxPane.style.display = 'grid'; daxPane.style.gap = '6px'; daxPane.hidden = true;
         const pbixPane = document.createElement('div');
-        pbixPane.style.display = 'grid'; pbixPane.style.gap = '7px'; pbixPane.hidden = true;
+        pbixPane.style.display = 'grid'; pbixPane.style.gap = '5px'; pbixPane.hidden = true;
 
         const slidersWrap = document.createElement('div'); slidersWrap.className = 'wb-ml__sliders';
         slidersWrap.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
@@ -1518,9 +1519,9 @@
         ro.append(roL, roR);
 
         const svg = document.createElementNS(NS, 'svg');
-        svg.setAttribute('viewBox', '0 0 220 96'); svg.setAttribute('fill', 'none');
+        svg.setAttribute('viewBox', '0 0 220 74'); svg.setAttribute('fill', 'none');
         const chartHead = document.createElement('div'); chartHead.className = 'wb-wbox__h';
-        const chL = document.createElement('span'); chL.textContent = 'CLIMATE CLUSTERS (RAIN × TEMP)';
+        const chL = document.createElement('span'); chL.textContent = 'RAIN × TEMP CLUSTERS';
         const chR = document.createElement('b');
         chartHead.append(chL, chR);
         const pickStrip = document.createElement('div'); pickStrip.className = 'wb-pbi__picks';
@@ -1607,19 +1608,19 @@ RETURN IF(k >= n, "Potassium (K)", "Nitrogen (N)")`;
           renderKpis(kpisEl, [[samples, pickedCrop ? `1 CROP (${pickedCrop.toUpperCase()})` : `SAMPLES · ${list.length} CROPS`], [avgPh, 'AVG SOIL PH'], [avgRain, 'AVG RAINFALL']]);
 
           const axisEls = [];
-          [[16, 20], [16, 48], [16, 76]].forEach(([, gy]) => {
+          [[14, 15], [14, 38], [14, 60]].forEach(([, gy]) => {
             const gl = document.createElementNS(NS, 'line');
             gl.setAttribute('x1', '14'); gl.setAttribute('x2', '212'); gl.setAttribute('y1', gy); gl.setAttribute('y2', gy);
             gl.setAttribute('stroke', 'var(--wb-grid, rgba(232,228,224,.1))'); gl.setAttribute('stroke-width', '.7');
             axisEls.push(gl);
           });
           const axLbl = document.createElementNS(NS, 'text');
-          axLbl.setAttribute('x', '212'); axLbl.setAttribute('y', '91'); axLbl.setAttribute('text-anchor', 'end');
-          axLbl.setAttribute('fill', 'var(--wb-chart-lbl)'); axLbl.setAttribute('font-size', '7'); axLbl.setAttribute('font-family', 'JetBrains Mono, monospace');
+          axLbl.setAttribute('x', '212'); axLbl.setAttribute('y', '71'); axLbl.setAttribute('text-anchor', 'end');
+          axLbl.setAttribute('fill', 'var(--wb-chart-lbl)'); axLbl.setAttribute('font-size', '6.8'); axLbl.setAttribute('font-family', 'JetBrains Mono, monospace');
           axLbl.textContent = '20 → 240mm RAIN';
           const axY = document.createElementNS(NS, 'text');
-          axY.setAttribute('x', '14'); axY.setAttribute('y', '12');
-          axY.setAttribute('fill', 'var(--wb-chart-lbl)'); axY.setAttribute('font-size', '7'); axY.setAttribute('font-family', 'JetBrains Mono, monospace');
+          axY.setAttribute('x', '14'); axY.setAttribute('y', '10');
+          axY.setAttribute('fill', 'var(--wb-chart-lbl)'); axY.setAttribute('font-size', '6.8'); axY.setAttribute('font-family', 'JetBrains Mono, monospace');
           axY.textContent = '34°C';
           axisEls.push(axLbl, axY);
 
@@ -1630,10 +1631,10 @@ RETURN IF(k >= n, "Potassium (K)", "Nitrogen (N)")`;
           const placedLbls = [];
           CROPS.forEach(c => {
             const cx = Math.round(18 + ((c.rain - 20) / 225) * 188);
-            const cy = Math.round(78 - ((c.temp - 18) / 17) * 58);
+            const cy = Math.round(61 - ((c.temp - 18) / 17) * 46);
             const isMatch = matchIds.has(c.id);
             const isSel = pickedCrop ? c.id === pickedCrop : (topSorted[0]?.id === c.id);
-            const rad = isSel ? 5.2 : Math.max(2.8, Math.min(4.8, c.hum / 22));
+            const rad = isSel ? 4.8 : Math.max(2.6, Math.min(4.4, c.hum / 23));
             const dot = document.createElementNS(NS, 'circle');
             dot.setAttribute('class', 'wb-pbi__dot');
             dot.setAttribute('cx', cx); dot.setAttribute('cy', cy); dot.setAttribute('r', rad.toFixed(1));
@@ -1650,18 +1651,18 @@ RETURN IF(k >= n, "Potassium (K)", "Nitrogen (N)")`;
             axisEls.push(dot);
             if (isMatch && labelIds.has(c.id)) {
               const lx = Math.min(206, Math.max(24, cx));
-              let ly = cy < 22 ? cy + 12 : cy - 7;
-              if (placedLbls.some(([px, py]) => Math.abs(lx - px) < 32 && Math.abs(ly - py) < 11)) {
-                ly = cy + 12;
+              let ly = cy < 19 ? cy + 10 : cy - 6;
+              if (placedLbls.some(([px, py]) => Math.abs(lx - px) < 32 && Math.abs(ly - py) < 10)) {
+                ly = cy + 10;
               }
-              if (!placedLbls.some(([px, py]) => Math.abs(lx - px) < 28 && Math.abs(ly - py) < 10)) {
+              if (!placedLbls.some(([px, py]) => Math.abs(lx - px) < 28 && Math.abs(ly - py) < 9)) {
                 placedLbls.push([lx, ly]);
                 const tx = document.createElementNS(NS, 'text');
                 tx.setAttribute('x', lx);
                 tx.setAttribute('y', ly);
                 tx.setAttribute('text-anchor', cx > 185 ? 'end' : 'middle');
                 tx.setAttribute('fill', isSel ? 'var(--wb-chart-accent)' : 'var(--wb-chart-lbl)');
-                tx.setAttribute('font-size', '7.2'); tx.setAttribute('font-family', 'JetBrains Mono, monospace');
+                tx.setAttribute('font-size', '7'); tx.setAttribute('font-family', 'JetBrains Mono, monospace');
                 tx.textContent = c.id;
                 axisEls.push(tx);
               }
@@ -1669,7 +1670,7 @@ RETURN IF(k >= n, "Potassium (K)", "Nitrogen (N)")`;
           });
           svg.replaceChildren(...axisEls);
 
-          const picks = [['', 'All Mean']].concat(topSorted.slice(0, 4).map(c => [c.id, c.id]));
+          const picks = [['', 'All']].concat(topSorted.slice(0, 3).map(c => [c.id, c.id]));
           pickStrip.replaceChildren(...picks.map(([id, label]) => {
             const b = document.createElement('button');
             b.type = 'button';
@@ -1680,7 +1681,7 @@ RETURN IF(k >= n, "Potassium (K)", "Nitrogen (N)")`;
           }));
 
           if (focusList.length) {
-            roL.textContent = `DAX Fix: SUM 14,232 pH → AVERAGE ${avgPh}`;
+            roL.textContent = `DAX Fix: SUM 14,232 pH → AVG ${avgPh}`;
             roR.textContent = pickedCrop ? `${pickedCrop}: ${Math.round(focusList[0].rain)}mm` : `Top: ${topSorted[0].id} (${Math.round(topSorted[0].rain)}mm)`;
 
             const mN = avgOf(focusList, 'N'), mP = avgOf(focusList, 'P'), mK = avgOf(focusList, 'K'), mH = avgOf(focusList, 'hum');
@@ -1691,14 +1692,14 @@ RETURN IF(k >= n, "Potassium (K)", "Nitrogen (N)")`;
               [`Potassium ${mK.toFixed(0)}`, Math.min(98, Math.round((mK / mMax) * 95))],
               [`Humidity`, Math.min(98, Math.round(mH))]
             ]);
-            footL.textContent = `TEMP ${avgTemp} · RAIN ${avgRain}`;
-            footR.textContent = `SOIL ${avgPh}`;
+            footL.textContent = `${avgTemp} · ${avgRain}`;
+            footR.textContent = avgPh;
           } else {
             roL.textContent = 'No crop matches bounds — relax Rain/pH filter';
             roR.textContent = '0 / 22';
             renderBars(barsWrap, [['Nitrogen', 0], ['Phosphorus', 0], ['Potassium', 0], ['Humidity', 0]]);
-            footL.textContent = 'TEMP — · RAIN —';
-            footR.textContent = 'SOIL —';
+            footL.textContent = '— · —';
+            footR.textContent = '—';
           }
         };
 
