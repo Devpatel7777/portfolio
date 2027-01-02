@@ -578,10 +578,10 @@
       const vw = innerWidth, vh = innerHeight;
       let rL, rExt, bL, bExt, gap, ropeAx, bulbAx;
       if (vw < 768) {
-        rL = 62; rExt = 18; bL = 28; bExt = 14; gap = 44;
+        rL = 48; rExt = 18; bL = 24; bExt = 14; gap = 44;
         thick = 2.4; knobS = .86; bulbSc = .66; dir = 1;
         W = 160;
-        H = Math.round(rL + rExt + 82);
+        H = Math.round(rL + rExt + 92);
         ropeAx = 38;
         bulbAx = ropeAx + gap;
       } else if (vw < 1200) {
