@@ -558,7 +558,30 @@
       document.getElementById('cropChartsPane').hidden = mode !== 'charts';
       document.getElementById('cropTblPane').hidden = mode !== 'table';
       document.getElementById('cropDax').hidden = mode !== 'dax';
+      const pbixEl = document.getElementById('cropPbixPane');
+      if (pbixEl) pbixEl.hidden = mode !== 'pbix';
     });
+    const cropPbixTabs = document.getElementById('cropPbixTabs');
+    const cropPbixImg = document.getElementById('cropPbixImg');
+    if (cropPbixTabs && cropPbixImg) {
+      const pbixMeta = {
+        overview: { src: '../assets/crop-pbix-overview.webp', cap: 'Page 1/4 Overview Command Center — exported from crop_executive.pbix in Power BI Desktop.' },
+        npk: { src: '../assets/crop-pbix-npk.webp', cap: 'Page 2/4 Soil Chemistry & NPK Nutrient Lab — N/P/K diet mix & Potassium Treemap from crop_executive.pbix.' },
+        finder: { src: '../assets/crop-pbix-finder.webp', cap: 'Page 3/4 Interactive 7-Slider Crop Finder — N, P, K, pH, Temp, Rainfall & Humidity suitability explorer.' }
+      };
+      cropPbixTabs.addEventListener('click', e => {
+        const b = e.target.closest('[data-cpbix]');
+        if (!b) return;
+        const d = pbixMeta[b.dataset.cpbix];
+        if (!d) return;
+        cropPbixTabs.querySelectorAll('.w-tab').forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+        cropPbixImg.src = d.src;
+        cropPbixImg.alt = `Power BI Desktop crop_executive.pbix ${b.dataset.cpbix} page`;
+        const cap = document.getElementById('cropPbixCap');
+        if (cap) cap.textContent = d.cap;
+      });
+    }
   }
 
   /* ---------- Room 2: SQL Query Bench & 5-Dataset Prodigy Explorer ---------- */

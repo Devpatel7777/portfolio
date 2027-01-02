@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../rooms/room.css?v=3.9" />
+  <link rel="stylesheet" href="../rooms/room.css?v=4.0" />
 </head>
 <body>
   <header class="rn">
@@ -112,6 +112,7 @@
                 <button type="button" class="w-tab on" data-cv="charts">Executive Charts</button>
                 <button type="button" class="w-tab" data-cv="table">Agronomic Table</button>
                 <button type="button" class="w-tab" data-cv="dax">Fixed DAX Measures</button>
+                <button type="button" class="w-tab" data-cv="pbix">Real .pbix Pages</button>
               </div>
               <div id="cropChartsPane">
                 <div class="pbi-viz pbi-viz--crop">
@@ -143,6 +144,15 @@ VAR n = AVERAGE(Crop_recommendation[N])
 VAR p = AVERAGE(Crop_recommendation[P])
 VAR k = AVERAGE(Crop_recommendation[K])
 RETURN IF(k &gt;= n &amp;&amp; k &gt;= p, "Potassium (K)", IF(p &gt;= n, "Phosphorus (P)", "Nitrogen (N)"))</pre>
+              <div id="cropPbixPane" hidden>
+                <div class="w-tabs" id="cropPbixTabs" aria-label="Switch real crop_executive.pbix page">
+                  <button type="button" class="w-tab on" data-cpbix="overview">Overview</button>
+                  <button type="button" class="w-tab" data-cpbix="npk">NPK &amp; Soil</button>
+                  <button type="button" class="w-tab" data-cpbix="finder">Crop Finder</button>
+                </div>
+                <img class="w-shot" id="cropPbixImg" src="../assets/crop-pbix-overview.webp" alt="Power BI Desktop crop_executive.pbix Overview page" loading="lazy" />
+                <p class="w-shot-cap" id="cropPbixCap">Page 1/4 Overview Command Center — exported from crop_executive.pbix in Power BI Desktop.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -258,7 +268,7 @@ RETURN DIVIDE([Net Revenue] - Prev, Prev)</pre>
     </section>
   </main>
 
-  <script src="../rooms/room.js?v=3.9"></script>
+  <script src="../rooms/room.js?v=4.0"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

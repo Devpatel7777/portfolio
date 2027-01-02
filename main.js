@@ -1484,8 +1484,15 @@
           { id: 'lentil', b: 'PULSE', n: 100, N: 18.8, P: 68.4, K: 19.4, temp: 24.5, hum: 64.8, ph: 6.93, rain: 45.7 },
           { id: 'muskmelon', b: 'MELON', n: 100, N: 100.3, P: 17.7, K: 50.1, temp: 28.7, hum: 92.3, ph: 6.36, rain: 24.7 }
         ];
-        let curBiome = 'ALL', rainMin = 20, phMax = 7.5;
+        let curBiome = 'ALL', rainMin = 20, phMax = 7.5, pickedCrop = null;
         const avgOf = (arr, k) => arr.length ? arr.reduce((s, c) => s + c[k], 0) / arr.length : 0;
+
+        const finderPane = document.createElement('div');
+        finderPane.style.display = 'grid'; finderPane.style.gap = '7px';
+        const daxPane = document.createElement('div');
+        daxPane.style.display = 'grid'; daxPane.style.gap = '8px'; daxPane.hidden = true;
+        const pbixPane = document.createElement('div');
+        pbixPane.style.display = 'grid'; pbixPane.style.gap = '7px'; pbixPane.hidden = true;
 
         const slidersWrap = document.createElement('div'); slidersWrap.className = 'wb-ml__sliders';
         slidersWrap.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
@@ -1511,62 +1518,162 @@
         ro.append(roL, roR);
 
         const svg = document.createElementNS(NS, 'svg');
-        svg.setAttribute('viewBox', '0 0 220 94'); svg.setAttribute('fill', 'none');
+        svg.setAttribute('viewBox', '0 0 220 96'); svg.setAttribute('fill', 'none');
         const chartHead = document.createElement('div'); chartHead.className = 'wb-wbox__h';
-        const chL = document.createElement('span'); chL.textContent = 'TOP RAINFALL CROPS';
+        const chL = document.createElement('span'); chL.textContent = 'CLIMATE CLUSTERS (RAIN × TEMP)';
         const chR = document.createElement('b');
         chartHead.append(chL, chR);
+        const pickStrip = document.createElement('div'); pickStrip.className = 'wb-pbi__picks';
         const boxL = document.createElement('div'); boxL.className = 'wb-wbox';
-        boxL.append(chartHead, svg);
+        boxL.append(chartHead, svg, pickStrip);
 
         const barsWrap = document.createElement('div'); barsWrap.className = 'wb-bars';
+        const footMeta = document.createElement('div'); footMeta.className = 'wb-pbi__foot';
+        const footL = document.createElement('span'); const footR = document.createElement('span');
+        footMeta.append(footL, footR);
         const boxR = document.createElement('div'); boxR.className = 'wb-wbox';
         const mixHead = document.createElement('div'); mixHead.className = 'wb-wbox__h';
-        const mxL = document.createElement('span'); mxL.textContent = 'NPK & HUMIDITY';
+        const mxL = document.createElement('span'); mxL.textContent = 'SOIL NPK & HUMIDITY';
         const mxR = document.createElement('b'); mxR.textContent = 'AVERAGE() DAX';
         mixHead.append(mxL, mxR);
-        boxR.append(mixHead, barsWrap);
+        boxR.append(mixHead, barsWrap, footMeta);
 
         const grid = document.createElement('div'); grid.className = 'wb-pbi';
         grid.append(boxL, boxR);
 
+        const daxTbl = document.createElement('table'); daxTbl.className = 'wb-sql__tbl';
+        const daxHead = document.createElement('tr');
+        ['Metric (2,200 Rows)', 'Broken Default SUM()', 'Fixed AVERAGE() DAX'].forEach(txt => {
+          const th = document.createElement('th'); th.textContent = txt; daxHead.appendChild(th);
+        });
+        daxTbl.appendChild(daxHead);
+        [
+          ['Soil pH', '14,232.86 pH', '6.47 pH'],
+          ['Temperature', '56,355.74°C', '25.62°C'],
+          ['Rainfall', '227,616.6 mm', '103.46 mm'],
+          ['Humidity', '157,260.2%', '71.48%']
+        ].forEach(([m, bad, ok]) => {
+          const tr = document.createElement('tr');
+          const c1 = document.createElement('td'); c1.textContent = m;
+          const c2 = document.createElement('td'); c2.className = 'wb-verdict is-bad'; c2.textContent = bad;
+          const c3 = document.createElement('td'); c3.className = 'wb-verdict is-ok'; c3.textContent = ok;
+          tr.append(c1, c2, c3);
+          daxTbl.appendChild(tr);
+        });
+        const daxPre = document.createElement('pre'); daxPre.className = 'wb-sql__code';
+        daxPre.textContent =
+`Total Crops := DISTINCTCOUNT(Crop_recommendation[label])
+Avg Soil pH := AVERAGE(Crop_recommendation[ph])
+Avg Rain    := AVERAGE(Crop_recommendation[rainfall])
+NPK Dominant :=
+VAR n = AVERAGE(Crop_recommendation[N]) VAR k = AVERAGE(Crop_recommendation[K])
+RETURN IF(k >= n, "Potassium (K)", "Nitrogen (N)")`;
+        daxPane.append(daxTbl, daxPre);
+
+        const PBIX_PAGES = {
+          overview: { img: ROOT_BASE + 'assets/crop-pbix-overview.webp', cap: 'Page 1/4 · Overview: 5 KPI cards, Rainfall combo, Climate Clusters & Crop Benchmarks (crop_executive.pbix).' },
+          npk: { img: ROOT_BASE + 'assets/crop-pbix-npk.webp', cap: 'Page 2/4 · NPK & Soil Lab: 100% Soil Diet Mix, N×K scatter & Potassium Treemap (Grapes 200.1, Apple 199.9).' },
+          finder: { img: ROOT_BASE + 'assets/crop-pbix-finder.webp', cap: 'Page 3/4 · Interactive 7-Slider Finder: Dial N, P, K, pH, Temp, Rain & Humidity envelopes across 22 crops.' }
+        };
+        const pbixImg = document.createElement('img');
+        pbixImg.className = 'wb-pbix__shot';
+        pbixImg.loading = 'lazy';
+        pbixImg.src = PBIX_PAGES.overview.img;
+        pbixImg.alt = 'Power BI Desktop crop_executive.pbix Overview page';
+        pbixImg.addEventListener('load', () => requestAnimationFrame(syncStageHeight));
+        const pbixCap = document.createElement('p'); pbixCap.className = 'wb-pbix__cap';
+        pbixCap.textContent = PBIX_PAGES.overview.cap;
+        const pbixTabs = makeMiniTabs([['overview', '01 · Overview'], ['npk', '02 · NPK Lab'], ['finder', '03 · Crop Finder']], id => {
+          const d = PBIX_PAGES[id] || PBIX_PAGES.overview;
+          pbixImg.src = d.img;
+          pbixImg.alt = `Power BI Desktop crop_executive.pbix ${id} page`;
+          pbixCap.textContent = d.cap;
+        });
+        pbixPane.append(pbixTabs, pbixImg, pbixCap);
+
         const syncBi = () => {
           const list = CROPS.filter(c => (curBiome === 'ALL' || c.b === curBiome) && c.rain >= rainMin && c.ph <= phMax);
-          const samples = list.reduce((s, c) => s + c.n, 0).toLocaleString('en-IN');
-          const avgPh = list.length ? `${avgOf(list, 'ph').toFixed(2)} pH` : '—';
-          const avgRain = list.length ? `${avgOf(list, 'rain').toFixed(1)}mm` : '—';
-          const avgTemp = list.length ? `${avgOf(list, 'temp').toFixed(1)}°C` : '—';
+          if (pickedCrop && !list.some(c => c.id === pickedCrop)) pickedCrop = null;
+          const focusList = pickedCrop ? list.filter(c => c.id === pickedCrop) : list;
+          const samples = focusList.reduce((s, c) => s + c.n, 0).toLocaleString('en-IN');
+          const avgPh = focusList.length ? `${avgOf(focusList, 'ph').toFixed(2)} pH` : '—';
+          const avgRain = focusList.length ? `${avgOf(focusList, 'rain').toFixed(1)}mm` : '—';
+          const avgTemp = focusList.length ? `${avgOf(focusList, 'temp').toFixed(1)}°C` : '—';
 
           r.textContent = `${list.length} / 22 CROPS · ${curBiome}`;
-          chR.textContent = avgTemp;
-          renderKpis(kpisEl, [[samples, `SAMPLES · ${list.length} CROPS`], [avgPh, 'AVG SOIL PH'], [avgRain, 'AVG RAINFALL']]);
+          chR.textContent = pickedCrop ? pickedCrop.toUpperCase() : avgTemp;
+          mxL.textContent = pickedCrop ? `PROFILE · ${pickedCrop.toUpperCase()}` : 'SOIL NPK & HUMIDITY';
+          renderKpis(kpisEl, [[samples, pickedCrop ? `1 CROP (${pickedCrop.toUpperCase()})` : `SAMPLES · ${list.length} CROPS`], [avgPh, 'AVG SOIL PH'], [avgRain, 'AVG RAINFALL']]);
 
-          if (list.length) {
-            const top4 = [...list].sort((a, b) => b.rain - a.rain).slice(0, 4);
-            roL.textContent = `4 Pages: Overview · NPK · Finder · Tooltip`;
-            roR.textContent = `Top: ${top4[0].id} (${Math.round(top4[0].rain)}mm)`;
+          const axisEls = [];
+          [[16, 20], [16, 48], [16, 76]].forEach(([, gy]) => {
+            const gl = document.createElementNS(NS, 'line');
+            gl.setAttribute('x1', '14'); gl.setAttribute('x2', '212'); gl.setAttribute('y1', gy); gl.setAttribute('y2', gy);
+            gl.setAttribute('stroke', 'var(--wb-grid, rgba(232,228,224,.1))'); gl.setAttribute('stroke-width', '.7');
+            axisEls.push(gl);
+          });
+          const axLbl = document.createElementNS(NS, 'text');
+          axLbl.setAttribute('x', '212'); axLbl.setAttribute('y', '91'); axLbl.setAttribute('text-anchor', 'end');
+          axLbl.setAttribute('fill', 'var(--wb-chart-lbl)'); axLbl.setAttribute('font-size', '7'); axLbl.setAttribute('font-family', 'JetBrains Mono, monospace');
+          axLbl.textContent = '20 → 240mm RAIN';
+          const axY = document.createElementNS(NS, 'text');
+          axY.setAttribute('x', '14'); axY.setAttribute('y', '12');
+          axY.setAttribute('fill', 'var(--wb-chart-lbl)'); axY.setAttribute('font-size', '7'); axY.setAttribute('font-family', 'JetBrains Mono, monospace');
+          axY.textContent = '34°C';
+          axisEls.push(axLbl, axY);
 
-            const maxR = Math.max(120, top4[0].rain);
-            const els = [];
-            top4.forEach((c, idx) => {
-              const h = Math.max(10, Math.round((c.rain / maxR) * 58));
-              const x = 18 + idx * 50, y = 74 - h;
-              const rect = document.createElementNS(NS, 'rect');
-              rect.setAttribute('x', x); rect.setAttribute('y', y); rect.setAttribute('width', '28'); rect.setAttribute('height', h);
-              rect.setAttribute('rx', '4'); rect.setAttribute('fill', idx === 0 ? 'var(--wb-chart-accent)' : 'var(--wb-chart-bar)');
-              const valTxt = document.createElementNS(NS, 'text');
-              valTxt.setAttribute('x', x + 14); valTxt.setAttribute('y', Math.max(9, y - 3)); valTxt.setAttribute('text-anchor', 'middle');
-              valTxt.setAttribute('fill', idx === 0 ? 'var(--wb-chart-accent)' : 'var(--wb-chart-lbl)'); valTxt.setAttribute('font-size', '7.5'); valTxt.setAttribute('font-family', 'JetBrains Mono, monospace');
-              valTxt.textContent = `${Math.round(c.rain)}mm`;
-              const lbl = document.createElementNS(NS, 'text');
-              lbl.setAttribute('x', x + 14); lbl.setAttribute('y', '87'); lbl.setAttribute('text-anchor', 'middle');
-              lbl.setAttribute('fill', 'var(--wb-chart-lbl)'); lbl.setAttribute('font-size', '7.5'); lbl.setAttribute('font-family', 'JetBrains Mono, monospace');
-              lbl.textContent = c.id.slice(0, 7);
-              els.push(rect, valTxt, lbl);
-            });
-            svg.replaceChildren(...els);
+          const topSorted = [...list].sort((a, b) => b.rain - a.rain);
+          const matchIds = new Set(list.map(c => c.id));
+          const labelIds = new Set(pickedCrop ? [pickedCrop] : topSorted.slice(0, 3).map(c => c.id));
 
-            const mN = avgOf(list, 'N'), mP = avgOf(list, 'P'), mK = avgOf(list, 'K'), mH = avgOf(list, 'hum');
+          CROPS.forEach(c => {
+            const cx = Math.round(18 + ((c.rain - 20) / 225) * 188);
+            const cy = Math.round(78 - ((c.temp - 18) / 17) * 58);
+            const isMatch = matchIds.has(c.id);
+            const isSel = pickedCrop ? c.id === pickedCrop : (topSorted[0]?.id === c.id);
+            const rad = isSel ? 5.2 : Math.max(2.8, Math.min(4.8, c.hum / 22));
+            const dot = document.createElementNS(NS, 'circle');
+            dot.setAttribute('class', 'wb-pbi__dot');
+            dot.setAttribute('cx', cx); dot.setAttribute('cy', cy); dot.setAttribute('r', rad.toFixed(1));
+            dot.setAttribute('fill', isSel ? 'var(--wb-chart-accent)' : isMatch ? 'var(--wb-chart-bar-hi, #7EC8A3)' : 'var(--wb-chart-bar)');
+            dot.setAttribute('fill-opacity', isMatch ? (isSel ? '1' : '.78') : '.22');
+            if (isSel) {
+              dot.setAttribute('stroke', 'var(--wb-chart-accent)');
+              dot.setAttribute('stroke-width', '1.4');
+            }
+            const tt = document.createElementNS(NS, 'title');
+            tt.textContent = `${c.id}: Rain ${Math.round(c.rain)}mm, Temp ${c.temp}°C, pH ${c.ph}`;
+            dot.appendChild(tt);
+            dot.addEventListener('click', () => { pickedCrop = pickedCrop === c.id ? null : c.id; syncBi(); });
+            axisEls.push(dot);
+            if (isMatch && labelIds.has(c.id)) {
+              const tx = document.createElementNS(NS, 'text');
+              tx.setAttribute('x', Math.min(206, Math.max(24, cx)));
+              tx.setAttribute('y', cy < 22 ? cy + 12 : cy - 7);
+              tx.setAttribute('text-anchor', cx > 185 ? 'end' : 'middle');
+              tx.setAttribute('fill', isSel ? 'var(--wb-chart-accent)' : 'var(--wb-chart-lbl)');
+              tx.setAttribute('font-size', '7.2'); tx.setAttribute('font-family', 'JetBrains Mono, monospace');
+              tx.textContent = c.id;
+              axisEls.push(tx);
+            }
+          });
+          svg.replaceChildren(...axisEls);
+
+          const picks = [['', 'All Mean']].concat(topSorted.slice(0, 4).map(c => [c.id, c.id]));
+          pickStrip.replaceChildren(...picks.map(([id, label]) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'wb-pbi__pick' + ((pickedCrop || '') === id ? ' is-on' : '');
+            b.textContent = label;
+            b.addEventListener('click', () => { pickedCrop = id || null; syncBi(); });
+            return b;
+          }));
+
+          if (focusList.length) {
+            roL.textContent = `DAX Fix: SUM 14,232 pH → AVERAGE ${avgPh}`;
+            roR.textContent = pickedCrop ? `${pickedCrop}: ${Math.round(focusList[0].rain)}mm` : `Top: ${topSorted[0].id} (${Math.round(topSorted[0].rain)}mm)`;
+
+            const mN = avgOf(focusList, 'N'), mP = avgOf(focusList, 'P'), mK = avgOf(focusList, 'K'), mH = avgOf(focusList, 'hum');
             const mMax = Math.max(100, mN, mP, mK);
             renderBars(barsWrap, [
               [`Nitrogen ${mN.toFixed(0)}`, Math.min(98, Math.round((mN / mMax) * 95))],
@@ -1574,25 +1681,30 @@
               [`Potassium ${mK.toFixed(0)}`, Math.min(98, Math.round((mK / mMax) * 95))],
               [`Humidity`, Math.min(98, Math.round(mH))]
             ]);
+            footL.textContent = `TEMP ${avgTemp} · RAIN ${avgRain}`;
+            footR.textContent = `SOIL ${avgPh}`;
           } else {
             roL.textContent = 'No crop matches bounds — relax Rain/pH filter';
             roR.textContent = '0 / 22';
-            const emptyTxt = document.createElementNS(NS, 'text');
-            emptyTxt.setAttribute('x', '110'); emptyTxt.setAttribute('y', '50'); emptyTxt.setAttribute('text-anchor', 'middle');
-            emptyTxt.setAttribute('fill', 'var(--wb-chart-lbl)'); emptyTxt.setAttribute('font-size', '9'); emptyTxt.setAttribute('font-family', 'JetBrains Mono, monospace');
-            emptyTxt.textContent = '0 matching crops';
-            svg.replaceChildren(emptyTxt);
             renderBars(barsWrap, [['Nitrogen', 0], ['Phosphorus', 0], ['Potassium', 0], ['Humidity', 0]]);
+            footL.textContent = 'TEMP — · RAIN —';
+            footR.textContent = 'SOIL —';
           }
         };
 
+        const viewTabs = makeMiniTabs([['finder', 'Overview & Finder'], ['dax', 'SUM → AVERAGE DAX'], ['pbix', 'Real .pbix (3 Views)']], mode => {
+          finderPane.hidden = mode !== 'finder';
+          daxPane.hidden = mode !== 'dax';
+          pbixPane.hidden = mode !== 'pbix';
+        });
         const bTabs = makeMiniTabs([['ALL', 'All (22)'], ['MONSOON', 'Monsoon'], ['ORCHARD', 'Orchard'], ['PULSE', 'Pulse'], ['MELON', 'Melon']], id => { curBiome = id; syncBi(); });
         slidersWrap.append(
           makeCropSlider('Min Rainfall', 20, 220, 10, rainMin, v => `${v}mm`, v => { rainMin = v; syncBi(); }),
           makeCropSlider('Max Soil pH', 5.8, 7.5, 0.1, phMax, v => `${v.toFixed(1)} pH`, v => { phMax = v; syncBi(); })
         );
+        finderPane.append(bTabs, slidersWrap, ro, grid);
         syncBi();
-        plotEl.replaceChildren(win, top, bTabs, slidersWrap, ro, grid);
+        plotEl.replaceChildren(win, top, viewTabs, finderPane, daxPane, pbixPane);
         return;
       }
 
