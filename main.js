@@ -247,25 +247,25 @@
     aiml: {
       idx: 'TRACK 01 · 1-PAGE PDF',
       title: 'AI / ML & GenAI Engineer',
-      desc: 'Multi-Domain Defect Vision (PyTorch ResNet18, Grad-CAM, 0.9912 PR-AUC, ONNX 22.66ms), Fraud Detection FastAPI MLOps (0.9581 PR-AUC, Docker CI), HealthGuard Claim Triage (LangGraph HITL + BM25/Chroma), Campus RAG (9 pytest), and Prodigy 500K EDA.',
-      tags: ['PyTorch & ONNX', 'LangGraph HITL', 'FastAPI MLOps', 'ChromaDB & RAG', 'Docker · CI'],
-      url: ROOT_BASE + 'assets/resumes/Dev_Patel_AI_ML_Resume.pdf',
+      desc: 'Multi-Domain Defect Vision (PyTorch ResNet18, Grad-CAM, 0.9912 PR-AUC, ONNX 22.66ms), Fraud Detection FastAPI MLOps (0.9581 PR-AUC, Docker CI), HealthGuard Claim Triage (LangGraph HITL + BM25/Chroma), Campus RAG (9 pytest), TensorFlow/Keras, OOP/DSA, and Prodigy 500K EDA.',
+      tags: ['PyTorch & ONNX', 'TensorFlow / Keras', 'LangGraph HITL', 'ChromaDB & BM25', 'FastAPI · Docker · CI'],
+      url: ROOT_BASE + 'assets/resumes/Dev_Patel_AI_ML_Resume.pdf?v=2',
       file: 'Dev_Patel_AI_ML_Resume.pdf'
     },
     ds: {
       idx: 'TRACK 02 · 1-PAGE PDF',
       title: 'Data Scientist',
-      desc: 'Multi-Domain Defect Vision (224-tile leak-free split, 0.9912 PR-AUC), Credit Card Fraud Detection (60/20/20 split, 0.9581 PR-AUC, 89.5% recall), 500K-row US Accidents + 4 Kaggle datasets EDA (~121K rows) at Prodigy InfoTech, and 22-class Crop ML (99.45% CV).',
-      tags: ['Scikit-learn', 'PyTorch & ONNX', '60/20/20 Split', '5-Set EDA', 'MySQL 3NF'],
-      url: ROOT_BASE + 'assets/resumes/Dev_Patel_Data_Scientist_Resume.pdf',
+      desc: 'Multi-Domain Defect Vision (224-tile leak-free split, 0.9912 PR-AUC), Credit Card Fraud Detection (60/20/20 split, 0.9581 PR-AUC, 89.5% recall), 500K+ Prodigy InfoTech EDA, TensorFlow/Keras & PCA/Clustering, and 22-class Crop ML (99.45% CV).',
+      tags: ['Scikit-learn & PCA', 'PyTorch & Keras', '60/20/20 · PR-AUC', '5-Set EDA · Stats', 'MySQL 3NF'],
+      url: ROOT_BASE + 'assets/resumes/Dev_Patel_Data_Scientist_Resume.pdf?v=2',
       file: 'Dev_Patel_Data_Scientist_Resume.pdf'
     },
     analyst: {
       idx: 'TRACK 03 · 1-PAGE PDF',
       title: 'Data Analyst & BI',
-      desc: '4-page Crop Executive Power BI (crop_executive.pbix, AVERAGE() DAX, 7-slider Crop Finder) & 8-table Sales Star Schema (844.02K sales, 253.21K profit, 1K orders), 7-table 3NF MySQL queries, Prodigy 500K EDA & TATA/Deloitte simulations.',
-      tags: ['Power BI (.pbix)', 'AVERAGE() & YoY DAX', 'MySQL 3NF', 'Window Functions', 'Python EDA'],
-      url: ROOT_BASE + 'assets/resumes/Dev_Patel_Data_Analyst_Resume.pdf',
+      desc: '4-page Crop Executive Power BI (crop_executive.pbix, AVERAGE() DAX, Power Query ETL) & 8-table Sales Star Schema, Excel (PivotTables, XLOOKUP, What-If), 7-table 3NF MySQL Windows (RANK, DENSE_RANK), Prodigy 500K EDA & TATA/Deloitte sims.',
+      tags: ['Power BI (DAX / ETL)', 'Excel (XLOOKUP / Pivot)', 'MySQL 3NF · Windows', 'Statistical EDA', 'Python & Pandas'],
+      url: ROOT_BASE + 'assets/resumes/Dev_Patel_Data_Analyst_Resume.pdf?v=2',
       file: 'Dev_Patel_Data_Analyst_Resume.pdf'
     }
   };
@@ -2992,7 +2992,7 @@
     const KB = [
       {
         id: 'cv-defect', title: 'Multi-Domain Defect Vision (PyTorch · Grad-CAM · ONNX)', door: 2, resume: 'aiml',
-        tags: ['vision', 'cv', 'pytorch', 'resnet', 'resnet18', 'gradcam', 'grad-cam', 'onnx', 'defect', 'manufacturing', 'ood', 'image', 'deep', 'cnn', 'aiml', 'ai'],
+        tags: ['vision', 'cv', 'pytorch', 'resnet', 'resnet18', 'tensorflow', 'keras', 'rnn', 'lstm', 'transformers', 'nlp', 'gradcam', 'grad-cam', 'onnx', 'defect', 'manufacturing', 'ood', 'image', 'deep', 'cnn', 'augmentation', 'transfer', 'aiml', 'ai'],
         kpis: [['0.9912 PR-AUC', '652 Test Parts'], ['94.1% Recall', '97.3% Precision'], ['22.66ms ONNX', 'Tri-Gate OOD']],
         skills: ['PyTorch ResNet18', 'Grad-CAM Heatmap', 'ONNX Runtime', 'Tri-Gate OOD'],
         followups: [['genai-claim', 'HealthGuard HITL Agent'], ['ml', 'Fraud Detection MLOps']],
@@ -3001,7 +3001,7 @@
       },
       {
         id: 'genai-rag', title: 'HealthGuard Claim Triage & Multi-PDF Vector RAG Agents', door: 3, resume: 'aiml',
-        tags: ['genai', 'rag', 'llm', 'gemini', 'groq', 'langgraph', 'langchain', 'hitl', 'insurance', 'healthguard', 'claim', 'bm25', 'chromadb', 'chroma', 'agent', 'travel', 'serper', 'vector', 'embedding', 'chatbot', 'hallucination', 'prompt', 'thingqbator', 'aiml', 'ai', 'ml', 'fastapi', 'streamlit'],
+        tags: ['genai', 'rag', 'llm', 'gemini', 'groq', 'langgraph', 'langchain', 'hitl', 'insurance', 'healthguard', 'claim', 'bm25', 'chromadb', 'chroma', 'agent', 'agentic', 'travel', 'serper', 'vector', 'embedding', 'embeddings', 'hybrid', 'chunking', 'rerank', 'rrf', 'guardrails', 'pydantic', 'structured', 'transformers', 'nlp', 'chatbot', 'hallucination', 'prompt', 'thingqbator', 'aiml', 'ai', 'ml', 'fastapi', 'rest', 'streamlit'],
         kpis: [['17.57ms', 'Hybrid BM25+RRF'], ['LangGraph HITL', 'BM25 + Chroma'], ['6 / 6 Exact INR', 'SQLite Audit']],
         skills: ['LangGraph HITL', 'ChromaDB + BM25', 'Gemini Embeddings', 'Groq + Serper'],
         followups: [['cv-defect', 'Defect Vision CV (ONNX)'], ['hiring', 'Availability & notice period']],
@@ -3010,7 +3010,7 @@
       },
       {
         id: 'ml-crop', title: 'Flagship MLOps · Fraud Detection API & Crop ML', door: 2, resume: 'ds',
-        tags: ['fraud', 'detection', 'mlops', 'fastapi', 'docker', 'ci', 'pytest', 'ml', 'scikit', 'sklearn', 'histgradientboosting', 'gaussian', 'knn', 'classification', 'crop', 'minmax', 'scaler', 'validation', 'pr-auc', 'roc-auc', 'scientist', 'ds', 'model', 'python'],
+        tags: ['fraud', 'detection', 'mlops', 'fastapi', 'rest', 'docker', 'ci', 'pytest', 'ml', 'scikit', 'sklearn', 'histgradientboosting', 'randomforest', 'decision', 'regression', 'gaussian', 'knn', 'clustering', 'kmeans', 'pca', 'tuning', 'hyperparameter', 'imbalance', 'imbalanced', 'classification', 'crop', 'minmax', 'scaler', 'validation', 'pr-auc', 'roc-auc', 'scientist', 'ds', 'model', 'python'],
         kpis: [['0.9581 PR-AUC', 'Fraud Test Set'], ['89.5% Recall', '179 / 200 Caught'], ['6 pytest · CI', 'FastAPI + Docker']],
         skills: ['FastAPI + Docker', 'HistGradientBoosting', '60/20/20 Split', 'Crop ML (99.55%)'],
         followups: [['rag', 'Inspect Multi-PDF RAG stack'], ['eda', 'View Prodigy internship EDA']],
@@ -3019,7 +3019,7 @@
       },
       {
         id: 'eda-prodigy', title: 'Prodigy InfoTech Data Science Internship', door: 1, resume: 'ds',
-        tags: ['prodigy', 'internship', 'intern', 'experience', '500k', '500000', 'eda', 'decision', 'sentiment', 'outstanding', 'clean', 'pandas', 'numpy', 'titanic', 'accidents'],
+        tags: ['prodigy', 'internship', 'intern', 'experience', '500k', '500000', 'eda', 'wrangling', 'statistics', 'hypothesis', 'correlation', 'decision', 'sentiment', 'outstanding', 'clean', 'pandas', 'numpy', 'titanic', 'accidents'],
         kpis: [['500K + 4 Sets', 'US Accidents + 4'], ['5 Notebooks', 'Versioned Repo'], ['Outstanding', 'Mentor Remarks']],
         skills: ['5-Set Python EDA', 'Pandas & NumPy', 'Matplotlib', 'Seaborn & Folium'],
         followups: [['role:ds', 'View Data Scientist fit'], ['ml', 'See Crop ML pipeline']],
@@ -3028,7 +3028,7 @@
       },
       {
         id: 'bi-powerbi', title: 'Crop Executive BI & Sales Star Schema (.pbix)', door: 0, resume: 'analyst',
-        tags: ['powerbi', 'power', 'bi', 'dax', 'star', 'schema', 'dashboard', 'kpi', 'yoy', 'revenue', 'ecommerce', 'crop', 'crop_executive', 'npk', 'analyst', 'tata', 'deloitte', 'visual'],
+        tags: ['powerbi', 'power', 'bi', 'dax', 'calculate', 'etl', 'powerquery', 'star', 'schema', 'dashboard', 'kpi', 'yoy', 'revenue', 'ecommerce', 'crop', 'crop_executive', 'npk', 'excel', 'pivot', 'pivottables', 'xlookup', 'vlookup', 'whatif', 'heatmap', 'storytelling', 'analyst', 'tata', 'deloitte', 'visual'],
         kpis: [['4-Page Crop BI', 'crop_executive.pbix'], ['4 Sales Views', '844.02K · 1K Orders'], ['AVERAGE() / YoY', 'Fixed DAX']],
         skills: ['Power BI', 'AVERAGE() & YoY DAX', '7-Slider Finder', 'Star Schema'],
         followups: [['role:analyst', 'Analyst fit breakdown'], ['eda', 'SQL & Prodigy EDA proof']],
@@ -3037,7 +3037,7 @@
       },
       {
         id: 'sql-3nf', title: 'MySQL E-Commerce Schema & Query Engine', door: 1, resume: 'analyst',
-        tags: ['sql', 'mysql', 'postgresql', 'postgres', '3nf', 'subquery', 'window', 'rank', 'case', 'database', 'oltp', 'olap', 'schema'],
+        tags: ['sql', 'mysql', 'postgresql', 'postgres', '3nf', 'cte', 'subquery', 'window', 'rank', 'dense_rank', 'row_number', 'case', 'database', 'oltp', 'olap', 'schema'],
         kpis: [['InnoDB 3NF', 'Normalized Schema'], ['RANK() / SUM()', 'Window Queries'], ['15+ Queries', 'Cohort & Shipping']],
         skills: ['MySQL 8.0', 'Window Functions', 'Subqueries & JOINs', 'Foreign Keys'],
         followups: [['role:analyst', 'Open Power BI + SQL fit'], ['eda', 'Pandas & SQL audit']],
@@ -3046,7 +3046,7 @@
       },
       {
         id: 'profile-hiring', title: 'Education, Notice Period & Direct Reach', door: 3, resume: 'aiml',
-        tags: ['hire', 'hiring', 'available', 'availability', 'join', 'immediate', 'notice', 'relocate', 'location', 'ahmedabad', 'vadodara', 'remote', 'degree', 'btech', 'parul', 'diploma', 'contact', 'email', 'phone', 'github', 'repos', '35', 'ctc', 'who', 'dev', 'patel'],
+        tags: ['hire', 'hiring', 'available', 'availability', 'join', 'immediate', 'notice', 'relocate', 'location', 'ahmedabad', 'vadodara', 'remote', 'degree', 'btech', 'parul', 'diploma', 'oop', 'dsa', 'algorithms', 'contact', 'email', 'phone', 'github', 'repos', '35', 'ctc', 'who', 'dev', 'patel'],
         kpis: [['Immediate', 'Notice Period'], ['B.Tech ’25', 'Parul Univ. CSE'], ['13 Public', 'GitHub Repos']],
         skills: ['Immediate Joiner', 'Ahmedabad / Remote', 'Relocation Ready'],
         followups: [['whyhire', 'Why hire Dev over other grads?'], ['rag', 'Inspect GenAI & RAG stack']],
@@ -3064,7 +3064,7 @@
         text: '🚀 **Strong Fit for AI / ML & GenAI Roles** — Ships **Fraud Detection FastAPI MLOps** (`0.9581` Test PR-AUC, pytest CI, Docker), **Multi-Domain Defect Vision** (`ResNet18`, `Grad-CAM`, `ONNX Runtime`), and **HealthGuard Claim Triage** (`LangGraph HITL`, `BM25 + Chroma RRF` `17.57 ms`, deterministic INR math).',
         bullets: ['**DL & MLOps:** Leak-free `60/20/20` Fraud API (`6` pytest, CI, Docker) + Multi-Domain `320×320` Defect Vision (`5` pytest, Tri-Gate OOD)', '**Agentic RAG:** HealthGuard Claim Triage (`6/6` synthetic INR claims, `8` pytest) + Campus Multi-PDF RAG (`9` pytest)'],
         kpis: [['0.9581 PR-AUC', 'Fraud MLOps API'], ['17.57 ms RRF', 'LangGraph HITL'], ['28+ pytest', 'Green CI Tests']],
-        skills: ['PyTorch & ONNX', 'LangGraph HITL', 'ChromaDB & BM25', 'FastAPI & Docker', 'HistGradientBoosting'],
+        skills: ['PyTorch & Keras', 'LangGraph HITL', 'ChromaDB & BM25', 'FastAPI & Docker', 'HistGradientBoosting'],
         followups: [['rag', 'Agentic RAG & HITL flow'], ['ml', 'Fraud API & Crop ML'], ['hiring', 'Availability & notice']],
         resumes: ['aiml'],
         door: 3,
@@ -3077,7 +3077,7 @@
         text: '📊 **Strong Fit for Data Scientist Roles** — Proven at scale auditing a **500K-row US Accidents sample + 4 Kaggle datasets (~121K rows)** during his Prodigy InfoTech internship (*Outstanding Remarks*), paired with Scikit-learn modeling (99.5% holdout) and RAG workflows.',
         bullets: ['**Flagship ML & MLOps:** Credit Card Fraud Detection API (`0.9581` Test PR-AUC, `89.5%` recall, 60/20/20 leak-free split, `pytest` + Docker) + 22-class Crop ML (`99.5%`)', '**DL & GenAI Edge:** Multi-Domain Defect Vision (`0.9912 PR-AUC`, `22.66 ms` ONNX) & HealthGuard Agentic RAG'],
         kpis: KB_MAP['eda-prodigy'].kpis,
-        skills: ['5-Set Python EDA', 'Scikit-learn', 'Pandas & NumPy', 'MySQL', 'Python'],
+        skills: ['5-Set Python EDA', 'Scikit-learn & PCA', 'PyTorch & Keras', 'Stats & Hypothesis', 'MySQL 3NF'],
         followups: KB_MAP['eda-prodigy'].followups,
         resumes: ['ds'],
         door: 2,
@@ -3090,7 +3090,7 @@
         text: '📈 **Strong Fit for Data Analyst & BI Roles** — Builds Power BI Star Schemas (4-page Crop Exec + 8-table Sales) with DAX time-intelligence, 7-table 3NF MySQL queries (`JOIN`s, `CASE`, `RANK()` windows), and TATA/Deloitte analytics simulations.',
         bullets: ['**SQL Depth:** 7-table normalized InnoDB e-commerce schema with running totals, loyalty segmentation & shipping alerts', '**EDA Scale:** Audited 500K US Accidents sample + 4 public datasets (~121K rows) in Python & Pandas'],
         kpis: KB_MAP['bi-powerbi'].kpis,
-        skills: ['Power BI', 'DAX YoY', 'MySQL 3NF', 'Python EDA'],
+        skills: ['Power BI (DAX / ETL)', 'Excel (XLOOKUP / Pivot)', 'MySQL 3NF · Windows', 'Python & EDA'],
         followups: KB_MAP['bi-powerbi'].followups,
         resumes: ['analyst'],
         door: 0,
@@ -3103,7 +3103,7 @@
         text: '👋 **Dev Patel — Technical Overview:** B.Tech CSE (`Parul ’25`) & Prodigy InfoTech Data Science Intern (*Outstanding Remarks*, 500K Accidents + 4 datasets). Builds **Multi-Domain Defect Vision** (`0.9912 PR-AUC`, PyTorch/Grad-CAM/ONNX), **HealthGuard Claim Triage** (`LangGraph HITL + ChromaDB RRF`), **Fraud MLOps FastAPI** (`0.9581 PR-AUC`), and **Crop Executive BI (`crop_executive.pbix`) + 3NF MySQL**.',
         bullets: ['**DL & Computer Vision:** ResNet18 + Grad-CAM + ONNX Runtime (`22.66 ms`, `94.1%` recall / `97.3%` precision across 652 test parts) & Tri-Gate OOD', '**Agentic RAG & MLOps:** LangGraph HITL claim triage (`6/6` exact INR) + Fraud FastAPI (`6` pytest, CI, Docker) + Multi-PDF RAG', '**BI & SQL:** 4-page `crop_executive.pbix` + Sales Star Schema (`power_bi_final_project_.pbix`) + 7-table 3NF MySQL analytics'],
         kpis: [['Immediate', 'Notice Period'], ['0.9581 PR-AUC', 'Fraud MLOps API'], ['13 Public', 'GitHub Repos']],
-        skills: ['PyTorch & ONNX', 'LangGraph HITL', 'FastAPI & Docker', 'Power BI / DAX', 'MySQL'],
+        skills: ['PyTorch & Keras', 'LangGraph HITL', 'FastAPI & Docker', 'Power BI / Excel', 'MySQL 3NF'],
         followups: [['whyhire', 'Why hire Dev?'], ['rag', 'Inspect Agentic RAG & HITL'], ['hiring', 'Notice period & contact']],
         resumes: ['aiml', 'ds', 'analyst'],
         door: 3,
@@ -3236,22 +3236,29 @@
     };
 
     const SKILL_MATCHERS = [
-      ['PyTorch & CV (ONNX / Grad-CAM)', ['pytorch', 'vision', 'cv', 'resnet', 'onnx', 'gradcam', 'defect', 'deep', 'cnn']],
-      ['Python & Pandas', ['python', 'pandas', 'numpy']],
-      ['Hybrid RAG & ChromaDB', ['rag', 'vector', 'embedding', 'pdf', 'retrieval', 'gemini', 'chromadb', 'chroma', 'bm25']],
-      ['LangGraph HITL & Agents', ['langgraph', 'langchain', 'hitl', 'agent', 'groq', 'serper', 'llm', 'genai', 'insurance', 'claim']],
-      ['Scikit-learn & FastAPI MLOps', ['scikit', 'sklearn', 'ml', 'model', 'fraud', 'fastapi', 'docker', 'pytest', 'gaussian']],
-      ['5-Set EDA', ['eda', 'prodigy', 'kmeans', 'clustering', 'clean']],
-      ['MySQL / PostgreSQL', ['sql', 'mysql', 'postgres', 'postgresql', 'cte', '3nf', 'window']],
-      ['Power BI / DAX', ['powerbi', 'power', 'bi', 'dax', 'dashboard', 'kpi', 'star']]
+      ['PyTorch, TensorFlow & Keras', ['pytorch', 'tensorflow', 'keras', 'vision', 'cv', 'resnet', 'onnx', 'gradcam', 'defect', 'deep', 'cnn', 'rnn', 'lstm', 'transformers', 'nlp', 'ood', 'augmentation']],
+      ['Python (OOP / DSA) & Pandas', ['python', 'oop', 'dsa', 'algorithms', 'pandas', 'numpy', 'wrangling']],
+      ['Hybrid RAG, ChromaDB & Chunking', ['rag', 'vector', 'embedding', 'embeddings', 'pdf', 'retrieval', 'gemini', 'chromadb', 'chroma', 'bm25', 'hybrid', 'chunking', 'rerank', 'rrf']],
+      ['LangGraph HITL & Guardrails', ['langgraph', 'langchain', 'hitl', 'agent', 'agentic', 'groq', 'serper', 'llm', 'genai', 'insurance', 'claim', 'guardrails', 'pydantic', 'structured']],
+      ['Scikit-learn, PCA & FastAPI CI', ['scikit', 'sklearn', 'ml', 'model', 'fraud', 'fastapi', 'rest', 'docker', 'pytest', 'ci', 'gaussian', 'clustering', 'kmeans', 'pca', 'tuning', 'imbalance', 'pr-auc', 'roc-auc']],
+      ['Statistical EDA & 500K Cleaning', ['eda', 'prodigy', 'statistics', 'hypothesis', 'correlation', 'clean']],
+      ['MySQL 3NF & Window Functions', ['sql', 'mysql', 'postgres', 'postgresql', 'cte', '3nf', 'window', 'dense_rank', 'row_number']],
+      ['Power BI (DAX / ETL) & Excel', ['powerbi', 'power', 'bi', 'dax', 'etl', 'powerquery', 'dashboard', 'kpi', 'star', 'excel', 'pivot', 'xlookup', 'vlookup', 'whatif']]
     ];
 
     const expandTokens = raw => {
-      const toks = raw.toLowerCase().replace(/[^a-z0-9+.#]+/g, ' ').split(/\s+/).filter(w => w.length > 1);
+      const low = raw.toLowerCase();
+      const toks = low.replace(/[^a-z0-9+.#]+/g, ' ').split(/\s+/).filter(w => w.length > 1);
       const out = new Set(toks);
-      if (out.has('pytorch') || out.has('vision') || out.has('cv') || out.has('cnn') || out.has('resnet') || out.has('onnx') || out.has('gradcam') || out.has('defect') || out.has('deep')) { out.add('vision'); out.add('pytorch'); out.add('onnx'); out.add('defect'); }
-      if (out.has('llm') || out.has('bot') || out.has('gpt') || out.has('ai') || out.has('agent') || out.has('agents') || out.has('insurance') || out.has('claim') || out.has('hitl')) { out.add('genai'); out.add('rag'); out.add('langgraph'); out.add('hitl'); }
-      if (out.has('bi') || out.has('dashboard') || out.has('excel') || out.has('powerbi') || out.has('report')) { out.add('powerbi'); out.add('dax'); }
+      if (low.includes('what-if') || low.includes('what if')) out.add('whatif');
+      if (low.includes('pr-auc') || low.includes('roc-auc')) out.add('pr-auc');
+      if (low.includes('k-means') || low.includes('kmeans')) out.add('kmeans');
+      if (low.includes('power query')) out.add('powerquery');
+      if (out.has('pytorch') || out.has('tensorflow') || out.has('keras') || out.has('vision') || out.has('cv') || out.has('cnn') || out.has('rnn') || out.has('lstm') || out.has('resnet') || out.has('onnx') || out.has('gradcam') || out.has('defect') || out.has('deep')) { out.add('vision'); out.add('pytorch'); out.add('tensorflow'); out.add('keras'); out.add('onnx'); out.add('defect'); }
+      if (out.has('llm') || out.has('bot') || out.has('gpt') || out.has('ai') || out.has('agent') || out.has('agents') || out.has('agentic') || out.has('insurance') || out.has('claim') || out.has('hitl') || out.has('chunking') || out.has('hybrid') || out.has('guardrails') || out.has('transformers') || out.has('nlp')) { out.add('genai'); out.add('rag'); out.add('langgraph'); out.add('hitl'); out.add('nlp'); }
+      if (out.has('bi') || out.has('dashboard') || out.has('excel') || out.has('pivot') || out.has('pivottables') || out.has('xlookup') || out.has('vlookup') || out.has('whatif') || out.has('etl') || out.has('powerquery') || out.has('powerbi') || out.has('report')) { out.add('powerbi'); out.add('dax'); out.add('excel'); }
+      if (out.has('pca') || out.has('kmeans') || out.has('imbalanced') || out.has('imbalance') || out.has('rest') || out.has('ci')) { out.add('ml'); out.add('clustering'); out.add('fastapi'); }
+      if (out.has('oop') || out.has('dsa') || out.has('algorithms')) { out.add('python'); out.add('btech'); }
       if (out.has('salary') || out.has('ctc') || out.has('notice') || out.has('relocation') || out.has('contact') || out.has('reach') || out.has('email') || out.has('phone') || out.has('call') || out.has('location') || out.has('ahmedabad')) { out.add('immediate'); out.add('hire'); out.add('contact'); out.add('relocate'); }
       if (out.has('who') || out.has('about') || out.has('dev') || out.has('patel') || out.has('intro') || out.has('introduction') || out.has('tell') || out.has('background') || out.has('degree') || out.has('college') || out.has('university')) { out.add('who'); out.add('btech'); out.add('parul'); out.add('dev'); }
       if (out.has('why') || out.has('hire') || out.has('strength') || out.has('strengths') || out.has('value') || out.has('standout') || out.has('skill') || out.has('skills')) { out.add('hire'); out.add('why'); }
